@@ -195,7 +195,9 @@ function init(IDX){
   for(const [v,fs] of Object.entries(IRR))for(const f of fs.split(' '))if(f)force(f,v==='morir2'?'morir':v,f in PERS_IRR?PERS_IRR[f]:-1);
 }
 // pick the best DILSE entry for a headword (main entry, with photo)
+const OVR={"bien": 10984, "uno": 4312, "rosa": 11325, "decir": 977, "cerca": 11593, "mañana": 9543, "conejo": 783, "helado": 1665, "primero": 5784, "tarde": 12454, "baño": 2745, "vestido": 2792, "medicina": 2197, "tienda": 2970, "banco": 9123, "metro": 2245, "estación": 11541, "derecha": 7668, "izquierda": 7789, "esperar": 1332, "grande": 1597, "pequeño": 2652, "carrera": 584, "aprobar": 12505, "suspender": 3502, "nota": 2413, "clase": 11596, "título": 2982, "elección": 9175, "antes": 207, "ya": 2853, "poco": 3653, "cámara": 4401, "razón": 3167, "beneficio": 401, "glosa": 12609, "exposición": 7299, "por qué": 3676};
 function best(w,pref){
+  if(OVR[w]!=null){const o=(HEAD.get(w)||[]).find(x=>x.id===OVR[w]);if(o)return o}
   const L=(HEAD.get(w)||[]).filter(x=>!x.s);if(!L.length)return null;
   if(pref){const p=L.find(x=>pref.test(x.d));if(p)return p}
   return L.find(x=>x.c!=null)||L[0];
@@ -238,7 +240,7 @@ function clause(toks,isQ,orig){
   for(let i=0;i<toks.length;i++){
     const raw=toks[i],w=raw.toLowerCase(),nx=(toks[i+1]||'').toLowerCase();
     if(i===0&&CONJ[w]){conj.push(sign(CONJ[w]));continue}
-    if(w==='por'&&nx==='qué'){wh.push(gl('POR-QUÉ','cejas fruncidas'));i++;continue}
+    if(w==='por'&&nx==='qué'){wh.push({glosa:'POR-QUÉ',id:3676,nota:'cejas fruncidas'});i++;continue}
     if(WH[w]&&(isQ||/^[¿]/.test(raw))){const x=WH[w];wh.push(x===x.toUpperCase()?gl(x,'cejas fruncidas'):sign(x,'cejas fruncidas'));continue}
     if(WH[w]&&isQ){continue}
     if(NEGW.has(w)){neg.push(w==='no'?sign('no','negación con la cabeza'):sign(w,'negación con la cabeza'));if(w==='no')negVerb=true;continue}
@@ -472,7 +474,7 @@ const LM_OPTS={expectedInputs:[{type:'text',languages:['es']}],expectedOutputs:[
 const AI_SYS=`Eres intérprete de lengua de signos española (LSE). Conviertes una frase en español en una lista de signos (glosas en MAYÚSCULAS) en orden de LSE.
 Orden: TIEMPO, SUJETO, LUGAR, OBJETO, VERBO, NEGACIÓN, PREGUNTA (qué, quién, dónde, cuándo, cómo, cuánto al final).
 Reglas: verbos en infinitivo; sin artículos ni la mayoría de preposiciones; sin ser/estar; recupera el sujeto omitido (YO, TÚ...); sustantivo antes de adjetivo y de número; posesivo delante (MI MADRE); «hay» = HABER al final; NO detrás del verbo; condición con SI primero.
-Te doy un borrador hecho por reglas y los signos del diccionario. Corrige el orden y elige el signo con el sentido correcto. Incluye TODOS los signos del borrador (no omitas ninguno); solo puedes cambiar el orden, cambiar un signo por otro de la lista o añadir uno que falte. Usa solo ids de la lista; si no hay signo, id null. Nota corta solo si hace falta (cejas arriba, cejas fruncidas, señalar, deletrear).`;
+Te doy los signos de una frase en un orden provisional. Tu trabajo es solo decidir el orden correcto en LSE.`;
 const AI_EX=[
 ['Tengo una cita en el colegio mañana','MAÑANA YO COLEGIO CITA TENER'],
 ['Mi hermano tiene tres perros','MI HERMANO PERRO TRES TENER'],
@@ -491,27 +493,23 @@ async function aiSession(){
   aiState='available';return lmBase;
 }
 async function aiTranslate(es){
+  // The rules choose the signs; the small model may only change their order (it cannot drop or invent signs).
   const draft=RT.translate(es,IDX,examples);
-  if(/^Frase igual/.test(draft.explicacion))return draft;
+  if(/^Frase igual/.test(draft.explicacion)||draft.signos.length<3)return draft;
+  const n=draft.signos.length;
   const base=await aiSession();const s=typeof base.clone==='function'?await base.clone():await LanguageModel.create({...LM_OPTS,initialPrompts:[{role:'system',content:AI_SYS}]});
-  const STOP=new Set('el la los las un una unos unas lo al del de a en que y e o u por con para se me te le les nos os mi tu su es son está están muy'.split(' '));
-  const words=[...new Set(es.toLowerCase().match(/[a-záéíóúüñ]+/g)||[])].filter(w=>w.length>2&&!STOP.has(w)).slice(0,20);
-  const cand=new Map();for(const x of draft.signos)if(x.id!=null){const e=BYID.get(x.id);cand.set(x.id,`${x.id}=${e.e} (${String(e.d||'').slice(0,40)})`)}
-  for(const w of words)for(const x of search(w,3))if(!cand.has(x.id))cand.set(x.id,`${x.id}=${x.e} (${String(x.d||'').slice(0,40)})`);
-  const ex=[...AI_EX,...examples.slice(-10).map(x=>[x.es,String(x.lse||'').replace(/\[\d+\]/g,'')])].map(([a,b])=>`Español: ${a}\nLSE: ${b}`).join('\n');
-  const prompt=`Ejemplos:\n${ex}\n\nSignos del diccionario (id=entrada (sentido)):\n${[...cand.values()].slice(0,60).join('\n')}\n\nBorrador por reglas: ${draft.signos.map(x=>x.glosa+(x.id!=null?'['+x.id+']':'')).join(' ')}\n\nFrase: ${es}\nResponde con JSON {"signos":[{"glosa":"...","id":123,"nota":""}]} con unos ${draft.signos.length} signos.`;
+  const ex=[...AI_EX,...examples.slice(-10).map(x=>[x.es,String(x.lse||'').replace(/\[\d+\]/g,'').replace(/\s*\([^)]*\)/g,'')])].map(([a,b])=>`Español: ${a}\nLSE: ${b}`).join('\n');
+  const list=draft.signos.map((x,i)=>`${i+1}. ${x.glosa}`).join('\n');
+  const prompt=`Ejemplos de orden correcto en LSE:\n${ex}\n\nFrase: ${es}\nSignos (en un orden provisional):\n${list}\n\nDevuelve el orden correcto en LSE como lista de números, usando cada número del 1 al ${n} una sola vez. Ejemplo de respuesta: {"orden":[${[...Array(n).keys()].map(i=>i+1).join(',')}]}`;
+  const sch={type:'object',properties:{orden:{type:'array',items:{type:'integer',minimum:1,maximum:n},minItems:n,maxItems:n}},required:['orden']};
   try{
-    const sch=JSON.parse(JSON.stringify(AI_SCHEMA));sch.properties.signos.minItems=Math.max(1,draft.signos.length-1);sch.properties.signos.maxItems=draft.signos.length+3;
     const out=await Promise.race([s.prompt(prompt,{responseConstraint:sch}),new Promise((_,ko)=>setTimeout(()=>ko(new Error('tiempo')),45000))]);
-    const j=JSON.parse(out);if(!Array.isArray(j.signos)||!j.signos.length)throw new Error('vacío');
-    const byG=new Map(draft.signos.map(x=>[x.glosa,x.id]));
-    for(const x of j.signos){x.glosa=String(x.glosa||'').toUpperCase().trim();if(x.id!=null&&!BYID.has(Number(x.id)))x.id=null;if(x.id==null&&byG.get(x.glosa)!=null)x.id=byG.get(x.glosa);x.nota=String(x.nota||'')}
-    const res=j.signos.filter(x=>x.glosa);
-    // safety check: a small model sometimes drops signs; if it lost content from the rules draft, keep the draft
-    const key=x=>x.id!=null?'#'+x.id:x.glosa;const got=new Set(res.map(key)),gotG=new Set(res.map(x=>x.glosa));
-    const lost=draft.signos.filter(x=>!got.has(key(x))&&!gotG.has(x.glosa));
-    if(res.length<draft.signos.length-1||lost.length>Math.max(1,Math.floor(draft.signos.length/4))){draft.explicacion='La IA de Chrome dejó signos fuera, así que se muestra la traducción por reglas. Revisa el orden y los signos.';return draft}
-    return {signos:res,explicacion:'Traducción con la IA de Chrome y las reglas de LSE. Es un borrador: revisa el orden y los signos.'};
+    const j=JSON.parse(out);const seen=new Set(),ord=[];
+    for(const k of j.orden||[]){const i=Number(k)-1;if(i>=0&&i<n&&!seen.has(i)){seen.add(i);ord.push(i)}}
+    if(ord.length<n-1)throw new Error('orden incompleto');
+    for(let i=0;i<n;i++)if(!seen.has(i))ord.push(i);
+    const changed=ord.some((v,i)=>v!==i);
+    return {signos:ord.map(i=>draft.signos[i]),explicacion:changed?'Signos elegidos por las reglas; orden revisado por la IA de Chrome. Es un borrador: revísalo.':'Signos y orden por las reglas; la IA de Chrome está de acuerdo con el orden. Revísalo.'};
   }finally{try{s.destroy()}catch{}}
 }
 
