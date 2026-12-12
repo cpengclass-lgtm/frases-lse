@@ -184,7 +184,7 @@ function conj(inf){
   if(t==='ar'){if(st.endsWith('c'))add(st.slice(0,-1)+'qué',inf,0);if(st.endsWith('g'))add(st+'ué',inf,0);if(st.endsWith('z'))add(st.slice(0,-1)+'cé',inf,0)}
   add(inf,inf,-2);
 }
-let HEAD=null;
+let HEAD=null;const NF=new Map(); // forms typed without accents: «estas» -> «estás»
 function init(IDX){
   if(HEAD)return;HEAD=new Map();
   for(const x of IDX){const k=x.w.toLowerCase();if(!HEAD.has(k))HEAD.set(k,[]);HEAD.get(k).push(x)}
@@ -193,6 +193,7 @@ function init(IDX){
   ['ser','estar','haber','ir','tener','gustar','encantar','doler','necesitar','vivir','trabajar','estudiar','comer','beber'].forEach(v=>verbs.add(v));
   for(const v of verbs)if(!['ir','ser','haber','estar'].includes(v))conj(v.replace('ír','ir'));
   for(const [v,fs] of Object.entries(IRR))for(const f of fs.split(' '))if(f)force(f,v==='morir2'?'morir':v,f in PERS_IRR?PERS_IRR[f]:-1);
+  for(const [k,v] of FORMS){const n=nrm(k);if(n!==k&&!FORMS.has(n)&&!NF.has(n))NF.set(n,v)}
 }
 // pick the best DILSE entry for a headword (main entry, with photo)
 const OVR={"bien": 10984, "uno": 4312, "rosa": 11325, "decir": 977, "cerca": 11593, "mañana": 9543, "conejo": 783, "helado": 1665, "primero": 5784, "tarde": 12454, "baño": 2745, "vestido": 2792, "medicina": 2197, "tienda": 2970, "banco": 9123, "metro": 2245, "estación": 11541, "derecha": 7668, "izquierda": 7789, "esperar": 1332, "grande": 1597, "pequeño": 2652, "carrera": 584, "aprobar": 12505, "suspender": 3502, "nota": 2413, "clase": 11596, "título": 2982, "elección": 9175, "antes": 207, "ya": 2853, "poco": 3653, "cámara": 4401, "razón": 3167, "beneficio": 401, "glosa": 12609, "exposición": 7299, "por qué": 3676};
@@ -209,7 +210,7 @@ function nounLemma(w){
   if(w.endsWith('es'))c.push(w.slice(0,-2));
   if(w.endsWith('s'))c.push(w.slice(0,-1));
   for(const x of [...c]){if(x.endsWith('a'))c.push(x.slice(0,-1)+'o');if(x.endsWith('ora'))c.push(x.slice(0,-1))}
-  for(const x of c)if(HEAD.has(x)&&best(x))return x;
+  for(const x of c)if(x.length>1&&HEAD.has(x)&&best(x))return x;
   // accents lost/added: compare normalized
   const n=nrm(w);for(const x of c){const nx=nrm(x);for(const k of HEAD.keys())if(nrm(k)===nx&&best(k))return k}
   return null;
@@ -238,10 +239,15 @@ function clause(toks,isQ,orig){
   let copula=false,subjNoun=false,adv=[],mode=null,seenVerb=false,implied=null,exper=null,clit=null,group=null,afterArt=false,poss=null,negVerb=false;
   const push=(arr,s)=>{arr.push(s)};
   for(let i=0;i<toks.length;i++){
-    const raw=toks[i],w=raw.toLowerCase(),nx=(toks[i+1]||'').toLowerCase();
+    const raw=toks[i],nx=(toks[i+1]||'').toLowerCase(),pv=(toks[i-1]||'').toLowerCase();let w=raw.toLowerCase();
+    // missing accents: «no se donde» -> «no sé dónde», «tu estas» -> «tú estás»
+    if(w==='se'&&pv==='no'&&/^(que|qué|donde|dónde|cuando|cuándo|como|cómo|quien|quién|nada|si)$/.test(nx))w='sé';
+    if(/^(esta|estas)$/.test(w)&&((i===0&&isQ)||/^(en|a|al|con|muy|bien|mal|el|la|los|las|un|una|aquí|allí|ahí)$/.test(nx)||/^(yo|tu|tú|él|ella|usted|no|qué|que|dónde|donde|cómo|como|porque|ya|también|quién|cuándo|qué)$/.test(pv)))w=w==='esta'?'está':'estás';
+    if(w==='tu'&&FORMS.get(nx)&&!nounLemma(nx))w='tú';
     if(i===0&&CONJ[w]){conj.push(sign(CONJ[w]));continue}
     if(w==='cuando'&&!isQ){continue}
-    if(/^(este|esta|estos|estas|ese|esa)$/.test(w)&&TIME.has(nx)){continue} // «cuando» que une frases: en LSE basta con el orden
+    if(/^(este|esta|estos|estas|ese|esa)$/.test(w)&&TIME.has(nx)){continue}
+    if(/^(este|esta|estos|estas|ese|esa|esos|esas|aquel|aquella|aquellos|aquellas)$/.test(w)){afterArt=true;continue} // «cuando» que une frases: en LSE basta con el orden
     if(w==='por'&&nx==='qué'){wh.push({glosa:'POR-QUÉ',id:3676,nota:'cejas fruncidas'});i++;continue}
     if(WH[w]&&(isQ||/^[¿]/.test(raw))){const x=WH[w];wh.push(x===x.toUpperCase()?gl(x,'cejas fruncidas'):sign(x,'cejas fruncidas'));continue}
     if(WH[w]&&isQ){continue}
@@ -266,11 +272,11 @@ function clause(toks,isQ,orig){
     if(CLIT.has(w)&&!afterArt){clit=w;continue}
     if(DROP.has(w)){if(w==='de')mode=mode;continue}
     // verb with enclitic (llamarme, levantarse, decirle)
-    let f=FORMS.get(w);
+    let f=FORMS.get(w)||(NF.has(w)&&!nounLemma(w)?NF.get(w):null);
     if(!f){const m=w.match(/^(.+?(?:ar|er|ir|ír|ando|iendo))(me|te|se|nos|os|lo|la|le|los|las|les)$/);if(m&&FORMS.get(m[1].replace(/á(?=ndo)/,'a').replace(/ié(?=ndo)/,'ie')))f=FORMS.get(m[1].replace(/á(?=ndo)/,'a').replace(/ié(?=ndo)/,'ie'))}
     const capName=/^[A-ZÁÉÍÓÚÑ]/.test(raw)&&i>0;
     const isHead=capName?(HEAD.has(w)&&best(w)?w:null):nounLemma(w);
-    const nounContext=afterArt||poss||copula||(i>0&&NUM.has((toks[i-1]||'').toLowerCase()));
+    const nounContext=afterArt||poss||copula||mode==='place'||(i>0&&NUM.has((toks[i-1]||'').toLowerCase()));
     if(f&&!(nounContext&&isHead)&&!(isHead&&isHead===w&&verbs.length&&!/(ar|er|ir)$/.test(w))){
       const v=f.v;afterArt=false;mode=null;copula=false;
       if(v==='ser'||v==='estar'){if(f.p>=0&&implied==null)implied=f.p;seenVerb=true;copula=true;continue}
@@ -317,8 +323,17 @@ function translate(es,IDX,examples){
     return {signos,explicacion:'Frase igual a un ejemplo guardado por el signante nativo.'}}}
   const sentences=es.match(/[^.!?¿¡]+[.!?]*|[¿¡][^?!]+[?!]?/g)||[es];
   let signos=[];
-  for(const sRaw of sentences){
-    const isQ=/\?/.test(sRaw);
+  for(let sRaw of sentences){
+    const isQ=/[?¿]/.test(sRaw);
+    if(isQ){ // quick typing: «donde vives?» -> «dónde vives?»
+      const ACC={que:'qué',quien:'quién',quienes:'quiénes',donde:'dónde',adonde:'adónde',cuando:'cuándo',como:'cómo',cuanto:'cuánto',cuanta:'cuánta',cuantos:'cuántos',cuantas:'cuántas',cual:'cuál',cuales:'cuáles'};
+      const toks=sRaw.split(/(\s+)/);let first=true;
+      for(let k=0;k<toks.length;k++){const t=toks[k];if(/^\s+$/.test(t)||!t)continue;const m=t.match(/^([¿¡]*)(\p{L}+)(.*)$/u);if(!m){continue}
+        const lw=m[2].toLowerCase(),prevW=(toks.slice(0,k).reverse().find(x=>x.trim())||'').replace(/[¿¡]/g,'').toLowerCase();
+        if(ACC[lw]&&(first||m[1]||/^(por|a|de|con|en|para|desde|hasta|y)$/.test(prevW)))toks[k]=m[1]+ACC[lw]+m[3];
+        first=false}
+      sRaw=toks.join('');
+    }
     const parts=sRaw.replace(/[¿¡?!.]/g,' ').split(/[,;:]|\s(?=(?:pero|porque|aunque|cuando|mientras)\s)/i).map(p=>p.trim()).filter(Boolean);
     const cl=[];
     for(const p of parts){
