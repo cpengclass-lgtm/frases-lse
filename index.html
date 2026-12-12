@@ -472,7 +472,7 @@ const LM_OPTS={expectedInputs:[{type:'text',languages:['es']}],expectedOutputs:[
 const AI_SYS=`Eres intérprete de lengua de signos española (LSE). Conviertes una frase en español en una lista de signos (glosas en MAYÚSCULAS) en orden de LSE.
 Orden: TIEMPO, SUJETO, LUGAR, OBJETO, VERBO, NEGACIÓN, PREGUNTA (qué, quién, dónde, cuándo, cómo, cuánto al final).
 Reglas: verbos en infinitivo; sin artículos ni la mayoría de preposiciones; sin ser/estar; recupera el sujeto omitido (YO, TÚ...); sustantivo antes de adjetivo y de número; posesivo delante (MI MADRE); «hay» = HABER al final; NO detrás del verbo; condición con SI primero.
-Te doy un borrador hecho por reglas y los signos del diccionario. Corrige el orden y elige el signo con el sentido correcto. Usa solo ids de la lista; si no hay signo, id null. Nota corta solo si hace falta (cejas arriba, cejas fruncidas, señalar, deletrear).`;
+Te doy un borrador hecho por reglas y los signos del diccionario. Corrige el orden y elige el signo con el sentido correcto. Incluye TODOS los signos del borrador (no omitas ninguno); solo puedes cambiar el orden, cambiar un signo por otro de la lista o añadir uno que falte. Usa solo ids de la lista; si no hay signo, id null. Nota corta solo si hace falta (cejas arriba, cejas fruncidas, señalar, deletrear).`;
 const AI_EX=[
 ['Tengo una cita en el colegio mañana','MAÑANA YO COLEGIO CITA TENER'],
 ['Mi hermano tiene tres perros','MI HERMANO PERRO TRES TENER'],
@@ -499,13 +499,19 @@ async function aiTranslate(es){
   const cand=new Map();for(const x of draft.signos)if(x.id!=null){const e=BYID.get(x.id);cand.set(x.id,`${x.id}=${e.e} (${String(e.d||'').slice(0,40)})`)}
   for(const w of words)for(const x of search(w,3))if(!cand.has(x.id))cand.set(x.id,`${x.id}=${x.e} (${String(x.d||'').slice(0,40)})`);
   const ex=[...AI_EX,...examples.slice(-10).map(x=>[x.es,String(x.lse||'').replace(/\[\d+\]/g,'')])].map(([a,b])=>`Español: ${a}\nLSE: ${b}`).join('\n');
-  const prompt=`Ejemplos:\n${ex}\n\nSignos del diccionario (id=entrada (sentido)):\n${[...cand.values()].slice(0,60).join('\n')}\n\nBorrador por reglas: ${draft.signos.map(x=>x.glosa+(x.id!=null?'['+x.id+']':'')).join(' ')}\n\nFrase: ${es}\nResponde con JSON {"signos":[{"glosa":"...","id":123,"nota":""}]}.`;
+  const prompt=`Ejemplos:\n${ex}\n\nSignos del diccionario (id=entrada (sentido)):\n${[...cand.values()].slice(0,60).join('\n')}\n\nBorrador por reglas: ${draft.signos.map(x=>x.glosa+(x.id!=null?'['+x.id+']':'')).join(' ')}\n\nFrase: ${es}\nResponde con JSON {"signos":[{"glosa":"...","id":123,"nota":""}]} con unos ${draft.signos.length} signos.`;
   try{
-    const out=await Promise.race([s.prompt(prompt,{responseConstraint:AI_SCHEMA}),new Promise((_,ko)=>setTimeout(()=>ko(new Error('tiempo')),45000))]);
+    const sch=JSON.parse(JSON.stringify(AI_SCHEMA));sch.properties.signos.minItems=Math.max(1,draft.signos.length-1);sch.properties.signos.maxItems=draft.signos.length+3;
+    const out=await Promise.race([s.prompt(prompt,{responseConstraint:sch}),new Promise((_,ko)=>setTimeout(()=>ko(new Error('tiempo')),45000))]);
     const j=JSON.parse(out);if(!Array.isArray(j.signos)||!j.signos.length)throw new Error('vacío');
     const byG=new Map(draft.signos.map(x=>[x.glosa,x.id]));
     for(const x of j.signos){x.glosa=String(x.glosa||'').toUpperCase().trim();if(x.id!=null&&!BYID.has(Number(x.id)))x.id=null;if(x.id==null&&byG.get(x.glosa)!=null)x.id=byG.get(x.glosa);x.nota=String(x.nota||'')}
-    return {signos:j.signos.filter(x=>x.glosa),explicacion:'Traducción con la IA de Chrome y las reglas de LSE. Es un borrador: revisa el orden y los signos.'};
+    const res=j.signos.filter(x=>x.glosa);
+    // safety check: a small model sometimes drops signs; if it lost content from the rules draft, keep the draft
+    const key=x=>x.id!=null?'#'+x.id:x.glosa;const got=new Set(res.map(key)),gotG=new Set(res.map(x=>x.glosa));
+    const lost=draft.signos.filter(x=>!got.has(key(x))&&!gotG.has(x.glosa));
+    if(res.length<draft.signos.length-1||lost.length>Math.max(1,Math.floor(draft.signos.length/4))){draft.explicacion='La IA de Chrome dejó signos fuera, así que se muestra la traducción por reglas. Revisa el orden y los signos.';return draft}
+    return {signos:res,explicacion:'Traducción con la IA de Chrome y las reglas de LSE. Es un borrador: revisa el orden y los signos.'};
   }finally{try{s.destroy()}catch{}}
 }
 
