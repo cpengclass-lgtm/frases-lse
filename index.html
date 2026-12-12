@@ -134,7 +134,7 @@ const EI='pedir servir repetir seguir vestir elegir medir corregir conseguir des
 const IRR={
  ser:'soy eres es somos sois son fui fuiste fue fuimos fuisteis fueron era eras éramos erais eran sea seas seamos sean siendo sido',
  estar:'estoy estás está estamos estáis están estuve estuviste estuvo estuvimos estuvieron esté estés estén estando estado',
- ir:'voy vas va vamos vais van fui fuiste fue fuimos fueron iba ibas íbamos iban vaya vayas vayamos vayan yendo ido ve',
+ ir:'iré irás irá iremos iréis irán iría irías iríamos irían voy vas va vamos vais van fui fuiste fue fuimos fueron iba ibas íbamos iban vaya vayas vayamos vayan yendo ido ve',
  haber:'he has ha hemos habéis han hay hubo había habrá habría haya',
  tener:'tengo tienes tiene tenemos tenéis tienen tuve tuviste tuvo tuvimos tuvieron tendré tendrás tendrá tendremos tendrán tendría tenga tengas tengamos tengan ten',
  hacer:'hago haces hace hacemos hacéis hacen hice hiciste hizo hicimos hicieron haré harás hará haremos harán haría haga hagas hagamos hagan hecho haz',
@@ -228,7 +228,7 @@ const TIME=new Set('hoy mañana ayer anteayer ahora luego después antes pronto 
 const WH={'qué':'qué','quién':'quién','quiénes':'quién','dónde':'dónde','adónde':'dónde','cuándo':'cuándo','cómo':'cómo','cuánto':'CUÁNTO','cuánta':'CUÁNTO','cuántos':'CUÁNTO','cuántas':'CUÁNTO','cuál':'cuál','cuáles':'cuál'};
 const NEGW=new Set(['no','nunca','nada','nadie','tampoco','jamás']);
 const NUM=new Set('uno una dos tres cuatro cinco seis siete ocho nueve diez once doce veinte cien mil mucho mucha muchos muchas poco poca pocos pocas todo toda todos todas varios varias bastante bastantes algunos algunas'.split(' '));
-const CONJ={pero:'pero',porque:'porque',aunque:'aunque',si:'si',cuando:'cuando',mientras:'mientras'};
+const CONJ={pero:'pero',porque:'porque',aunque:'aunque',si:'si',mientras:'mientras'};
 const DEF_PREF={'mañana':/siguiente|sigue inmediatamente/i,'tener':/Poseer/i,'querer':/Desear/i,'ir':/Moverse/i,'saber':/noticia/i,'tarde':/Tiempo que hay desde/i,'deber':/obligaci|auxiliar/i};
 function sign(w,note,pref){const x=best(w,pref||DEF_PREF[w]);return {glosa:w.toUpperCase(),id:x?x.id:null,nota:note||''}}
 function gl(g,note){return {glosa:g,id:null,nota:note||''}}
@@ -240,6 +240,8 @@ function clause(toks,isQ,orig){
   for(let i=0;i<toks.length;i++){
     const raw=toks[i],w=raw.toLowerCase(),nx=(toks[i+1]||'').toLowerCase();
     if(i===0&&CONJ[w]){conj.push(sign(CONJ[w]));continue}
+    if(w==='cuando'&&!isQ){continue}
+    if(/^(este|esta|estos|estas|ese|esa)$/.test(w)&&TIME.has(nx)){continue} // «cuando» que une frases: en LSE basta con el orden
     if(w==='por'&&nx==='qué'){wh.push({glosa:'POR-QUÉ',id:3676,nota:'cejas fruncidas'});i++;continue}
     if(WH[w]&&(isQ||/^[¿]/.test(raw))){const x=WH[w];wh.push(x===x.toUpperCase()?gl(x,'cejas fruncidas'):sign(x,'cejas fruncidas'));continue}
     if(WH[w]&&isQ){continue}
@@ -318,7 +320,25 @@ function translate(es,IDX,examples){
   for(const sRaw of sentences){
     const isQ=/\?/.test(sRaw);
     const parts=sRaw.replace(/[¿¡?!.]/g,' ').split(/[,;:]|\s(?=(?:pero|porque|aunque|cuando|mientras)\s)/i).map(p=>p.trim()).filter(Boolean);
-    const cl=parts.map(p=>clause(p.split(/\s+/).filter(Boolean),isQ,p));
+    const cl=[];
+    for(const p of parts){
+      // split a clause at each new conjugated verb: «fui al supermercado ayer | vi un gato»
+      const T=p.split(/\s+/).filter(Boolean),segs=[[]];let hasVerb=false;
+      for(let i=0;i<T.length;i++){const w=T[i].toLowerCase(),f=FORMS.get(w),prev=(T[i-1]||'').toLowerCase();
+        const nounish=ART.has(prev)||POSS[prev]||NUM.has(prev)||(nounLemma(w)&&FORMS.get(prev)&&/^(ser|estar)$/.test(FORMS.get(prev).v));
+        const fn=ART.has(w)||DROP.has(w)||PLACEP.has(w)||KEEPP[w]||POSS[w]||(w in SUBJ)||CLIT.has(w)||WH[w]||NEGW.has(w)||TIME.has(w)||NUM.has(w)||CONJ[w];
+        const finite=f&&!fn&&f.p!==-2&&!/^(ser|estar|haber)$/.test(f.v)&&!nounish&&!(prev==='que'&&/^(tener|haber)$/.test((FORMS.get((T[i-2]||'').toLowerCase())||{}).v||''));
+        if(finite&&hasVerb&&!['que','a','de'].includes(prev)&&!(f.v==='ir'&&(T[i+1]||'').toLowerCase()==='a')){segs.push([])}
+        if(finite)hasVerb=true;segs[segs.length-1].push(T[i])}
+      const out=segs.filter(x=>x.length).map(x=>clause(x,isQ,x.join(' ')));
+      // time signs from any part go first; the same subject is not repeated
+      const isTime=x=>TIME.has(x.glosa.toLowerCase())||/^(PRÓXIMO|PASADO-MAÑANA)$/.test(x.glosa);
+      const times=[];for(const c of out.slice(1))for(let k=c.length-1;k>=0;k--)if(isTime(c[k])){times.unshift(c[k]);c.splice(k,1)}
+      if(out.length){let ins=0;while(ins<out[0].length&&(isTime(out[0][ins])||/^(SI|PERO|PORQUE|AUNQUE|MIENTRAS)$/.test(out[0][ins].glosa)))ins++;out[0].splice(ins,0,...times)}
+      const subjG=new Set(['YO','TÚ','ÉL','NOSOTROS','VOSOTROS','ELLOS','USTED']);let lastSubj=null;
+      for(const c of out){const k=c.findIndex(x=>subjG.has(x.glosa));if(k>=0){if(c[k].glosa===lastSubj)c.splice(k,1);else lastSubj=c[k].glosa}}
+      cl.push([].concat(...out));
+    }
     // condition/time clauses ("si", "cuando") go first
     cl.sort((a,b)=>((b[0]&&/^(SI|CUANDO)$/.test(b[0].glosa))?1:0)-((a[0]&&/^(SI|CUANDO)$/.test(a[0].glosa))?1:0));
     for(const c of cl)signos=signos.concat(c);
