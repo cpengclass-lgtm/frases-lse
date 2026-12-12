@@ -1,0 +1,15 @@
+{
+  "name": "Frases en LSE",
+  "short_name": "Frases LSE",
+  "description": "De español a lengua de signos española, con fotos del diccionario DILSE.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0e6b55",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frases en LSE</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e6b55">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="claude:search" content="Herramienta para construir frases en lengua de signos española (LSE). Se escribe una frase en español, se convierte en glosa con orden de LSE y se muestra como una tira de fotos de signos del diccionario DILSE, que se puede editar, copiar y descargar como imagen para materiales de clase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#13201b,#e8f0ec);--soft:light-dark(#5a6a63,#9db0a7);--line:light-dark(#d9e2de,#2a3a33);--card:light-dark(#f3f7f5,#17231e);--acc:#0f6b55;--acc2:light-dark(#e2f1ec,#173a30);--btn:light-dark(#0f6b55,#7fd6bd);--warn:#b4452a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--acc);color:#fff;padding:22px 16px 26px}
+header div,main{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 6px}
+header p{margin:0;max-width:62ch;opacity:.92}
+main{padding:18px 16px 60px}
+.compose{display:grid;gap:10px}
+textarea{width:100%;font:inherit;font-size:20px;padding:14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical;min-height:90px}
+textarea:focus,input:focus,button:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--btn);background:var(--bg);color:var(--btn);cursor:pointer}
+button.main{background:var(--acc);color:#fff;border-color:var(--acc)}
+button:disabled{opacity:.5;cursor:default}
+.status{color:var(--soft);font-size:15px}
+.status.err{color:var(--warn);font-weight:700}
+.gloss{font-size:22px;font-weight:700;letter-spacing:.02em;margin:22px 0 4px}
+.why{color:var(--soft);font-size:15px;margin:0 0 12px;max-width:80ch}
+.strip{display:flex;flex-wrap:wrap;gap:12px;padding:14px;background:var(--card);border-radius:14px;min-height:120px}
+.tile{width:220px;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px;align-content:start}
+.tile.drag{opacity:.4}.tile.over{border-color:var(--acc)}
+.tile .ph{height:150px;display:grid;place-items:center;background:#fff;border-radius:8px;overflow:hidden}
+.tile img{max-width:100%;max-height:150px}
+.tile .nop{color:#13201b;font-weight:700;font-size:22px;text-align:center;padding:8px}
+.tile .nop small{display:block;font-size:13px;font-weight:400;color:#5a6a63}
+.tile b{font-size:18px;text-align:center}
+.tile .note{font-size:14px;color:var(--soft);text-align:center;font-style:italic}
+.tile .def{font-size:13px;color:var(--soft);line-height:1.35}
+.tile .ctl{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.tile .ctl button{min-height:38px;min-width:38px;padding:2px 9px;font-size:15px}
+.empty{color:var(--soft);padding:20px}
+.panel{margin-top:16px;padding:14px;border:2px solid var(--line);border-radius:12px;display:none}
+.panel.on{display:block}
+.panel h3{margin:0 0 8px;font-size:18px}
+.res{display:grid;gap:6px;margin-top:8px;max-height:340px;overflow:auto}
+.res button{text-align:start;font-weight:400;display:flex;gap:10px;align-items:center;border-width:1px}
+.res img{width:72px;height:48px;object-fit:contain;background:#fff;border-radius:4px;flex:none}
+.res span{font-size:15px}
+input[type=text]{font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);flex:1}
+.out{margin-top:20px}
+.out canvas{max-width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}
+.ex{margin-top:28px;color:var(--soft);font-size:15px}
+.ex li{margin:4px 0}#rulesBox{white-space:pre-wrap;margin-top:10px;padding:12px;border-left:4px solid var(--acc);background:var(--card);border-radius:6px;color:var(--ink)}#rulesBox:empty{display:none}
+footer{color:var(--soft);font-size:14px;max-width:1240px;margin:0 auto;padding:0 16px 30px}
+footer a{color:inherit}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Frases en LSE</h1>
+<p>Escribe una frase en español. La app la pasa a orden de LSE y la muestra con las fotos de los signos. Corrige lo que haga falta y copia la imagen.</p>
+</div></header>
+<main>
+<section class="compose">
+<label for="txt" class="status">Frase en español</label>
+<textarea id="txt" placeholder="Mañana voy al médico con mi madre."></textarea>
+<div class="row">
+<button class="main" id="go">Pasar a LSE</button>
+<button id="addBtn">Añadir signo a mano</button>
+<button id="mOpen" style="display:none">Mejorar con mi chat de Claude</button>
+<label id="aiWrap" class="status" style="display:none"><input type="checkbox" id="useAI" checked> Usar la IA de Chrome</label>
+<span class="status" id="st">Cargando diccionario…</span>
+</div>
+</section>
+
+<section class="panel" id="manual" style="display:none">
+<h3>Traducir con tu chat de Claude</h3>
+<p class="status">Opcional: si la traducción por reglas no te convence, Claude puede proponer otra. En tres pasos:</p>
+<ol class="status"><li>Pulsa <b>Copiar instrucciones</b>.</li><li>Abre un chat nuevo de Claude, pega y envía.</li><li>Copia la respuesta de Claude, pégala aquí y pulsa <b>Usar respuesta</b>.</li></ol>
+<div class="row"><button class="main" id="mCopy">Copiar instrucciones</button><span class="status" id="mSt"></span></div>
+<textarea id="mAns" placeholder="Pega aquí la respuesta de Claude"></textarea>
+<div class="row"><button class="main" id="mUse">Usar respuesta</button><button id="mClose">Cerrar</button></div>
+</section>
+
+<p class="gloss" id="gloss"></p>
+<p class="why" id="why"></p>
+<div class="strip" id="strip"><div class="empty">Aquí aparecerán los signos.</div></div>
+
+<div class="panel" id="panel">
+<h3 id="ptitle">Buscar signo</h3>
+<div class="row"><input type="text" id="q" placeholder="Escribe una palabra, por ejemplo: casa"><button id="pclose">Cerrar</button></div>
+<div class="res" id="res"></div>
+</div>
+
+<div class="row" style="margin-top:16px">
+<button class="main" id="mk" disabled>Crear imagen</button>
+<button id="cpTxt" disabled>Copiar glosa</button>
+<button id="save" disabled>Guardar como ejemplo correcto</button>
+<span class="status" id="st2"></span>
+</div>
+<div class="out" id="out"></div>
+
+<section class="ex"><div id="exBox"></div>
+<div class="row"><button id="learn" disabled>Analizar ejemplos y aprender reglas</button><button id="exExp" style="display:none">Exportar ejemplos</button><button id="exImp" style="display:none">Importar ejemplos</button><input type="file" id="exFile" accept=".json,application/json" hidden><span class="status" id="st3"></span></div>
+<div id="rulesBox"></div></section>
+<section class="ex" id="offBox" style="display:none"><h3>Usar sin internet</h3>
+<p class="status">La app ya funciona sin conexión para las fotos que hayas visto. Para tener los 10.500 signos siempre disponibles (unos 130 MB), descárgalos una vez:</p>
+<div class="row"><button id="offAll">Descargar todos los signos</button><button id="instBtn" style="display:none">Instalar la app</button><span class="status" id="offSt"></span></div></section>
+</main>
+<footer>Fotos de los signos: <a href="https://fundacioncnse-dilse.org/">DILSE, Diccionario de Lengua de Signos Española</a>, Fundación CNSE. Licencia CC BY-NC-SA 3.0: uso sin ánimo de lucro, con este crédito. La glosa automática es un borrador: revísala siempre.</footer>
+
+<script>
+// ---------- built-in rule translator (Spanish -> LSE gloss), no AI ----------
+const RT=(()=>{
+const nrm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ñ/g,'n');
+const P=['yo','tu','el','nos','vos','ellos'];
+const END={
+ ar:{pres:['o','as','a','amos','áis','an'],pret:['é','aste','ó','amos','asteis','aron'],imp:['aba','abas','aba','ábamos','abais','aban'],subj:['e','es','e','emos','éis','en'],ger:'ando',part:'ado'},
+ er:{pres:['o','es','e','emos','éis','en'],pret:['í','iste','ió','imos','isteis','ieron'],imp:['ía','ías','ía','íamos','íais','ían'],subj:['a','as','a','amos','áis','an'],ger:'iendo',part:'ido'},
+ ir:{pres:['o','es','e','imos','ís','en'],pret:['í','iste','ió','imos','isteis','ieron'],imp:['ía','ías','ía','íamos','íais','ían'],subj:['a','as','a','amos','áis','an'],ger:'iendo',part:'ido'}};
+const FUT=['é','ás','á','emos','éis','án'],COND=['ía','ías','ía','íamos','íais','ían'];
+const IE='pensar empezar comenzar querer entender perder cerrar despertar sentar sentir preferir recomendar nevar mentir encender defender calentar merendar fregar regar negar atravesar divertir convertir hervir advertir sugerir'.split(' ');
+const UE='poder volver dormir contar encontrar recordar costar mover llover morir soñar probar mostrar acostar almorzar devolver doler colgar resolver rogar torcer oler volar sonar aprobar'.split(' ');
+const EI='pedir servir repetir seguir vestir elegir medir corregir conseguir despedir reír sonreír freír impedir competir'.split(' ');
+// irregular forms: verb -> space-separated forms (all mapped to that verb); person for the first six of a 'pres' list
+const IRR={
+ ser:'soy eres es somos sois son fui fuiste fue fuimos fuisteis fueron era eras éramos erais eran sea seas seamos sean siendo sido',
+ estar:'estoy estás está estamos estáis están estuve estuviste estuvo estuvimos estuvieron esté estés estén estando estado',
+ ir:'voy vas va vamos vais van fui fuiste fue fuimos fueron iba ibas íbamos iban vaya vayas vayamos vayan yendo ido ve',
+ haber:'he has ha hemos habéis han hay hubo había habrá habría haya',
+ tener:'tengo tienes tiene tenemos tenéis tienen tuve tuviste tuvo tuvimos tuvieron tendré tendrás tendrá tendremos tendrán tendría tenga tengas tengamos tengan ten',
+ hacer:'hago haces hace hacemos hacéis hacen hice hiciste hizo hicimos hicieron haré harás hará haremos harán haría haga hagas hagamos hagan hecho haz',
+ decir:'digo dices dice decimos decís dicen dije dijiste dijo dijimos dijeron diré dirás dirá diremos dirán diría diga digas digamos digan diciendo dicho di',
+ venir:'vengo vienes viene venimos venís vienen vine viniste vino vinimos vinieron vendré vendrás vendrá vendremos vendrán vendría venga vengas vengamos vengan viniendo ven',
+ poner:'pongo pones pone ponemos ponéis ponen puse pusiste puso pusimos pusieron pondré pondrás pondrá pondremos pondrán ponga pongas pongan puesto pon',
+ salir:'salgo sales sale salimos salís salen saldré saldrás saldrá saldremos saldrán salga salgas salgan sal',
+ saber:'sé sabes sabe sabemos sabéis saben supe supiste supo supimos supieron sabré sabrás sabrá sabremos sabrán sepa sepas sepamos sepan',
+ ver:'veo ves ve vemos veis ven vi viste vio vimos visteis vieron veía veías veíamos veían vea veas veamos vean visto',
+ dar:'doy das da damos dais dan di diste dio dimos disteis dieron dé des demos den',
+ poder:'puedo puedes puede podemos podéis pueden pude pudiste pudo pudimos pudieron podré podrás podrá podremos podrán podría podrías pueda puedas podamos puedan pudiendo',
+ querer:'quiero quieres quiere queremos queréis quieren quise quisiste quiso quisimos quisieron querré querrás querrá querremos querrán querría quiera quieras queramos quieran',
+ traer:'traigo traes trae traemos traéis traen traje trajiste trajo trajimos trajeron traiga traigan trayendo',
+ oír:'oigo oyes oye oímos oís oyen oí oíste oyó oímos oyeron oiga oigan oyendo',
+ caer:'caigo caes cae caemos caéis caen caí caíste cayó caímos cayeron caiga caigan cayendo',
+ conocer:'conozco conozca conozcas conozcamos conozcan',
+ conducir:'conduzco conduje condujiste condujo condujimos condujeron conduzca conduzcan',
+ traducir:'traduzco traduje tradujo tradujeron traduzca',
+ parecer:'parezco parezca',nacer:'nazco nazca',crecer:'crezco crezca',ofrecer:'ofrezco ofrezca',agradecer:'agradezco agradezca',
+ jugar:'juego juegas juega jugamos jugáis juegan jugué jugaste jugó jugaron juegue juegues jueguen',
+ dormir:'durmió durmieron durmiendo',morir:'murió murieron muriendo muerto',
+ leer:'leyó leyeron leyendo',creer:'creyó creyeron creyendo',construir:'construyo construyes construye construyen construyó construyeron',
+ escribir:'escrito',abrir:'abierto',romper:'roto',volver:'vuelto',morir2:'',cubrir:'cubierto',
+ elegir:'elijo elija',coger:'cojo coja',escoger:'escojo escoja',proteger:'protejo',dirigir:'dirijo',
+ sentir:'sintió sintieron sintiendo',pedir:'pidió pidieron pidiendo',seguir:'sigo sigues sigue siguen siguió siguieron siga sigan siguiendo',
+ reír:'río ríes ríe reímos reís ríen rió rieron riendo',
+};
+const PERS_IRR={soy:0,eres:1,es:2,somos:3,sois:4,son:5,estoy:0,estás:1,está:2,estamos:3,estáis:4,están:5,voy:0,vas:1,va:2,vamos:3,vais:4,van:5,
+ he:0,has:1,ha:2,hemos:3,han:5,tengo:0,tienes:1,tiene:2,tenemos:3,tenéis:4,tienen:5,hago:0,haces:1,hace:2,hacemos:3,hacen:5,digo:0,dices:1,dice:2,decimos:3,dicen:5,
+ vengo:0,vienes:1,viene:2,venimos:3,vienen:5,pongo:0,salgo:0,sé:0,sabes:1,sabe:2,sabemos:3,saben:5,veo:0,doy:0,puedo:0,puedes:1,puede:2,podemos:3,pueden:5,
+ quiero:0,quieres:1,quiere:2,queremos:3,quieren:5,fui:0,fuiste:1,fue:2,fuimos:3,fueron:5,tuve:0,tuvo:2,hice:0,hizo:2,dije:0,dijo:2,vine:0,vino:2,pude:0,pudo:2,quise:0,quiso:2,
+ juego:0,juegas:1,juega:2,jugamos:3,juegan:5,conozco:0,conduzco:0,traigo:0,oigo:0,caigo:0,iba:-1,íbamos:3,iban:5,era:-1,éramos:3,eran:5,había:-1};
+const FORMS=new Map(); // form -> {v, p}
+const force=(f,v,p)=>{FORMS.set(f.toLowerCase(),{v,p})};
+const add=(f,v,p)=>{f=f.toLowerCase();if(!f)return;const o=FORMS.get(f);if(!o)FORMS.set(f,{v,p});else if(o.v===v&&o.p!==p)o.p=-1};
+const acc=s=>s.replace(/[aeiou](?=[^aeiou]*$)/,m=>({a:'á',e:'é',i:'í',o:'ó',u:'ú'})[m]);
+function stemChange(st,from,to){const i=st.lastIndexOf(from);return i<0?st:st.slice(0,i)+to+st.slice(i+from.length)}
+function conj(inf){
+  const t=inf.slice(-2);if(!END[t])return;const st=inf.slice(0,-2),E=END[t];
+  let st2=st;if(IE.includes(inf))st2=stemChange(st,'e','ie');else if(UE.includes(inf))st2=inf==='jugar'?'jueg':stemChange(st,'o','ue');else if(EI.includes(inf))st2=stemChange(st,'e','i');
+  E.pres.forEach((e,i)=>add((i===3||i===4?st:st2)+e,inf,i));
+  E.subj.forEach((e,i)=>add((i===3||i===4?(EI.includes(inf)?st2:st):st2)+e,inf,i));
+  E.pret.forEach((e,i)=>add(st+e,inf,i));E.imp.forEach((e,i)=>add(st+e,inf,i===0||i===2?-1:i));
+  FUT.forEach((e,i)=>add(inf+e,inf,i));COND.forEach((e,i)=>add(inf+e,inf,i===0||i===2?-1:i));
+  add(st+E.ger,inf,-2);['','a','os','as'].forEach(s=>add(st+E.part.slice(0,-1)+(s?s:'o'),inf,-2));
+  // spelling changes, pretérito yo
+  if(t==='ar'){if(st.endsWith('c'))add(st.slice(0,-1)+'qué',inf,0);if(st.endsWith('g'))add(st+'ué',inf,0);if(st.endsWith('z'))add(st.slice(0,-1)+'cé',inf,0)}
+  add(inf,inf,-2);
+}
+let HEAD=null;
+function init(IDX){
+  if(HEAD)return;HEAD=new Map();
+  for(const x of IDX){const k=x.w.toLowerCase();if(!HEAD.has(k))HEAD.set(k,[]);HEAD.get(k).push(x)}
+  const verbs=new Set([...HEAD.keys()].filter(k=>/^[a-záéíóúñü]+(ar|er|ir|ír)(se)?$/.test(k)).map(k=>k.replace(/se$/,'')));
+  for(const v of Object.keys(IRR))if(v!=='morir2')verbs.add(v);
+  ['ser','estar','haber','ir','tener','gustar','encantar','doler','necesitar','vivir','trabajar','estudiar','comer','beber'].forEach(v=>verbs.add(v));
+  for(const v of verbs)if(!['ir','ser','haber','estar'].includes(v))conj(v.replace('ír','ir'));
+  for(const [v,fs] of Object.entries(IRR))for(const f of fs.split(' '))if(f)force(f,v==='morir2'?'morir':v,f in PERS_IRR?PERS_IRR[f]:-1);
+}
+// pick the best DILSE entry for a headword (main entry, with photo)
+function best(w,pref){
+  const L=(HEAD.get(w)||[]).filter(x=>!x.s);if(!L.length)return null;
+  if(pref){const p=L.find(x=>pref.test(x.d));if(p)return p}
+  return L.find(x=>x.c!=null)||L[0];
+}
+const sub=(w,phrase)=>(HEAD.get(w)||[]).find(x=>x.s&&x.e.toLowerCase().includes('(#'+phrase+')')&&x.c!=null)||(HEAD.get(w)||[]).find(x=>x.s&&x.e.toLowerCase().includes('(#'+phrase+')'));
+function nounLemma(w){
+  const c=[w];
+  if(w.endsWith('ces'))c.push(w.slice(0,-3)+'z');
+  if(w.endsWith('es'))c.push(w.slice(0,-2));
+  if(w.endsWith('s'))c.push(w.slice(0,-1));
+  for(const x of [...c]){if(x.endsWith('a'))c.push(x.slice(0,-1)+'o');if(x.endsWith('ora'))c.push(x.slice(0,-1))}
+  for(const x of c)if(HEAD.has(x)&&best(x))return x;
+  // accents lost/added: compare normalized
+  const n=nrm(w);for(const x of c){const nx=nrm(x);for(const k of HEAD.keys())if(nrm(k)===nx&&best(k))return k}
+  return null;
+}
+const ART=new Set('el la los las un una unos unas lo al del'.split(' '));
+const DROP=new Set('de a en que y e o u ni también muy pues entonces bueno'.split(' '));
+const PLACEP=new Set(['en','a','al','desde','hasta','hacia','por']);
+const KEEPP={con:'con',sin:'sin',para:'para'};
+const POSS={mi:'mi',mis:'mi',tu:'tu',tus:'tu',su:'SU',sus:'SU',nuestro:'NUESTRO',nuestra:'NUESTRO',nuestros:'NUESTRO',nuestras:'NUESTRO',vuestro:'VUESTRO',vuestra:'VUESTRO'};
+const SUBJ={yo:'yo','tú':'tú',tu:null,'él':'él',ella:'él',nosotros:'NOSOTROS',nosotras:'NOSOTROS',vosotros:'VOSOTROS',vosotras:'VOSOTROS',ellos:'ELLOS',ellas:'ELLOS',usted:'USTED',ustedes:'USTEDES'};
+const CLIT=new Set('me te se nos os le les lo la los las'.split(' '));
+const PSUBJ=['yo','tú',null,'NOSOTROS','VOSOTROS',null];
+const EXPER=new Set('gustar encantar doler interesar importar molestar apetecer parecer preocupar faltar quedar'.split(' '));
+const MODAL=new Set('querer poder deber saber necesitar soler preferir'.split(' '));
+const TIME=new Set('hoy mañana ayer anteayer ahora luego después antes pronto temprano siempre lunes martes miércoles jueves viernes sábado domingo semana mes año día noche tarde mediodía madrugada enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre verano invierno primavera otoño navidad hora horas ya todavía'.split(' '));
+const WH={'qué':'qué','quién':'quién','quiénes':'quién','dónde':'dónde','adónde':'dónde','cuándo':'cuándo','cómo':'cómo','cuánto':'CUÁNTO','cuánta':'CUÁNTO','cuántos':'CUÁNTO','cuántas':'CUÁNTO','cuál':'cuál','cuáles':'cuál'};
+const NEGW=new Set(['no','nunca','nada','nadie','tampoco','jamás']);
+const NUM=new Set('uno una dos tres cuatro cinco seis siete ocho nueve diez once doce veinte cien mil mucho mucha muchos muchas poco poca pocos pocas todo toda todos todas varios varias bastante bastantes algunos algunas'.split(' '));
+const CONJ={pero:'pero',porque:'porque',aunque:'aunque',si:'si',cuando:'cuando',mientras:'mientras'};
+const DEF_PREF={'mañana':/siguiente|sigue inmediatamente/i,'tener':/Poseer/i,'querer':/Desear/i,'ir':/Moverse/i,'saber':/noticia/i,'tarde':/Tiempo que hay desde/i,'deber':/obligaci|auxiliar/i};
+function sign(w,note,pref){const x=best(w,pref||DEF_PREF[w]);return {glosa:w.toUpperCase(),id:x?x.id:null,nota:note||''}}
+function gl(g,note){return {glosa:g,id:null,nota:note||''}}
+
+function clause(toks,isQ,orig){
+  const time=[],subj=[],place=[],other=[],verbs=[],modals=[],neg=[],wh=[],conj=[];
+  let copula=false,subjNoun=false,adv=[],mode=null,seenVerb=false,implied=null,exper=null,clit=null,group=null,afterArt=false,poss=null,negVerb=false;
+  const push=(arr,s)=>{arr.push(s)};
+  for(let i=0;i<toks.length;i++){
+    const raw=toks[i],w=raw.toLowerCase(),nx=(toks[i+1]||'').toLowerCase();
+    if(i===0&&CONJ[w]){conj.push(sign(CONJ[w]));continue}
+    if(w==='por'&&nx==='qué'){wh.push(gl('POR-QUÉ','cejas fruncidas'));i++;continue}
+    if(WH[w]&&(isQ||/^[¿]/.test(raw))){const x=WH[w];wh.push(x===x.toUpperCase()?gl(x,'cejas fruncidas'):sign(x,'cejas fruncidas'));continue}
+    if(WH[w]&&isQ){continue}
+    if(NEGW.has(w)){neg.push(w==='no'?sign('no','negación con la cabeza'):sign(w,'negación con la cabeza'));if(w==='no')negVerb=true;continue}
+    if(w==='que'&&(toks[i-1]||'').toLowerCase()==='tener'){continue}
+    // time phrases
+    if(w==='pasado'&&nx==='mañana'){const x=sub('mañana','pasado mañana');time.push(x?{glosa:'PASADO-MAÑANA',id:x.id,nota:''}:gl('PASADO-MAÑANA'));i++;continue}
+    if(w==='fin'&&nx==='de'&&(toks[i+2]||'').toLowerCase()==='semana'){time.push(sign('semana','fin de semana'));i+=2;continue}
+    if(w==='que'&&/^(viene|vienen)$/.test(nx)&&time.length){time.push(gl('PRÓXIMO'));i++;continue}
+    if(/^(próximo|próxima|próximos|siguiente)$/.test(w)){time.push(gl('PRÓXIMO'));continue}
+    if(/^(pasado|pasada)$/.test(w)&&time.length){time.push(sign('pasado'));continue}
+    if(w==='por'&&nx==='la'&&/^(mañana|tarde|noche)$/.test((toks[i+2]||'').toLowerCase())){const t=toks[i+2].toLowerCase();time.push(t==='mañana'?sign('mañana','',/Parte del día/):sign(t));i+=2;continue}
+    if(TIME.has(w)&&!(w==='tarde'&&seenVerb&&!/^(la|esta|por)$/.test((toks[i-1]||'').toLowerCase()))){time.push(sign(w));mode=null;continue}
+    if(ART.has(w)){if(w==='al')mode='place';else if(w==='del'){}afterArt=true;if(mode!=='place'&&mode!=='with')mode=null;continue}
+    if(PLACEP.has(w)){mode=(w==='a'&&!seenVerb&&verbs.length===0&&false)?null:'place';
+      // "a" before a person after a verb = object marker
+      if(w==='a'&&seenVerb&&nx&&!ART.has(nx)&&!POSS[nx]&&/^[A-ZÁÉÍÓÚÑ]/.test(toks[i+1]||''))mode=null;
+      if(w==='por')mode=null;continue}
+    if(KEEPP[w]){const s=sign(KEEPP[w]);if(s.id!=null&&w!=='para')other.push(s);mode='with';continue}
+    if(POSS[w]){poss=POSS[w];continue}
+    if(w in SUBJ&&SUBJ[w]){const g=SUBJ[w];subj.push(g===g.toUpperCase()?gl(g,'señalar'):sign(g));continue}
+    if(CLIT.has(w)&&!afterArt){clit=w;continue}
+    if(DROP.has(w)){if(w==='de')mode=mode;continue}
+    // verb with enclitic (llamarme, levantarse, decirle)
+    let f=FORMS.get(w);
+    if(!f){const m=w.match(/^(.+?(?:ar|er|ir|ír|ando|iendo))(me|te|se|nos|os|lo|la|le|los|las|les)$/);if(m&&FORMS.get(m[1].replace(/á(?=ndo)/,'a').replace(/ié(?=ndo)/,'ie')))f=FORMS.get(m[1].replace(/á(?=ndo)/,'a').replace(/ié(?=ndo)/,'ie'))}
+    const capName=/^[A-ZÁÉÍÓÚÑ]/.test(raw)&&i>0;
+    const isHead=capName?(HEAD.has(w)&&best(w)?w:null):nounLemma(w);
+    const nounContext=afterArt||poss||copula||(i>0&&NUM.has((toks[i-1]||'').toLowerCase()));
+    if(f&&!(nounContext&&isHead)&&!(isHead&&isHead===w&&verbs.length&&!/(ar|er|ir)$/.test(w))){
+      const v=f.v;afterArt=false;mode=null;copula=false;
+      if(v==='ser'||v==='estar'){if(f.p>=0&&implied==null)implied=f.p;seenVerb=true;copula=true;continue}
+      if(v==='ir'&&nx==='a'&&FORMS.get((toks[i+2]||'').toLowerCase())&&/(ar|er|ir)$/.test((toks[i+2]||'').toLowerCase())){if(f.p>=0&&!implied)implied=f.p;i++;seenVerb=true;continue}
+      if(v==='haber'&&w!=='hay'&&w!=='había'&&w!=='habrá'&&w!=='hubo'&&w!=='haya'){if(f.p>=0&&!implied)implied=f.p;seenVerb=true;continue} // auxiliary
+      if(v==='tener'&&nx==='que'){if(f.p>=0&&!implied)implied=f.p;modals.push(sign('deber','',/obligaci|auxiliar/i));i++;seenVerb=true;continue}
+      if(v==='hacer'&&f.p===2&&/^(frío|calor|sol|viento|buen|mal|fresco)$/.test(nx)){seenVerb=true;continue}
+      if(f.p>=0&&implied==null)implied=f.p;
+      if(EXPER.has(v)&&clit){exper=clit}
+      if(MODAL.has(v)&&/(ar|er|ir)$/.test(nx)&&FORMS.get(nx)){modals.push(sign(v));seenVerb=true;continue}
+      verbs.push(sign(v));seenVerb=true;continue}
+    if(NUM.has(w)&&seenVerb&&(!nx||ART.has(nx)||DROP.has(nx)||PLACEP.has(nx))){adv.push(sign(w));continue}
+    // content word
+    let lem=isHead,s;
+    if(lem)s=sign(lem);else{const cap=/^[A-ZÁÉÍÓÚÑ]/.test(raw)&&i>0;s=gl(raw.toUpperCase(),cap?'nombre: deletrear':'')}
+    const grp=[];if(poss){grp.push(poss===poss.toUpperCase()?gl(poss,'señalar'):sign(poss));poss=null}
+    grp.push(s);afterArt=false;
+    // numbers/quantifiers before a noun go after it
+    const prevArr=mode==='place'?place:(!seenVerb&&!subj.length&&mode!=='with'&&!exper?subj:other);
+    if(NUM.has(w)&&toks[i+1]&&!NUM.has(nx)&&!ART.has(nx)&&!DROP.has(nx)){ // hold quantity until next noun
+      const nextLem=nounLemma(nx);if(nextLem&&!FORMS.get(nx)){const n2=[...grp];i++;const g2=sign(nextLem);prevArr.push(g2,...n2);continue}}
+    if(prevArr===subj)subjNoun=true;prevArr.push(...grp);
+  }
+  if(subjNoun&&implied!=null&&[0,1,3,4].includes(implied)&&!subj.some(x=>/^(YO|TÚ)$/.test(x.glosa))){other.unshift(...subj);subj.length=0}
+  if(!subj.length){
+    if(exper&&{me:1,te:1,nos:1,le:1,les:1}[exper]){const m={me:sign('yo'),te:sign('tú'),nos:gl('NOSOTROS','señalar'),le:gl('ÉL','señalar'),les:gl('ELLOS','señalar')};subj.push(m[exper])}
+    else if(implied!=null&&implied>=0&&PSUBJ[implied]){const g=PSUBJ[implied];subj.push(g===g.toUpperCase()?gl(g,'señalar'):sign(g))}
+  }
+  // negative verbs: no saber, no poder, no haber, no tener, no querer
+  if(negVerb&&verbs.length+modals.length){
+    const last=modals.length?modals[modals.length-1]:verbs[verbs.length-1];const v=last.glosa.toLowerCase();
+    const x=sub(v,'no '+v);if(x){last.id=x.id;last.glosa='NO-'+last.glosa;last.nota='verbo negativo';const k=neg.findIndex(n=>n.glosa==='NO');if(k>=0)neg.splice(k,1)}
+  }
+  const out=[...conj,...time,...subj,...place,...other,...verbs,...modals,...adv,...neg,...wh];
+  if(isQ&&!wh.length&&out.length){const l=out[out.length-1];l.nota=(l.nota?l.nota+'; ':'')+'cejas arriba (pregunta sí/no)'}
+  if(conj.length&&conj[0].glosa==='SI'&&out.length>1){const l=out[out.length-1];l.nota=(l.nota?l.nota+'; ':'')+'cejas arriba, pausa'}
+  return out;
+}
+function translate(es,IDX,examples){
+  init(IDX);
+  const key=nrm(es).replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
+  for(const ex of examples||[]){if(nrm(ex.es||'').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim()===key){
+    const signos=[];const re=/([^\s\[(]+)(?:\[(\d+)\])?(?:\s*\(([^)]*)\))?/g;let m;while((m=re.exec(ex.lse))){signos.push({glosa:m[1],id:m[2]?Number(m[2]):null,nota:m[3]||''})}
+    return {signos,explicacion:'Frase igual a un ejemplo guardado por el signante nativo.'}}}
+  const sentences=es.match(/[^.!?¿¡]+[.!?]*|[¿¡][^?!]+[?!]?/g)||[es];
+  let signos=[];
+  for(const sRaw of sentences){
+    const isQ=/\?/.test(sRaw);
+    const parts=sRaw.replace(/[¿¡?!.]/g,' ').split(/[,;:]|\s(?=(?:pero|porque|aunque|cuando|mientras)\s)/i).map(p=>p.trim()).filter(Boolean);
+    const cl=parts.map(p=>clause(p.split(/\s+/).filter(Boolean),isQ,p));
+    // condition/time clauses ("si", "cuando") go first
+    cl.sort((a,b)=>((b[0]&&/^(SI|CUANDO)$/.test(b[0].glosa))?1:0)-((a[0]&&/^(SI|CUANDO)$/.test(a[0].glosa))?1:0));
+    for(const c of cl)signos=signos.concat(c);
+  }
+  return {signos,explicacion:'Traducción automática por reglas (tiempo, sujeto, lugar, objeto, verbo, negación, pregunta). Revisa el orden y los signos.'};
+}
+return {translate,_forms:()=>FORMS};
+})();
+
+// ---------- standalone mode (opened from a downloaded folder, outside Claude) ----------
+const STANDALONE=typeof window.claude==='undefined';
+if(STANDALONE){
+  const LS='frases-lse:';const subs=[];
+  const all=()=>Object.keys(localStorage).filter(k=>k.startsWith(LS)).map(k=>[k.slice(LS.length),JSON.parse(localStorage.getItem(k))]);
+  const fire=()=>subs.forEach(f=>f());
+  const doc=path=>({set:async v=>{localStorage.setItem(LS+path,JSON.stringify(v));fire()},
+    onSnapshot:(cb)=>{const f=()=>{const v=localStorage.getItem(LS+path);cb({exists:v!=null,data:()=>JSON.parse(v)})};subs.push(f);f()}});
+  const collection=name=>({orderBy:key=>({onSnapshot:(cb)=>{const f=()=>{const docs=all().filter(([k])=>k.startsWith(name+'/')).map(([k,v])=>({id:k,data:()=>v})).sort((a,b)=>(a.data()[key]||0)-(b.data()[key]||0));cb({docs})};subs.push(f);f()}})});
+  const downloads={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.appendChild(a);a.click();a.remove()}};
+  window.claude={use:async n=>n==='db'?{doc,collection}:n==='downloads'?downloads:null};
+}
+const loadScript=src=>new Promise((ok,ko)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=ko;document.head.appendChild(t)});
+const FILE_MODE=location.protocol==='file:';
+window.LSE_CHUNK_WAIT={};window.LSE_CHUNK=(c,m)=>{const w=window.LSE_CHUNK_WAIT[c];if(w)w(m)};
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();
+let learned='',IDX=[],BYID=new Map(),chunks=new Map(),seq=[],picking=null,examples=[],sample=null,db=null,lastEs='';
+
+// ---------- data ----------
+async function loadIndex(){
+  let raw;if(FILE_MODE){await loadScript('data/index.js');raw=window.LSE_INDEX}else{const r=await fetch('data/index.json');raw=await r.json()}IDX=raw.map(a=>({id:a[0],e:a[1],d:a[2],s:a[3],u:a[4],c:a[5]}));
+  for(const x of IDX){x.w=x.e.replace(/\s*\(.*$/,'').split(',')[0].trim();x.h=norm(x.w);x.n=norm(x.e);BYID.set(x.id,x)}
+}
+function chunk(c){if(!chunks.has(c))chunks.set(c,FILE_MODE?new Promise((ok,ko)=>{window.LSE_CHUNK_WAIT[c]=ok;loadScript('data/p/'+c+'.js').catch(ko)}):fetch('data/p/'+c+'.json').then(r=>r.json()));return chunks.get(c)}
+async function photo(id){const x=BYID.get(id);if(!x||x.c==null)return null;const m=await chunk(x.c);return m[id]?'data:image/jpeg;base64,'+m[id]:null}
+function search(t,limit=12){
+  const q=norm(t);if(!q)return[];
+  const sc=x=>{let s=0;if(x.h===q)s=100;else if(x.n===q)s=95;else if(x.h.startsWith(q))s=60-Math.min(30,x.h.length-q.length);
+    else if(x.s&&new RegExp('(^|[^a-z])'+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z]|$)').test(x.n))s=50;else return 0;
+    if(x.c!=null)s+=10;if(!x.s)s+=5;return s};
+  return IDX.map(x=>[sc(x),x]).filter(a=>a[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,limit).map(a=>a[1]);
+}
+const letterId=ch=>{const L=IDX.filter(x=>!x.s&&x.w.toLowerCase()===ch&&/letra/i.test(x.d));return L.length?L[0].id:null};
+
+// ---------- strip ----------
+function render(){
+  const s=$('strip');
+  if(!seq.length){s.innerHTML='<div class="empty">Aquí aparecerán los signos.</div>'}
+  else s.innerHTML=seq.map((t,i)=>{const x=BYID.get(t.id);return `<div class="tile" draggable="true" data-i="${i}">
+    <div class="ph" data-ph="${i}">${x&&x.c!=null?'':`<div class="nop">${esc(t.g)}<small>${x?'sin foto en la app':'no está en DILSE'}</small></div>`}</div>
+    <b>${esc(t.g)}</b>${t.n?`<div class="note">${esc(t.n)}</div>`:''}
+    ${x?`<div class="def">${esc(x.e)}: ${esc(x.d)}</div>`:''}
+    <div class="ctl"><button data-a="l" data-i="${i}" aria-label="Mover a la izquierda">←</button><button data-a="r" data-i="${i}" aria-label="Mover a la derecha">→</button>
+    <button data-a="c" data-i="${i}" aria-label="Cambiar signo">Cambiar</button><button data-a="n" data-i="${i}" aria-label="Nota">Nota</button><button data-a="x" data-i="${i}" aria-label="Quitar">✕</button></div>
+    ${x?`<a class="def" href="https://fundacioncnse-dilse.org/termino/${encodeURI(x.u)}">Ver vídeo en DILSE</a>`:''}</div>`}).join('');
+  seq.forEach(async(t,i)=>{const p=await photo(t.id);const el=s.querySelector(`[data-ph="${i}"]`);if(p&&el){const im=new Image();im.alt=t.g;im.src=p;el.replaceChildren(im)}});
+  $('gloss').textContent=seq.map(t=>t.g+(t.n?` (${t.n})`:'')).join('  ');
+  for(const b of ['mk','cpTxt','save'])$(b).disabled=!seq.length;
+}
+$('strip').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;const i=+b.dataset.i,a=b.dataset.a;
+  if(a==='l'&&i>0)[seq[i-1],seq[i]]=[seq[i],seq[i-1]];
+  else if(a==='r'&&i<seq.length-1)[seq[i+1],seq[i]]=[seq[i],seq[i+1]];
+  else if(a==='x')seq.splice(i,1);
+  else if(a==='n'){openNote(i);return}
+  else if(a==='c'){openPick(i);return}
+  render();
+});
+let dragI=null;
+$('strip').addEventListener('dragstart',e=>{const t=e.target.closest('.tile');if(!t)return;dragI=+t.dataset.i;t.classList.add('drag')});
+$('strip').addEventListener('dragover',e=>{const t=e.target.closest('.tile');if(t){e.preventDefault();t.classList.add('over')}});
+$('strip').addEventListener('dragleave',e=>{const t=e.target.closest('.tile');if(t)t.classList.remove('over')});
+$('strip').addEventListener('drop',e=>{const t=e.target.closest('.tile');if(!t||dragI==null)return;e.preventDefault();const j=+t.dataset.i;const [m]=seq.splice(dragI,1);seq.splice(j,0,m);dragI=null;render()});
+$('strip').addEventListener('dragend',()=>{dragI=null;document.querySelectorAll('.tile').forEach(t=>t.classList.remove('drag','over'))});
+
+// ---------- pick / add / note ----------
+function openPick(i){picking=i;$('panel').classList.add('on');$('ptitle').textContent=i==null?'Añadir un signo':'Cambiar el signo «'+seq[i].g+'»';
+  $('q').value=i==null?'':norm(seq[i].g);showRes();$('q').focus()}
+function openNote(i){picking={note:i};$('panel').classList.add('on');$('ptitle').textContent='Nota para «'+seq[i].g+'» (por ejemplo: cejas arriba)';
+  $('q').value=seq[i].n||'';$('res').innerHTML='<button id="okNote" class="main">Guardar nota</button>';$('q').focus()}
+async function showRes(){
+  if(picking&&picking.note!=null)return;
+  const r=search($('q').value,15);
+  const spell=$('q').value.trim()?`<button data-sp="1"><span><b>Deletrear «${esc($('q').value.trim().toUpperCase())}»</b> con el alfabeto manual</span></button>`:'';
+  const txt=$('q').value.trim()?`<button data-tx="1"><span><b>${esc($('q').value.trim().toUpperCase())}</b> como texto, sin foto</span></button>`:'';
+  $('res').innerHTML=r.map(x=>`<button data-id="${x.id}"><img alt="" data-im="${x.id}"><span><b>${esc(x.e)}</b> ${x.c==null?'(sin foto)':''}<br>${esc(x.d)}</span></button>`).join('')+spell+txt;
+  for(const x of r){const p=await photo(x.id);const im=$('res').querySelector(`[data-im="${x.id}"]`);if(p&&im)im.src=p}
+}
+$('q').addEventListener('input',()=>{clearTimeout(showRes.t);showRes.t=setTimeout(showRes,200)});
+$('pclose').onclick=()=>{$('panel').classList.remove('on');picking=null};
+$('addBtn').onclick=()=>openPick(null);
+$('res').addEventListener('click',e=>{
+  if(e.target.closest('#okNote')){seq[picking.note].n=$('q').value.trim();$('panel').classList.remove('on');picking=null;render();return}
+  const b=e.target.closest('button');if(!b)return;let items=[];const w=$('q').value.trim();
+  if(b.dataset.id){const x=BYID.get(+b.dataset.id);items=[{g:(x.s?x.e.replace(/^.*\(#\s*/,'').replace(/\)\s*$/,''):x.w).toUpperCase(),id:x.id,n:''}]}
+  else if(b.dataset.sp){items=[...w.toLowerCase().normalize('NFC').replace(/[áàä]/g,'a').replace(/[éèë]/g,'e').replace(/[íìï]/g,'i').replace(/[óòö]/g,'o').replace(/[úùü]/g,'u').replace(/[^a-zñ]/g,'')].map(ch=>({g:ch.toUpperCase(),id:letterId(ch),n:'dactilología'}))}
+  else if(b.dataset.tx){items=[{g:w.toUpperCase(),id:null,n:''}]}
+  if(picking==null)seq.push(...items);else seq.splice(picking,1,...items);
+  $('panel').classList.remove('on');picking=null;render();
+});
+
+// ---------- Claude: Spanish -> LSE gloss ----------
+const RULES=`Eres intérprete experto en lengua de signos española (LSE). Convierte la frase en español a una secuencia de signos (glosa) en orden natural de LSE.
+
+PLANTILLA DE ORDEN (de izquierda a derecha; omite lo que no haya):
+  TIEMPO → SUJETO → LUGAR/ESCENARIO → OBJETO o TEMA → VERBO → NEGACIÓN → INTERROGATIVO
+  - Este orden sigue las gramáticas de LSE (CNLSE; Herrero; Cabeza y Fernández): «las circunstancias de tiempo y lugar ocupan la primera posición», el verbo tiende al final (SOV), la negación es siempre posverbal y los interrogativos van al final de la cláusula.
+  - Corrección de un signante nativo: el sujeto va justo después del tiempo y ANTES del lugar. «Tengo una cita en el colegio mañana» → MAÑANA YO COLEGIO CITA TENER.
+
+REGLAS DETALLADAS
+1. Tiempo primero (AYER, HOY, MAÑANA, LUNES, POR-LA-MAÑANA, HORA OCHO). No se conjuga el verbo: el pasado se marca con YA o con el adverbio de tiempo; el futuro con MAÑANA, LUEGO, FUTURO.
+2. Sujeto explícito como pronombre (YO, TÚ, ÉL/ELLA, NOSOTROS) o nombre. Si la frase española lo omite («tengo»), recupéralo (YO).
+3. Lugar o escenario antes de la acción (COLEGIO, CASA, MÉDICO como lugar). En existenciales con «hay»: LUGAR + COSA + CANTIDAD + HABER (COLEGIO ESTUDIANTE MUCHO HABER).
+4. Fondo antes que figura: primero lo grande o fijo, luego lo que se mueve o se sitúa (MESA LIBRO ENCIMA).
+5. Objeto antes del verbo (YO MANZANA COMER). Con objeto largo o modificado se admite SVO, pero prefiere SOV.
+6. Verbo al final, en forma base. Tener/poseer y haber van al final (YO EXAMEN TRES TENER). Sin cópula: ser/estar desaparecen (PAULA TRISTE; ÉL MÉDICO).
+7. Sustantivo + adjetivo, sustantivo + número o cantidad (CASA GRANDE, COCHE MUCHO, AMIGO CUATRO).
+8. Posesivo delante del sustantivo (MI AMIGO, SU MADRE), con el signo posesivo si existe.
+9. Plural: cantidad o número tras el sustantivo, o MUCHOS/VARIOS. No añadas «s».
+10. Negación: NO detrás del verbo (YO CONDUCIR NO). Si DILSE tiene un verbo negativo propio (p. ej. «saber (#no saber)», «haber (#no haber)», «poder (#no poder)»), úsalo en lugar de VERBO + NO. Nota: "negación con la cabeza".
+11. Preguntas qu- (QUÉ, QUIÉN, DÓNDE, CUÁNDO, CÓMO, POR-QUÉ, CUÁNTO, CUÁL) al final; nota "cejas fruncidas" en el interrogativo. Preguntas sí/no: mismo orden que la afirmativa; nota "cejas arriba" en el último signo.
+12. Condicional: SI + condición primero, luego la consecuencia; nota "cejas arriba" en la condición.
+13. Tópico: si algo es el tema de la frase, puede ir al principio (tras el tiempo) con nota "cejas arriba, pausa".
+14. Elimina artículos, la mayoría de preposiciones (a, de, en, con, para) y conjunciones vacías. Mantén CON o PARA solo si DILSE tiene un signo con ese sentido y aporta significado.
+15. Las expresiones fijas españolas se traducen por su sentido (de nada → NADA (#de nada) si existe).
+
+BÚSQUEDA DE SIGNOS
+Llama UNA vez a la herramienta buscar_signos con la forma base de todas las palabras con contenido (incluye pronombres, verbos en infinitivo y posibles verbos negativos como «no saber»). Si falta alguna, puedes llamarla otra vez. Elige el id cuya definición coincide con el sentido de la frase; prefiere entradas con foto. Si no hay signo, usa id null.
+
+Responde SOLO con JSON, sin texto alrededor: {"signos":[{"glosa":"MAÑANA","id":9543,"nota":""}],"explicacion":"una frase corta en español sobre el orden elegido"}`;
+async function translate(){
+  const es=$('txt').value.trim();if(!es)return;
+  if(!sample){lastEs=es;
+    if(aiState!=='unavailable'&&$('useAI').checked){$('go').disabled=true;$('st').className='status';$('st').textContent='Pensando el orden con la IA de Chrome…';
+      try{applyAnswer(JSON.stringify(await aiTranslate(es)));$('go').disabled=false;return}catch(e){console.warn('IA',e);$('go').disabled=false;window.__aiErr=String(e&&e.message||e)}}
+    try{applyAnswer(JSON.stringify(RT.translate(es,IDX,examples)));if(window.__aiErr){$('st').textContent='La IA de Chrome no respondió ('+window.__aiErr.slice(0,80)+'): traducido con las reglas.';window.__aiErr=null}}catch(e){$('st').className='status err';$('st').textContent='No se pudo traducir. Añade los signos a mano.'}if(!STANDALONE)$('mOpen').style.display='';return}
+  $('go').disabled=true;$('st').className='status';$('st').textContent='Pensando el orden en LSE…';lastEs=es;
+  const ex=examples.slice(-25).map(x=>`Español: ${x.es}\nLSE: ${x.lse}`).join('\n\n');
+  const prompt=RULES+(learned?`\n\nREGLAS APRENDIDAS DE LAS CORRECCIONES DEL SIGNANTE NATIVO (tienen prioridad sobre las anteriores):\n${learned}`:'')+(ex?`\n\nEjemplos corregidos por un signante nativo (síguelos como modelo):\n${ex}`:'')+`\n\nFrase: ${es}`;
+  try{
+    const r=await sample(prompt,{modelTier:'default',cache:false,tools:[{name:'buscar_signos',description:'Busca VARIAS palabras a la vez en el diccionario DILSE (forma base de cada una). Devuelve, por palabra, hasta 8 entradas con id, entrada, definición y si hay foto. Llámala una sola vez con todas las palabras de la frase.',
+      inputSchema:{type:'object',properties:{palabras:{type:'array',items:{type:'string'}}},required:['palabras']},
+      execute:({palabras})=>Object.fromEntries((Array.isArray(palabras)?palabras:[String(palabras)]).slice(0,30).map(w=>[String(w),search(String(w),8).map(x=>({id:x.id,entrada:x.e,definicion:x.d,foto:x.c!=null}))]))}]});
+    applyAnswer(r.text||'');
+  }catch(err){try{applyAnswer(JSON.stringify(RT.translate(es,IDX,examples)));$('st').textContent='Claude no respondió: traducido con las reglas de la app. Revisa el resultado.'}catch{$('st').className='status err';$('st').textContent='No se pudo traducir. Añade los signos a mano.'}}
+  $('go').disabled=false;
+}
+
+// ---------- Chrome built-in AI (Gemini Nano via the Prompt API) ----------
+const LM_OPTS={expectedInputs:[{type:'text',languages:['es']}],expectedOutputs:[{type:'text',languages:['es']}]};
+const AI_SYS=`Eres intérprete de lengua de signos española (LSE). Conviertes una frase en español en una lista de signos (glosas en MAYÚSCULAS) en orden de LSE.
+Orden: TIEMPO, SUJETO, LUGAR, OBJETO, VERBO, NEGACIÓN, PREGUNTA (qué, quién, dónde, cuándo, cómo, cuánto al final).
+Reglas: verbos en infinitivo; sin artículos ni la mayoría de preposiciones; sin ser/estar; recupera el sujeto omitido (YO, TÚ...); sustantivo antes de adjetivo y de número; posesivo delante (MI MADRE); «hay» = HABER al final; NO detrás del verbo; condición con SI primero.
+Te doy un borrador hecho por reglas y los signos del diccionario. Corrige el orden y elige el signo con el sentido correcto. Usa solo ids de la lista; si no hay signo, id null. Nota corta solo si hace falta (cejas arriba, cejas fruncidas, señalar, deletrear).`;
+const AI_EX=[
+['Tengo una cita en el colegio mañana','MAÑANA YO COLEGIO CITA TENER'],
+['Mi hermano tiene tres perros','MI HERMANO PERRO TRES TENER'],
+['Hay muchos estudiantes en el colegio','COLEGIO ESTUDIANTE MUCHO HABER'],
+['¿Dónde vives?','TÚ VIVIR DÓNDE'],
+['Me gusta mucho el chocolate','YO CHOCOLATE GUSTAR MUCHO'],
+['Mi padre no come carne','MI PADRE CARNE COMER NO'],
+['Si llueve, no vamos a la playa','SI LLOVER, NOSOTROS PLAYA IR NO']];
+const AI_SCHEMA={type:'object',properties:{signos:{type:'array',items:{type:'object',properties:{glosa:{type:'string'},id:{type:['integer','null']},nota:{type:'string'}},required:['glosa','id']}}},required:['signos']};
+let lmBase=null,aiState='unavailable';
+async function aiCheck(){if(!('LanguageModel' in self))return 'unavailable';try{aiState=await LanguageModel.availability(LM_OPTS)}catch{aiState='unavailable'}return aiState}
+async function aiSession(){
+  if(lmBase)return lmBase;
+  lmBase=await LanguageModel.create({...LM_OPTS,initialPrompts:[{role:'system',content:AI_SYS}],
+    monitor(m){m.addEventListener('downloadprogress',e=>{$('st').className='status';$('st').textContent='Descargando la IA de Chrome (solo la primera vez)… '+Math.round(e.loaded*100)+'%'})}});
+  aiState='available';return lmBase;
+}
+async function aiTranslate(es){
+  const draft=RT.translate(es,IDX,examples);
+  if(/^Frase igual/.test(draft.explicacion))return draft;
+  const base=await aiSession();const s=typeof base.clone==='function'?await base.clone():await LanguageModel.create({...LM_OPTS,initialPrompts:[{role:'system',content:AI_SYS}]});
+  const STOP=new Set('el la los las un una unos unas lo al del de a en que y e o u por con para se me te le les nos os mi tu su es son está están muy'.split(' '));
+  const words=[...new Set(es.toLowerCase().match(/[a-záéíóúüñ]+/g)||[])].filter(w=>w.length>2&&!STOP.has(w)).slice(0,20);
+  const cand=new Map();for(const x of draft.signos)if(x.id!=null){const e=BYID.get(x.id);cand.set(x.id,`${x.id}=${e.e} (${String(e.d||'').slice(0,40)})`)}
+  for(const w of words)for(const x of search(w,3))if(!cand.has(x.id))cand.set(x.id,`${x.id}=${x.e} (${String(x.d||'').slice(0,40)})`);
+  const ex=[...AI_EX,...examples.slice(-10).map(x=>[x.es,String(x.lse||'').replace(/\[\d+\]/g,'')])].map(([a,b])=>`Español: ${a}\nLSE: ${b}`).join('\n');
+  const prompt=`Ejemplos:\n${ex}\n\nSignos del diccionario (id=entrada (sentido)):\n${[...cand.values()].slice(0,60).join('\n')}\n\nBorrador por reglas: ${draft.signos.map(x=>x.glosa+(x.id!=null?'['+x.id+']':'')).join(' ')}\n\nFrase: ${es}\nResponde con JSON {"signos":[{"glosa":"...","id":123,"nota":""}]}.`;
+  try{
+    const out=await Promise.race([s.prompt(prompt,{responseConstraint:AI_SCHEMA}),new Promise((_,ko)=>setTimeout(()=>ko(new Error('tiempo')),45000))]);
+    const j=JSON.parse(out);if(!Array.isArray(j.signos)||!j.signos.length)throw new Error('vacío');
+    const byG=new Map(draft.signos.map(x=>[x.glosa,x.id]));
+    for(const x of j.signos){x.glosa=String(x.glosa||'').toUpperCase().trim();if(x.id!=null&&!BYID.has(Number(x.id)))x.id=null;if(x.id==null&&byG.get(x.glosa)!=null)x.id=byG.get(x.glosa);x.nota=String(x.nota||'')}
+    return {signos:j.signos.filter(x=>x.glosa),explicacion:'Traducción con la IA de Chrome y las reglas de LSE. Es un borrador: revisa el orden y los signos.'};
+  }finally{try{s.destroy()}catch{}}
+}
+
+function applyAnswer(txt){
+  let j=null;const m=txt.match(/\{[\s\S]*\}/);
+  if(m){try{j=JSON.parse(m[0])}catch{}}
+  if(!j){const line=txt.split('\n').map(l=>l.trim()).find(l=>/^[A-ZÁÉÍÓÚÜÑ0-9()\-\[\] ]{2,}$/.test(l)&&/[A-ZÁÉÍÓÚÑ]{2}/.test(l));
+    if(!line)throw new Error('sin glosa');j={signos:line.replace(/\[[^\]]*\]/g,'').split(/\s+/).filter(Boolean).map(g=>({glosa:g,id:null}))}}
+  seq=(j.signos||[]).map(s=>{const g=String(s.glosa||'').toUpperCase();let id=Number(s.id);
+    if(!BYID.has(id)){const hit=search(g,5).find(x=>x.h===norm(g)||norm(x.e)===norm(g));id=hit?hit.id:null}
+    return {g,id,n:String(s.nota||'')}});
+  if(!seq.length)throw new Error('vacío');
+  $('why').textContent=j.explicacion||'';
+  $('st').className='status';$('st').textContent='Revisa el orden y los signos. Puedes moverlos, cambiarlos o quitarlos.';
+  render();$('out').innerHTML='';
+}
+function manualPrompt(es){
+  const ex=examples.slice(-25).map(x=>`Español: ${x.es}\nLSE: ${x.lse}`).join('\n\n');
+  const words=[...new Set(es.toLowerCase().match(/[a-záéíóúüñ]+/g)||[])].filter(w=>w.length>1).slice(0,30);
+  const cand=words.map(w=>{const r=search(w,5);return r.length?`${w}: `+r.map(x=>`${x.id}=${x.e} (${String(x.d||'').slice(0,60)})`).join('; '):`${w}: (sin coincidencias)`}).join('\n');
+  return RULES.replace(/Llama UNA vez a la herramienta buscar_signos[^\n]*/,'Abajo tienes los signos candidatos del diccionario DILSE para las palabras de la frase (id=entrada (definición)). Elige el id cuyo sentido encaja. Si el verbo está conjugado o falta el signo, escribe la glosa en forma base (infinitivo, singular) y pon id null.')
+   +(learned?`\n\nREGLAS APRENDIDAS DE LAS CORRECCIONES DEL SIGNANTE NATIVO (tienen prioridad sobre las anteriores):\n${learned}`:'')
+   +(ex?`\n\nEjemplos corregidos por un signante nativo (síguelos como modelo):\n${ex}`:'')
+   +`\n\nSignos candidatos:\n${cand}\n\nFrase: ${es}`;
+}
+$('mCopy').onclick=async()=>{const es=$('txt').value.trim();if(!es){$('mSt').textContent='Escribe antes la frase arriba.';return}
+  lastEs=es;const t=manualPrompt(es);
+  try{await navigator.clipboard.writeText(t);$('mSt').textContent='Copiado. Pégalo en un chat nuevo de Claude.'}
+  catch{$('mAns').value=t;$('mAns').select();$('mSt').textContent='No se pudo copiar solo: copia el texto seleccionado abajo, y luego borra la caja y pega la respuesta.'}};
+$('mUse').onclick=()=>{try{applyAnswer($('mAns').value);$('mSt').textContent='';$('mAns').value=''}catch{$('mSt').textContent='No encuentro la glosa en lo que has pegado. Pega la respuesta completa de Claude.'}};
+$('mOpen').onclick=()=>{$('manual').style.display='block';$('manual').scrollIntoView({behavior:'smooth'})};
+$('mClose').onclick=()=>{$('manual').style.display='none'};
+$('go').onclick=translate;
+$('txt').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))translate()});
+
+// ---------- image output ----------
+let lastBlob=null;
+async function makeImage(){
+  await document.fonts.ready;
+  const W=260,PH=170,pad=16,gap=14,cols=Math.min(seq.length,Math.max(1,Math.min(5,seq.length)));
+  const rows=Math.ceil(seq.length/cols),TH=PH+70;
+  const cw=pad*2+cols*W+(cols-1)*gap,ch=pad*2+rows*TH+(rows-1)*gap+30;
+  const c=document.createElement('canvas');c.width=cw*2;c.height=ch*2;const g=c.getContext('2d');g.scale(2,2);
+  g.fillStyle='#fff';g.fillRect(0,0,cw,ch);
+  for(let i=0;i<seq.length;i++){
+    const t=seq[i],x=pad+(i%cols)*(W+gap),y=pad+Math.floor(i/cols)*(TH+gap);
+    g.strokeStyle='#d9e2de';g.lineWidth=2;g.strokeRect(x,y,W,TH);
+    const p=await photo(t.id);
+    if(p){const im=new Image();im.src=p;await im.decode();const s=Math.min((W-12)/im.width,PH/im.height);const iw=im.width*s,ih=im.height*s;g.drawImage(im,x+(W-iw)/2,y+6+(PH-ih)/2,iw,ih)}
+    else{g.fillStyle='#f3f7f5';g.fillRect(x+6,y+6,W-12,PH);g.fillStyle='#5a6a63';g.font='15px "Atkinson Hyperlegible",sans-serif';g.textAlign='center';g.fillText('sin foto',x+W/2,y+6+PH/2)}
+    g.fillStyle='#13201b';g.textAlign='center';g.font='bold 22px "Atkinson Hyperlegible",sans-serif';g.fillText(t.g,x+W/2,y+PH+36,W-10);
+    if(t.n){g.fillStyle='#0f6b55';g.font='italic 15px "Atkinson Hyperlegible",sans-serif';g.fillText(t.n,x+W/2,y+PH+58,W-10)}
+  }
+  g.fillStyle='#5a6a63';g.textAlign='left';g.font='12px "Atkinson Hyperlegible",sans-serif';
+  g.fillText('Signos: DILSE, Fundación CNSE (fundacioncnse-dilse.org). CC BY-NC-SA 3.0',pad,ch-14,cw-pad*2);
+  lastBlob=await new Promise(r=>c.toBlob(r,'image/png'));
+  $('out').innerHTML='<div class="row" style="margin-bottom:10px"><button class="main" id="cpImg">Copiar imagen</button><button id="dlImg">Descargar PNG</button></div>';
+  c.style.width=cw+'px';$('out').appendChild(c);
+  $('cpImg').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':lastBlob})]);$('st2').textContent='Imagen copiada. Pégala en tu documento.'}catch{$('st2').textContent='Tu navegador no deja copiar la imagen. Usa «Descargar PNG» o mantén pulsada la imagen.'}};
+  $('dlImg').onclick=async()=>{const d=await claude.use('downloads');if(!d){$('st2').textContent='Descarga no disponible aquí. Usa «Copiar imagen» o mantén pulsada la imagen.';return}
+    try{await d.save({filename:'frase-lse.png',data:lastBlob});$('st2').textContent=''}catch{$('st2').textContent='No se descargó.'}};
+  $('out').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+$('mk').onclick=makeImage;
+$('cpTxt').onclick=async()=>{try{await navigator.clipboard.writeText($('gloss').textContent);$('st2').textContent='Glosa copiada.'}catch{$('st2').textContent='No se pudo copiar.'}};
+
+// ---------- examples (native signer corrections) ----------
+function showEx(){$('exBox').innerHTML=examples.length?`<h3>Ejemplos guardados (${examples.length})</h3><p>La app los usa como modelo para las próximas frases.</p><ul>${examples.slice(-8).reverse().map(x=>`<li>${esc(x.es)} → <b>${esc(x.lse)}</b></li>`).join('')}</ul>`:''}
+$('save').onclick=async()=>{
+  const es=lastEs||$('txt').value.trim();if(!es){$('st2').textContent='Escribe primero la frase en español.';return}
+  const lse=seq.map(t=>t.g+(t.id?`[${t.id}]`:'')+(t.n?` (${t.n})`:'')).join(' ');
+  if(!db){$('st2').textContent='No se pueden guardar ejemplos aquí.';return}
+  try{await db.doc('ejemplos/e'+Date.now()+Math.random().toString(36).slice(2,6)).set({es,lse,t:Date.now()});$('st2').textContent='Guardado. La app lo usará como modelo.'}catch{$('st2').textContent='No se pudo guardar (hace falta permiso de edición).'}
+};
+
+async function learn(){
+  if(!sample||!db||!examples.length)return;
+  $('learn').disabled=true;$('st3').textContent='Analizando '+examples.length+' ejemplos…';
+  const ex=examples.map(x=>`Español: ${x.es}\nLSE correcto: ${x.lse}`).join('\n\n');
+  const p=`Eres lingüista de la lengua de signos española (LSE). Un signante nativo sordo ha corregido estas frases. Haz un metaanálisis: busca los patrones de orden y de elección de signos que se repiten, compáralos con estas reglas de partida y escribe las reglas que explican sus correcciones.
+
+Reglas de partida:
+${RULES.split('BÚSQUEDA DE SIGNOS')[0]}
+
+Ejemplos corregidos:
+${ex}
+
+Escribe entre 3 y 12 reglas breves en español, una por línea, empezando por "- ". Cada regla: el patrón, un ejemplo en glosa sacado de los ejemplos, y entre corchetes cuántos ejemplos la apoyan. Si un ejemplo contradice una regla de partida, dilo. No inventes nada que los ejemplos no muestren. Solo las líneas, sin introducción.`;
+  try{const r=await sample(p,{modelTier:'complex',cache:false});const txt=(r.text||'').trim();if(!txt)throw 0;
+    await db.doc('reglas/aprendidas').set({texto:txt,n:examples.length,t:Date.now()});$('st3').textContent='Reglas actualizadas. Se usan en las próximas frases.'}
+  catch(e){$('st3').textContent=e&&e.code==='rate_limited'?'Demasiadas peticiones. Espera un momento.':'No se pudo analizar (hace falta permiso de edición).'}
+  $('learn').disabled=false;
+}
+$('learn').onclick=learn;
+function showRules(){$('rulesBox').textContent=learned?'Reglas aprendidas de los ejemplos:\n'+learned:''}
+
+// ---------- start ----------
+loadIndex().then(()=>{$('st').textContent='Listo. '+IDX.length.toLocaleString('es')+' signos en el diccionario.'}).catch(()=>{$('st').className='status err';$('st').textContent='No se pudo cargar el diccionario.'});
+claude.use('sample').then(s=>{sample=s;$('learn').disabled=!examples.length||!s;if(!s&&!STANDALONE){$('st').className='status';$('st').textContent='Listo. Traducción con las reglas de la app (sin IA).'}});
+claude.use('db').then(d=>{db=d;if(!d)return;try{d.collection('ejemplos').orderBy('t').onSnapshot(q=>{examples=q.docs.map(x=>x.data());showEx();$('learn').disabled=!examples.length||!sample},()=>{})}catch{}
+  try{d.doc('reglas/aprendidas').onSnapshot(sn=>{learned=sn.exists?String(sn.data().texto||''):'';showRules()},()=>{})}catch{}});
+
+// ---------- installable app: offline, install, examples export ----------
+if(STANDALONE){
+  $('learn').style.display='none';$('exExp').style.display='';$('exImp').style.display='';$('offBox').style.display='';
+  aiCheck().then(st=>new Promise(r=>setTimeout(()=>r(st),1500))).then(st=>{if(st!=='unavailable'){$('aiWrap').style.display='';$('st').textContent='Listo. Traducción con la IA de Chrome'+(st==='available'?'':' (se descarga la primera vez)')+' y las reglas de LSE.'}else $('st').textContent='Listo. Traducción con las reglas de LSE.'});
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+  let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('instBtn').style.display=''});
+  $('instBtn').onclick=async()=>{if(!instEv)return;instEv.prompt();await instEv.userChoice;instEv=null;$('instBtn').style.display='none'};
+  const PH='lse-fotos-v1';
+  const allChunks=()=>[...new Set(IDX.filter(x=>x.c!=null).map(x=>x.c))].map(c=>new URL('data/p/'+c+'.json',location.href).href);
+  async function offCount(){try{const c=await caches.open(PH);const k=new Set((await c.keys()).map(r=>r.url));const a=allChunks();const n=a.filter(u=>k.has(u)).length;$('offSt').textContent=n>=a.length?'Todos los signos están guardados en este dispositivo.':(n?`${n} de ${a.length} paquetes guardados.`:'')}catch{}}
+  setTimeout(offCount,1500);
+  $('offAll').onclick=async()=>{
+    $('offAll').disabled=true;try{await navigator.storage?.persist?.()}catch{}
+    const c=await caches.open(PH);const a=allChunks();const have=new Set((await c.keys()).map(r=>r.url));let done=a.filter(u=>have.has(u)).length,fail=0;
+    const todo=a.filter(u=>!have.has(u));
+    const work=async()=>{while(todo.length){const u=todo.shift();try{const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}catch{fail++}done++;$('offSt').textContent=`Descargando… ${done} de ${a.length}`}};
+    await Promise.all([work(),work(),work(),work()]);
+    $('offSt').textContent=fail?`Faltan ${fail} paquetes. Vuelve a pulsar con conexión.`:'Listo: todos los signos están guardados en este dispositivo.';$('offAll').disabled=false};
+  $('exExp').onclick=()=>{const blob=new Blob([JSON.stringify({app:'frases-lse',ejemplos:examples},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ejemplos-lse.json';document.body.appendChild(a);a.click();a.remove()};
+  $('exImp').onclick=()=>$('exFile').click();
+  $('exFile').onchange=async()=>{const f=$('exFile').files[0];if(!f)return;try{const j=JSON.parse(await f.text());const L=Array.isArray(j)?j:j.ejemplos;let n=0;const seen=new Set(examples.map(x=>x.es+'|'+x.lse));
+    for(const x of L||[]){if(!x||!x.es||!x.lse||seen.has(x.es+'|'+x.lse))continue;await db.doc('ejemplos/e'+(x.t||Date.now())+Math.random().toString(36).slice(2,6)).set({es:String(x.es),lse:String(x.lse),t:Number(x.t)||Date.now()});n++}
+    $('st3').textContent=`Importados ${n} ejemplos.`}catch{$('st3').textContent='Ese archivo no es una lista de ejemplos.'}$('exFile').value=''};
+}
+render();
+}
+</script>
+</body>
+</html>
