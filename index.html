@@ -266,17 +266,17 @@ function clause(toks,isQ,orig){
     if(/^(qué|cuál|cuáles)$/.test(w)&&isQ&&nx&&nounLemma(nx)&&(!FORMS.get(nx)||HEAD.has(nx))){whNoun=1;continue} // «¿a qué hora…?»: la pregunta va en el sustantivo
     if(WH[w]&&(isQ||/^[¿]/.test(raw))){const x=WH[w];wh.push(x===x.toUpperCase()?gl(x,'cejas fruncidas'):sign(x,'cejas fruncidas'));continue}
     if(WH[w]&&isQ){continue}
-    if(NEGW.has(w)){neg.push(w==='no'?sign('no','negación con la cabeza'):sign(w,'negación con la cabeza'));if(w==='no')negVerb=true;continue}
+    if(NEGW.has(w)){afterArt=false;neg.push(w==='no'?sign('no','negación con la cabeza'):sign(w,'negación con la cabeza'));if(w==='no')negVerb=true;continue}
     if(w==='que'&&(toks[i-1]||'').toLowerCase()==='tener'){continue}
     // time phrases
     if(w==='pasado'&&nx==='mañana'){const x=sub('mañana','pasado mañana');time.push(x?{glosa:'PASADO-MAÑANA',id:x.id,nota:''}:gl('PASADO-MAÑANA'));i++;continue}
     if(w==='fin'&&nx==='de'&&(toks[i+2]||'').toLowerCase()==='semana'){time.push(sign('semana','fin de semana'));i+=2;continue}
-    if(w==='que'&&/^(viene|vienen)$/.test(nx)&&time.length){time.push(gl('PRÓXIMO'));i++;continue}
-    if(/^(próximo|próxima|próximos|siguiente)$/.test(w)){time.push(gl('PRÓXIMO'));continue}
+    if(w==='que'&&/^(viene|vienen)$/.test(nx)&&time.length){afterArt=false;time.push({glosa:'PRÓXIMO',id:3355,nota:''});i++;continue}
+    if(/^(próximo|próxima|próximos|siguiente)$/.test(w)){afterArt=false;time.push({glosa:'PRÓXIMO',id:3355,nota:''});continue}
     if(/^(pasado|pasada)$/.test(w)&&time.length){time.push(sign('pasado'));continue}
     if(w==='por'&&nx==='la'&&/^(mañana|tarde|noche)$/.test((toks[i+2]||'').toLowerCase())){const t=toks[i+2].toLowerCase();time.push(t==='mañana'?sign('mañana','',/Parte del día/):sign(t));i+=2;continue}
     if((w==='mañana'||w==='mañanas')&&/^(la|las|esta|una|cada|toda|todas|el)$/.test(pv)){const t=sign('mañana','',/Parte del día/);if(whNoun===1){t.nota='cejas fruncidas (pregunta)';whNoun=2}time.push(t);mode=null;continue}
-    if(TIME.has(w)&&!(w==='tarde'&&seenVerb&&!/^(la|esta|por)$/.test((toks[i-1]||'').toLowerCase()))){{const t=sign(w);if(whNoun===1){t.nota='cejas fruncidas (pregunta)';whNoun=2}time.push(t)}mode=null;continue}
+    if(TIME.has(w)&&!(w==='tarde'&&seenVerb&&!/^(la|esta|por)$/.test((toks[i-1]||'').toLowerCase()))){{const t=sign(w);if(whNoun===1){t.nota='cejas fruncidas (pregunta)';whNoun=2}time.push(t)}mode=null;afterArt=false;continue}
     if(ART.has(w)){if(w==='al')mode='place';else if(w==='del'){}afterArt=true;if(mode!=='place'&&mode!=='with')mode=null;continue}
     if(PLACEP.has(w)){mode=(w==='a'&&!seenVerb&&verbs.length===0&&false)?null:'place';
       // "a" before a person after a verb = object marker
@@ -363,8 +363,9 @@ function translate(es,IDX,examples){
         const nounish=ART.has(prev)||POSS[prev]||NUM.has(prev)||(nounLemma(w)&&FORMS.get(prev)&&/^(ser|estar)$/.test(FORMS.get(prev).v));
         const fn=ART.has(w)||DROP.has(w)||PLACEP.has(w)||KEEPP[w]||POSS[w]||(w in SUBJ)||CLIT.has(w)||WH[w]||NEGW.has(w)||TIME.has(w)||NUM.has(w)||CONJ[w];
         const finite=f&&!fn&&f.p!==-2&&!/^(ser|estar|haber)$/.test(f.v)&&!nounish&&!(prev==='que'&&/^(tener|haber)$/.test((FORMS.get((T[i-2]||'').toLowerCase())||{}).v||''));
-        if(finite&&hasVerb&&!['que','a','de'].includes(prev)&&!(f.v==='ir'&&(T[i+1]||'').toLowerCase()==='a')){segs.push([])}
-        if(finite)hasVerb=true;segs[segs.length-1].push(T[i])}
+        const queViene=prev==='que'&&/^(viene|vienen)$/.test(w);
+        if(finite&&!queViene&&hasVerb&&!['que','a','de'].includes(prev)&&!(f.v==='ir'&&(T[i+1]||'').toLowerCase()==='a')){const cur=segs[segs.length-1],nw=[];while(cur.length&&NEGW.has(cur[cur.length-1].toLowerCase()))nw.unshift(cur.pop());segs.push(nw)}
+        if(finite&&!queViene)hasVerb=true;segs[segs.length-1].push(T[i])}
       const out=segs.filter(x=>x.length).map(x=>clause(x,isQ,x.join(' ')));
       // time signs from any part go first; the same subject is not repeated
       const isTime=x=>TIME.has(x.glosa.toLowerCase())||/^(PRÓXIMO|PASADO-MAÑANA)$/.test(x.glosa);
