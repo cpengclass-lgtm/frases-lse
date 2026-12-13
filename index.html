@@ -288,6 +288,7 @@ function clause(toks,isQ,orig){
       if(f.p>=0&&implied==null)implied=f.p;
       if(EXPER.has(v)&&clit){exper=clit}
       if(MODAL.has(v)&&/(ar|er|ir)$/.test(nx)&&FORMS.get(nx)){modals.push(sign(v));seenVerb=true;continue}
+      if(v==='llamar'&&clit&&/^(me|te|se|nos|os)$/.test(clit)){verbs.push({glosa:'LLAMAR',id:2023,nota:''});seenVerb=true;continue} // llamarse = tener un nombre
       verbs.push(sign(v));seenVerb=true;continue}
     if(NUM.has(w)&&seenVerb&&(!nx||ART.has(nx)||DROP.has(nx)||PLACEP.has(nx))){adv.push(sign(w));continue}
     // content word
@@ -558,6 +559,11 @@ function applyAnswer(txt){
   seq=(j.signos||[]).map(s=>{const g=String(s.glosa||'').toUpperCase();let id=Number(s.id);
     if(!BYID.has(id)){const hit=search(g,5).find(x=>x.h===norm(g)||norm(x.e)===norm(g));id=hit?hit.id:null}
     return {g,id,n:String(s.nota||'')}});
+  // names: fingerspell them letter by letter
+  seq=seq.flatMap(t=>{if(t.id!=null||!/deletrear/.test(t.n))return [t];
+    const L=[...t.g.toLowerCase().replace(/[áàä]/g,'a').replace(/[éèë]/g,'e').replace(/[íìï]/g,'i').replace(/[óòö]/g,'o').replace(/[úùü]/g,'u').replace(/[^a-zñ]/g,'')];
+    if(!L.length||L.length>12)return [t];
+    return L.map((ch,k)=>({g:ch.toUpperCase(),id:letterId(ch),n:k===0?'dactilología: '+t.g:''}))});
   if(!seq.length)throw new Error('vacío');
   $('why').textContent=j.explicacion||'';
   $('st').className='status';$('st').textContent='Revisa el orden y los signos. Puedes moverlos, cambiarlos o quitarlos.';
