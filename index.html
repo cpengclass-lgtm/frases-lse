@@ -236,7 +236,7 @@ function gl(g,note){return {glosa:g,id:null,nota:note||''}}
 
 function clause(toks,isQ,orig){
   const time=[],subj=[],place=[],other=[],verbs=[],modals=[],neg=[],wh=[],conj=[];
-  let copula=false,subjNoun=false,adv=[],mode=null,seenVerb=false,implied=null,exper=null,clit=null,group=null,afterArt=false,poss=null,negVerb=false;
+  let whNoun=0,copula=false,subjNoun=false,adv=[],mode=null,seenVerb=false,implied=null,exper=null,clit=null,group=null,afterArt=false,poss=null,negVerb=false;
   const push=(arr,s)=>{arr.push(s)};
   for(let i=0;i<toks.length;i++){
     const raw=toks[i],nx=(toks[i+1]||'').toLowerCase(),pv=(toks[i-1]||'').toLowerCase();let w=raw.toLowerCase();
@@ -249,6 +249,7 @@ function clause(toks,isQ,orig){
     if(/^(este|esta|estos|estas|ese|esa)$/.test(w)&&TIME.has(nx)){continue}
     if(/^(este|esta|estos|estas|ese|esa|esos|esas|aquel|aquella|aquellos|aquellas)$/.test(w)){afterArt=true;continue} // «cuando» que une frases: en LSE basta con el orden
     if(w==='por'&&nx==='qué'){wh.push({glosa:'POR-QUÉ',id:3676,nota:'cejas fruncidas'});i++;continue}
+    if(/^(qué|cuál|cuáles)$/.test(w)&&isQ&&nx&&nounLemma(nx)&&(!FORMS.get(nx)||HEAD.has(nx))){whNoun=1;continue} // «¿a qué hora…?»: la pregunta va en el sustantivo
     if(WH[w]&&(isQ||/^[¿]/.test(raw))){const x=WH[w];wh.push(x===x.toUpperCase()?gl(x,'cejas fruncidas'):sign(x,'cejas fruncidas'));continue}
     if(WH[w]&&isQ){continue}
     if(NEGW.has(w)){neg.push(w==='no'?sign('no','negación con la cabeza'):sign(w,'negación con la cabeza'));if(w==='no')negVerb=true;continue}
@@ -260,7 +261,7 @@ function clause(toks,isQ,orig){
     if(/^(próximo|próxima|próximos|siguiente)$/.test(w)){time.push(gl('PRÓXIMO'));continue}
     if(/^(pasado|pasada)$/.test(w)&&time.length){time.push(sign('pasado'));continue}
     if(w==='por'&&nx==='la'&&/^(mañana|tarde|noche)$/.test((toks[i+2]||'').toLowerCase())){const t=toks[i+2].toLowerCase();time.push(t==='mañana'?sign('mañana','',/Parte del día/):sign(t));i+=2;continue}
-    if(TIME.has(w)&&!(w==='tarde'&&seenVerb&&!/^(la|esta|por)$/.test((toks[i-1]||'').toLowerCase()))){time.push(sign(w));mode=null;continue}
+    if(TIME.has(w)&&!(w==='tarde'&&seenVerb&&!/^(la|esta|por)$/.test((toks[i-1]||'').toLowerCase()))){{const t=sign(w);if(whNoun===1){t.nota='cejas fruncidas (pregunta)';whNoun=2}time.push(t)}mode=null;continue}
     if(ART.has(w)){if(w==='al')mode='place';else if(w==='del'){}afterArt=true;if(mode!=='place'&&mode!=='with')mode=null;continue}
     if(PLACEP.has(w)){mode=(w==='a'&&!seenVerb&&verbs.length===0&&false)?null:'place';
       // "a" before a person after a verb = object marker
@@ -293,6 +294,7 @@ function clause(toks,isQ,orig){
     let lem=isHead,s;
     if(lem)s=sign(lem);else{const cap=/^[A-ZÁÉÍÓÚÑ]/.test(raw)&&i>0;s=gl(raw.toUpperCase(),cap?'nombre: deletrear':'')}
     const grp=[];if(poss){grp.push(poss===poss.toUpperCase()?gl(poss,'señalar'):sign(poss));poss=null}
+    if(whNoun===1){s.nota='cejas fruncidas (pregunta)';whNoun=2}
     grp.push(s);afterArt=false;
     // numbers/quantifiers before a noun go after it
     const prevArr=mode==='place'?place:(!seenVerb&&!subj.length&&mode!=='with'&&!exper?subj:other);
@@ -311,7 +313,7 @@ function clause(toks,isQ,orig){
     const x=sub(v,'no '+v);if(x){last.id=x.id;last.glosa='NO-'+last.glosa;last.nota='verbo negativo';const k=neg.findIndex(n=>n.glosa==='NO');if(k>=0)neg.splice(k,1)}
   }
   const out=[...conj,...time,...subj,...place,...other,...verbs,...modals,...adv,...neg,...wh];
-  if(isQ&&!wh.length&&out.length){const l=out[out.length-1];l.nota=(l.nota?l.nota+'; ':'')+'cejas arriba (pregunta sí/no)'}
+  if(isQ&&!wh.length&&!whNoun&&out.length){const l=out[out.length-1];l.nota=(l.nota?l.nota+'; ':'')+'cejas arriba (pregunta sí/no)'}
   if(conj.length&&conj[0].glosa==='SI'&&out.length>1){const l=out[out.length-1];l.nota=(l.nota?l.nota+'; ':'')+'cejas arriba, pausa'}
   return out;
 }
