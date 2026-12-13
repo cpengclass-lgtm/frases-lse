@@ -49,7 +49,7 @@ button:disabled{opacity:.5;cursor:default}
 .xb.more{margin-right:-10px;border-top-right-radius:0;border-bottom-right-radius:0}
 .xb .emo{font-style:normal;font-size:22px;line-height:1;width:26px;height:26px;display:grid;place-items:center;background:#fff;border-radius:50%;flex:none;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
 .xb svg{width:26px;height:26px;flex:none;background:#fff;border-radius:50%}
-.xb.sad{background:#2f6db3}.xb.fear{background:#4a6170}.xb.up{background:#c27c0e}.xb.wh{background:#6b4bb3}.xb.neg{background:#b4452a}
+.xb.up{background:#c27c0e}.xb.wh{background:#6b4bb3}.xb.neg{background:#b4452a}
 .tile .def{font-size:13px;color:var(--soft);line-height:1.35}
 .tile .ctl{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
 .tile .ctl button{min-height:38px;min-width:38px;padding:2px 9px;font-size:15px}
@@ -434,29 +434,60 @@ const XP={
   up:{label:'cejas arriba',color:'#c27c0e',brows:'M11 13 Q15 8 19 12 M29 12 Q33 8 37 13',mouth:''},
   wh:{label:'cejas fruncidas',color:'#6b4bb3',brows:'M11 12 L20 16 M37 12 L28 16',mouth:''},
   neg:{label:'negar con la cabeza',color:'#b4452a',brows:'M12 15 L20 15 M28 15 L36 15',mouth:'',shake:true}};
-// a slight smile, unless the sentence is sad or angry
-const SAD=/\b(triste|tristeza|enfadad[oa]s?|enfado|molest[oa]|llor\w*|muert[oa]|muri\w*|falleci\w*|enferm[oa]s?|dolor|duele|mal|miedo|preocupad[oa]|cáncer|cancer|tumor|odi\w*|grit\w*|perd[ií]\w*|siento|lo siento|horrible|fatal)\b/i;
-const FEAR=/\b(miedo|asustad[oa]s?|susto|terror|pánico|panico|nervios[oa]s?)\b/i;
-const moodOf=()=>{const t=($('txt')&&$('txt').value)||'';return FEAR.test(t)?'fear':SAD.test(t)?'sad':null};
-XP.sad={label:'triste',color:'#2f6db3',emoji:'😓'};XP.fear={label:'miedo',color:'#4a6170',emoji:'😧'};
+// moods picked up from words in the sentence (first match wins)
+const SAD=/\b(triste|tristeza|llor\w*|muert[oa]|muri\w*|falleci\w*|enferm[oa]s?|dolor|duele|mal|cáncer|cancer|tumor|perd[ií]\w*|siento|lo siento|horrible|fatal|pena)\b/i;
+const MOODS=[
+  ['fear',/\b(miedo|asustad[oa]s?|susto|terror|pánico|panico)\b/i],
+  ['angry',/\b(enfadad[oa]s?|enfado|harto|harta|hart[oa]s|molest[oa]s?|furios[oa]|odi\w*|grit\w*)\b/i],
+  ['sad',SAD],
+  ['surprise',/(\bsorpresa\b|\bincreíble\b|\bincreible\b|¡\s*qué\b|\bno me digas\b|\bde verdad\?)/i],
+  ['tired',/\b(cansad[oa]s?|cansancio|sueño|agotad[oa]s?)\b/i],
+  ['happy',/\b(content[oa]s?|alegre|alegría|feliz|felices|genial|estupendo|me encanta)\b/i]];
+const sentence=()=>($('txt')&&$('txt').value)||'';
+const moodOf=()=>{const t=sentence();for(const [k,re] of MOODS)if(re.test(t))return k;return null};
+Object.assign(XP,{
+  sad:{label:'triste',color:'#2f6db3',emoji:'😓'},fear:{label:'miedo',color:'#4a6170',emoji:'😧'},
+  angry:{label:'enfado',color:'#9b2c2c',emoji:'😠'},surprise:{label:'sorpresa',color:'#b0447a',emoji:'😲'},
+  tired:{label:'cansancio',color:'#6d6a5f',emoji:'🥱'},happy:{label:'alegría',color:'#2e8a3e',emoji:'😊'},
+  cond:{label:'condición: cejas arriba',color:'#a8620a',emoji:'🤨'},
+  topic:{label:'tema: cejas arriba, pausa',color:'#8a6d0b',emoji:'🧐'},
+  nod:{label:'asentir con la cabeza',color:'#1f7a6a',emoji:'🙂‍↕️'},
+  big:{label:'mucho / muy: mejillas infladas',color:'#c4561b',emoji:'😮'},
+  small:{label:'poco / pequeño: labios fruncidos',color:'#5b7d2b',emoji:'😗'}});
 XP.up.emoji='🤔';XP.wh.emoji='🤔';
-// head-shake emoji is new (2023): older phones show it as two pieces, so fall back to 🙅
-XP.neg.emoji=(()=>{try{const g=document.createElement('canvas').getContext('2d');g.font='20px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';return g.measureText('🙂‍↔️').width<g.measureText('🙂').width*1.5?'🙂‍↔️':'🙅'}catch{return '🙅'}})();
+// nod and head-shake emoji are new (2023): older phones show them as two pieces, so fall back
+const emojiOK=e=>{try{const g=document.createElement('canvas').getContext('2d');g.font='20px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';return g.measureText(e).width<g.measureText('🙂').width*1.5}catch{return false}};
+XP.neg.emoji=emojiOK('🙂‍↔️')?'🙂‍↔️':'🙅';XP.nod.emoji=emojiOK('🙂‍↕️')?'🙂‍↕️':'🙆';
 const emojiFor=k=>{const m=moodOf();return (k==='up'||k==='wh')&&m?XP[m].emoji:XP[k].emoji};
-const mouthFor=()=>SAD.test(($('txt')&&$('txt').value)||'')?'M17 36 Q24 31 31 36':'M16 32 Q24 38 32 32';
+const mouthFor=()=>SAD.test(sentence())?'M17 36 Q24 31 31 36':'M16 32 Q24 38 32 32';
 function faceSVG(k){const f=XP[k];return `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#fff" stroke="${f.color}" stroke-width="3"/><path d="${f.brows}" fill="none" stroke="#13201b" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="21" r="2.6" fill="#13201b"/><circle cx="31" cy="21" r="2.6" fill="#13201b"/><path d="${f.mouth||mouthFor()}" fill="none" stroke="#13201b" stroke-width="2.6" stroke-linecap="round"/>${f.shake?`<path d="M1 30 L5 26 M1 30 L5 34 M47 30 L43 26 M47 30 L43 34" stroke="${f.color}" stroke-width="2.6" stroke-linecap="round"/>`:''}</svg>`}
-const xpKind=n=>/cejas fruncidas/i.test(n)?'wh':/cejas arriba/i.test(n)?'up':/negaci[oó]n con la cabeza|verbo negativo|negar con la cabeza/i.test(n)?'neg':null;
-const xpRest=n=>n.replace(/;?\s*(cejas fruncidas|cejas arriba|negaci[oó]n con la cabeza|negar con la cabeza|verbo negativo)\s*(\((pregunta[^)]*)\))?/gi,'').replace(/^[;,\s]+|[;,\s]+$/g,'');
+const xpKind=n=>/cejas fruncidas/i.test(n)?'wh':/cejas arriba/i.test(n)?'up':/negaci[oó]n con la cabeza|verbo negativo|negar con la cabeza/i.test(n)?'neg':/asentir/i.test(n)?'nod':null;
+const xpRest=n=>n.replace(/;?\s*(cejas fruncidas|cejas arriba(, pausa)?|negaci[oó]n con la cabeza|negar con la cabeza|verbo negativo|asentir con la cabeza)\s*(\((pregunta[^)]*)\))?/gi,'').replace(/^[;,\s]+|[;,\s]+$/g,'');
+const nrmG=w=>w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/-/g,' ');
 // which signs each expression covers: a question covers the whole question, a negation its verb and NO
 function xpSpans(){
   const k=new Array(seq.length).fill(null),marks=seq.map(t=>xpKind(t.n||''));
   let from=0;
   marks.forEach((m,i)=>{
     if(m==='neg'){const g=seq[i].g;const a=(g==='NO'||g==='NUNCA')&&i>0&&!k[i-1]?i-1:i;for(let j=a;j<=i;j++)k[j]='neg';from=i+1;return}
-    if(m==='up'){for(let j=from;j<=i;j++)if(!k[j]||k[j]==='neg')k[j]=k[j]==='neg'?'neg':'up';from=i+1;return}
-    if(m==='wh'){const end=(i<=1&&!marks.slice(i+1).some(x=>x==='wh'||x==='up'))?seq.length-1:i;for(let j=from;j<=end;j++)if(!k[j])k[j]='wh';from=end+1}
+    if(m==='up'){const pause=/pausa/i.test(seq[i].n||'');let st=from;
+      if(pause){const si=seq.findIndex((t,j)=>j>=from&&j<=i&&t.g==='SI');const kind=si>=0?'cond':'topic';if(si>=0)st=si;for(let j=st;j<=i;j++)if(!k[j])k[j]=kind;from=i+1;return}
+      for(let j=from;j<=i;j++)if(!k[j]||k[j]==='neg')k[j]=k[j]==='neg'?'neg':'up';from=i+1;return}
+    if(m==='wh'){const end=(i<=1&&!marks.slice(i+1).some(x=>x==='wh'||x==='up'))?seq.length-1:i;for(let j=from;j<=end;j++)if(!k[j])k[j]='wh';from=end+1;return}
+    if(m==='nod'){k[i]='nod'}
   });
-  const md=moodOf();if(md&&seq.length&&!k.some(Boolean))k.fill(md);
+  // nod on SÍ / CLARO / DE-VERDAD
+  seq.forEach((t,i)=>{if(!k[i]&&/^(SÍ|SI-AFIRMACIÓN|CLARO|DE-VERDAD|VALE|DE-ACUERDO)$/.test(t.g)&&!(t.g==='SÍ'&&0))k[i]='nod'});
+  // intensity: «muy»/«mucho» puff the cheeks on the sign they go with; «poco»/«pequeño» purse the lips
+  const words=nrmG(sentence()).replace(/[^a-zñ ]/g,' ').split(/\s+/).filter(Boolean);
+  const after=w=>{const out=new Set();words.forEach((x,j)=>{if(x===w&&words[j+1])out.add(words[j+1])});return out};
+  const bigNext=new Set([...after('muy'),...after('super'),...after('tan')]),smallNext=new Set([...after('poco'),...after('poquito')]);
+  const stemOK=(g,set)=>{const n=nrmG(g);for(const w of set)if(w.slice(0,4)===n.slice(0,4))return true;return false};
+  seq.forEach((t,i)=>{if(k[i])return;const n=nrmG(t.g);
+    if(/^(mucho|muchisimo|enorme|gigante|grandisimo|muy)$/.test(n)||(bigNext.size&&stemOK(t.g,bigNext)))k[i]='big';
+    else if(/^(un poco|poco|pequeno|poquito|pequenito)$/.test(n)||(smallNext.size&&stemOK(t.g,smallNext)))k[i]='small'});
+  // the mood covers the rest of the sentence
+  const md=moodOf();if(md&&seq.length)for(let i=0;i<k.length;i++)if(!k[i])k[i]=md;
   return k;
 }
 
@@ -465,7 +496,7 @@ function render(){
   const s=$('strip'),K=xpSpans();
   if(!seq.length){s.innerHTML='<div class="empty">Aquí aparecerán los signos.</div>'}
   else s.innerHTML=seq.map((t,i)=>{const x=BYID.get(t.id),kk=K[i],st=kk&&K[i-1]!==kk,en=kk&&K[i+1]!==kk,rest=xpRest(t.n||'');
-    const band=kk?`<div class="xb ${kk}${st?'':' cont'}${en?'':' more'}" title="${XP[kk].label}">${st?'<i class="emo">'+emojiFor(kk)+'</i><span>'+XP[kk].label+'</span>':''}</div>`:(K.some(Boolean)?'<div class="xb none"></div>':'');
+    const band=kk?`<div style="background:${XP[kk].color}" class="xb ${kk}${st?'':' cont'}${en?'':' more'}" title="${XP[kk].label}">${st?'<i class="emo">'+emojiFor(kk)+'</i><span>'+XP[kk].label+'</span>':''}</div>`:(K.some(Boolean)?'<div class="xb none"></div>':'');
     return `<div class="tile" draggable="true" data-i="${i}">${band}
     <div class="ph" data-ph="${i}">${x&&x.c!=null?'':`<div class="nop">${esc(t.g)}<small>${x?'sin foto en la app':'no está en DILSE'}</small></div>`}</div>
     <b>${esc(t.g)}</b>${(kk?rest:t.n)?`<div class="note">${esc(kk?rest:t.n)}</div>`:''}
