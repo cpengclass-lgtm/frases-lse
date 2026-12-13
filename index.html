@@ -47,8 +47,9 @@ button:disabled{opacity:.5;cursor:default}
 .xb.none{background:transparent}
 .xb.cont{margin-left:-22px;border-top-left-radius:0;border-bottom-left-radius:0;padding-left:30px}
 .xb.more{margin-right:-10px;border-top-right-radius:0;border-bottom-right-radius:0}
+.xb .emo{font-style:normal;font-size:22px;line-height:1;width:26px;height:26px;display:grid;place-items:center;background:#fff;border-radius:50%;flex:none;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
 .xb svg{width:26px;height:26px;flex:none;background:#fff;border-radius:50%}
-.xb.up{background:#c27c0e}.xb.wh{background:#6b4bb3}.xb.neg{background:#b4452a}
+.xb.sad{background:#2f6db3}.xb.fear{background:#4a6170}.xb.up{background:#c27c0e}.xb.wh{background:#6b4bb3}.xb.neg{background:#b4452a}
 .tile .def{font-size:13px;color:var(--soft);line-height:1.35}
 .tile .ctl{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
 .tile .ctl button{min-height:38px;min-width:38px;padding:2px 9px;font-size:15px}
@@ -435,6 +436,13 @@ const XP={
   neg:{label:'negar con la cabeza',color:'#b4452a',brows:'M12 15 L20 15 M28 15 L36 15',mouth:'',shake:true}};
 // a slight smile, unless the sentence is sad or angry
 const SAD=/\b(triste|tristeza|enfadad[oa]s?|enfado|molest[oa]|llor\w*|muert[oa]|muri\w*|falleci\w*|enferm[oa]s?|dolor|duele|mal|miedo|preocupad[oa]|cáncer|cancer|tumor|odi\w*|grit\w*|perd[ií]\w*|siento|lo siento|horrible|fatal)\b/i;
+const FEAR=/\b(miedo|asustad[oa]s?|susto|terror|pánico|panico|nervios[oa]s?)\b/i;
+const moodOf=()=>{const t=($('txt')&&$('txt').value)||'';return FEAR.test(t)?'fear':SAD.test(t)?'sad':null};
+XP.sad={label:'triste',color:'#2f6db3',emoji:'😓'};XP.fear={label:'miedo',color:'#4a6170',emoji:'😧'};
+XP.up.emoji='🤔';XP.wh.emoji='🤔';
+// head-shake emoji is new (2023): older phones show it as two pieces, so fall back to 🙅
+XP.neg.emoji=(()=>{try{const g=document.createElement('canvas').getContext('2d');g.font='20px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';return g.measureText('🙂‍↔️').width<g.measureText('🙂').width*1.5?'🙂‍↔️':'🙅'}catch{return '🙅'}})();
+const emojiFor=k=>{const m=moodOf();return (k==='up'||k==='wh')&&m?XP[m].emoji:XP[k].emoji};
 const mouthFor=()=>SAD.test(($('txt')&&$('txt').value)||'')?'M17 36 Q24 31 31 36':'M16 32 Q24 38 32 32';
 function faceSVG(k){const f=XP[k];return `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#fff" stroke="${f.color}" stroke-width="3"/><path d="${f.brows}" fill="none" stroke="#13201b" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="21" r="2.6" fill="#13201b"/><circle cx="31" cy="21" r="2.6" fill="#13201b"/><path d="${f.mouth||mouthFor()}" fill="none" stroke="#13201b" stroke-width="2.6" stroke-linecap="round"/>${f.shake?`<path d="M1 30 L5 26 M1 30 L5 34 M47 30 L43 26 M47 30 L43 34" stroke="${f.color}" stroke-width="2.6" stroke-linecap="round"/>`:''}</svg>`}
 const xpKind=n=>/cejas fruncidas/i.test(n)?'wh':/cejas arriba/i.test(n)?'up':/negaci[oó]n con la cabeza|verbo negativo|negar con la cabeza/i.test(n)?'neg':null;
@@ -448,6 +456,7 @@ function xpSpans(){
     if(m==='up'){for(let j=from;j<=i;j++)if(!k[j]||k[j]==='neg')k[j]=k[j]==='neg'?'neg':'up';from=i+1;return}
     if(m==='wh'){const end=(i<=1&&!marks.slice(i+1).some(x=>x==='wh'||x==='up'))?seq.length-1:i;for(let j=from;j<=end;j++)if(!k[j])k[j]='wh';from=end+1}
   });
+  const md=moodOf();if(md&&seq.length&&!k.some(Boolean))k.fill(md);
   return k;
 }
 
@@ -456,7 +465,7 @@ function render(){
   const s=$('strip'),K=xpSpans();
   if(!seq.length){s.innerHTML='<div class="empty">Aquí aparecerán los signos.</div>'}
   else s.innerHTML=seq.map((t,i)=>{const x=BYID.get(t.id),kk=K[i],st=kk&&K[i-1]!==kk,en=kk&&K[i+1]!==kk,rest=xpRest(t.n||'');
-    const band=kk?`<div class="xb ${kk}${st?'':' cont'}${en?'':' more'}" title="${XP[kk].label}">${st?faceSVG(kk)+'<span>'+XP[kk].label+'</span>':''}</div>`:(K.some(Boolean)?'<div class="xb none"></div>':'');
+    const band=kk?`<div class="xb ${kk}${st?'':' cont'}${en?'':' more'}" title="${XP[kk].label}">${st?'<i class="emo">'+emojiFor(kk)+'</i><span>'+XP[kk].label+'</span>':''}</div>`:(K.some(Boolean)?'<div class="xb none"></div>':'');
     return `<div class="tile" draggable="true" data-i="${i}">${band}
     <div class="ph" data-ph="${i}">${x&&x.c!=null?'':`<div class="nop">${esc(t.g)}<small>${x?'sin foto en la app':'no está en DILSE'}</small></div>`}</div>
     <b>${esc(t.g)}</b>${(kk?rest:t.n)?`<div class="note">${esc(kk?rest:t.n)}</div>`:''}
@@ -655,7 +664,7 @@ async function makeImage(){
     if(kk){const sameRowNext=K[i+1]===kk&&(i+1)%cols!==0,first=K[i-1]!==kk||i%cols===0;
       g.fillStyle=XP[kk].color;const bw=W+(sameRowNext?gap:0);
       g.beginPath();g.roundRect(x,y,bw,28,[first?8:0,sameRowNext?0:8,sameRowNext?0:8,first?8:0]);g.fill();
-      if(K[i-1]!==kk){const fi=new Image();fi.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(faceSVG(kk));await fi.decode();g.drawImage(fi,x+4,y+2,24,24);
+      if(K[i-1]!==kk){g.fillStyle='#fff';g.beginPath();g.arc(x+16,y+14,12,0,Math.PI*2);g.fill();g.textAlign='center';g.textBaseline='middle';g.font='18px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';g.fillText(emojiFor(kk),x+16,y+15);g.textBaseline='alphabetic';
         g.fillStyle='#fff';g.textAlign='left';g.font='bold 14px "Atkinson Hyperlegible",sans-serif';g.fillText(XP[kk].label,x+34,y+19,W-40)}}
     const y0=y+BH,p=await photo(t.id);
     if(p){const im=new Image();im.src=p;await im.decode();const s=Math.min((W-12)/im.width,PH/im.height);const iw=im.width*s,ih=im.height*s;g.drawImage(im,x+(W-iw)/2,y0+6+(PH-ih)/2,iw,ih)}
