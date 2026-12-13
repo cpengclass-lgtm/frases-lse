@@ -207,6 +207,7 @@ function init(IDX){IDXREF=IDX;
 // pick the best DILSE entry for a headword (main entry, with photo)
 const OVR={"bien": 10984, "uno": 4312, "rosa": 11325, "decir": 977, "cerca": 11593, "mañana": 9543, "conejo": 783, "helado": 1665, "primero": 5784, "tarde": 12454, "baño": 2745, "vestido": 2792, "medicina": 2197, "tienda": 2970, "banco": 9123, "metro": 2245, "estación": 11541, "derecha": 7668, "izquierda": 7789, "esperar": 1332, "grande": 1597, "pequeño": 2652, "carrera": 584, "aprobar": 12505, "suspender": 3502, "nota": 2413, "clase": 11596, "título": 2982, "elección": 9175, "antes": 207, "ya": 2853, "poco": 3653, "cámara": 4401, "razón": 3167, "beneficio": 401, "glosa": 12609, "exposición": 7299, "por qué": 3676};
 function best(w,pref){
+  if(pref){const L0=(HEAD.get(w)||[]).filter(x=>!x.s);const p0=L0.find(x=>pref.test(x.d));if(p0)return p0}
   if(OVR[w]!=null){const o=(HEAD.get(w)||[]).find(x=>x.id===OVR[w]);if(o)return o}
   const L=(HEAD.get(w)||[]).filter(x=>!x.s);if(!L.length)return null;
   if(pref){const p=L.find(x=>pref.test(x.d));if(p)return p}
@@ -274,6 +275,7 @@ function clause(toks,isQ,orig){
     if(/^(próximo|próxima|próximos|siguiente)$/.test(w)){time.push(gl('PRÓXIMO'));continue}
     if(/^(pasado|pasada)$/.test(w)&&time.length){time.push(sign('pasado'));continue}
     if(w==='por'&&nx==='la'&&/^(mañana|tarde|noche)$/.test((toks[i+2]||'').toLowerCase())){const t=toks[i+2].toLowerCase();time.push(t==='mañana'?sign('mañana','',/Parte del día/):sign(t));i+=2;continue}
+    if((w==='mañana'||w==='mañanas')&&/^(la|las|esta|una|cada|toda|todas|el)$/.test(pv)){const t=sign('mañana','',/Parte del día/);if(whNoun===1){t.nota='cejas fruncidas (pregunta)';whNoun=2}time.push(t);mode=null;continue}
     if(TIME.has(w)&&!(w==='tarde'&&seenVerb&&!/^(la|esta|por)$/.test((toks[i-1]||'').toLowerCase()))){{const t=sign(w);if(whNoun===1){t.nota='cejas fruncidas (pregunta)';whNoun=2}time.push(t)}mode=null;continue}
     if(ART.has(w)){if(w==='al')mode='place';else if(w==='del'){}afterArt=true;if(mode!=='place'&&mode!=='with')mode=null;continue}
     if(PLACEP.has(w)){mode=(w==='a'&&!seenVerb&&verbs.length===0&&false)?null:'place';
