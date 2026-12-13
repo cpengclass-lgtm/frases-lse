@@ -292,7 +292,7 @@ function clause(toks,isQ,orig){
     if(!f){const m=w.match(/^(.+?(?:ar|er|ir|ír|ando|iendo))(me|te|se|nos|os|lo|la|le|los|las|les)$/);if(m&&FORMS.get(m[1].replace(/á(?=ndo)/,'a').replace(/ié(?=ndo)/,'ie')))f=FORMS.get(m[1].replace(/á(?=ndo)/,'a').replace(/ié(?=ndo)/,'ie'))}
     const capName=/^[A-ZÁÉÍÓÚÑ]/.test(raw)&&i>0;
     const isHead=capName?(HEAD.has(w)&&best(w)?w:null):nounLemma(w);
-    const nounContext=afterArt||poss||copula||mode==='place'||(i>0&&NUM.has((toks[i-1]||'').toLowerCase()));
+    const nounContext=afterArt||poss||copula||mode==='place'||(i>0&&NUM.has((toks[i-1]||'').toLowerCase()))||(i>0&&(FORMS.get((toks[i-1]||'').toLowerCase())||{}).v==='tener');
     if(f&&!(nounContext&&isHead)&&!(isHead&&isHead===w&&verbs.length&&!/(ar|er|ir)$/.test(w))){
       const v=f.v;afterArt=false;mode=null;copula=false;
       if(v==='ser'||v==='estar'){if(f.p>=0&&implied==null)implied=f.p;seenVerb=true;copula=true;continue}
@@ -326,7 +326,7 @@ function clause(toks,isQ,orig){
   // negative verbs: no saber, no poder, no haber, no tener, no querer
   if(negVerb&&verbs.length+modals.length){
     const last=modals.length?modals[modals.length-1]:verbs[verbs.length-1];const v=last.glosa.toLowerCase();
-    const x=sub(v,'no '+v);if(x){last.id=x.id;last.glosa='NO-'+last.glosa;last.nota='verbo negativo';const k=neg.findIndex(n=>n.glosa==='NO');if(k>=0)neg.splice(k,1)}
+    const x=v==='tener'?{id:1636}:sub(v,'no '+v);if(x){last.id=x.id;last.glosa=(v==='tener'||v==='haber')?'NO-HAY':'NO-'+last.glosa;last.nota='verbo negativo';const k=neg.findIndex(n=>n.glosa==='NO');if(k>=0)neg.splice(k,1)}
   }
   if(nameQ){const k=wh.findIndex(x=>x.glosa==='CÓMO');if(k>=0)wh[k]=sign('qué','cejas fruncidas')}
   const out=[...conj,...time,...subj,...place,...other,...verbs,...modals,...adv,...neg,...wh];
@@ -360,7 +360,7 @@ function translate(es,IDX,examples){
       // split a clause at each new conjugated verb: «fui al supermercado ayer | vi un gato»
       const T=p.split(/\s+/).filter(Boolean),segs=[[]];let hasVerb=false;
       for(let i=0;i<T.length;i++){const w=T[i].toLowerCase(),f=FORMS.get(w),prev=(T[i-1]||'').toLowerCase();
-        const nounish=ART.has(prev)||POSS[prev]||NUM.has(prev)||(nounLemma(w)&&FORMS.get(prev)&&/^(ser|estar)$/.test(FORMS.get(prev).v));
+        const nounish=ART.has(prev)||POSS[prev]||NUM.has(prev)||(nounLemma(w)&&FORMS.get(prev)&&FORMS.get(prev).v==='tener')||(nounLemma(w)&&FORMS.get(prev)&&/^(ser|estar)$/.test(FORMS.get(prev).v));
         const fn=ART.has(w)||DROP.has(w)||PLACEP.has(w)||KEEPP[w]||POSS[w]||(w in SUBJ)||CLIT.has(w)||WH[w]||NEGW.has(w)||TIME.has(w)||NUM.has(w)||CONJ[w];
         const finite=f&&!fn&&f.p!==-2&&!/^(ser|estar|haber)$/.test(f.v)&&!nounish&&!(prev==='que'&&/^(tener|haber)$/.test((FORMS.get((T[i-2]||'').toLowerCase())||{}).v||''));
         const queViene=prev==='que'&&/^(viene|vienen)$/.test(w);
