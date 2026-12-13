@@ -236,7 +236,7 @@ function gl(g,note){return {glosa:g,id:null,nota:note||''}}
 
 function clause(toks,isQ,orig){
   const time=[],subj=[],place=[],other=[],verbs=[],modals=[],neg=[],wh=[],conj=[];
-  let whNoun=0,copula=false,subjNoun=false,adv=[],mode=null,seenVerb=false,implied=null,exper=null,clit=null,group=null,afterArt=false,poss=null,negVerb=false;
+  let nameQ=false,whNoun=0,copula=false,subjNoun=false,adv=[],mode=null,seenVerb=false,implied=null,exper=null,clit=null,group=null,afterArt=false,poss=null,negVerb=false;
   const push=(arr,s)=>{arr.push(s)};
   for(let i=0;i<toks.length;i++){
     const raw=toks[i],nx=(toks[i+1]||'').toLowerCase(),pv=(toks[i-1]||'').toLowerCase();let w=raw.toLowerCase();
@@ -288,7 +288,7 @@ function clause(toks,isQ,orig){
       if(f.p>=0&&implied==null)implied=f.p;
       if(EXPER.has(v)&&clit){exper=clit}
       if(MODAL.has(v)&&/(ar|er|ir)$/.test(nx)&&FORMS.get(nx)){modals.push(sign(v));seenVerb=true;continue}
-      if(v==='llamar'&&clit&&/^(me|te|se|nos|os)$/.test(clit)){verbs.push({glosa:'LLAMAR',id:2023,nota:''});seenVerb=true;continue} // llamarse = tener un nombre
+      if(v==='llamar'&&clit&&/^(me|te|se|nos|os)$/.test(clit)&&(isQ||/^[A-ZÁÉÍÓÚÑ]/.test(toks[i+1]||''))){other.push({glosa:'NOMBRE',id:11670,nota:''});nameQ=true;seenVerb=true;continue} // «me llamo Paco» = YO NOMBRE P-A-C-O (Eugenio)
       verbs.push(sign(v));seenVerb=true;continue}
     if(NUM.has(w)&&seenVerb&&(!nx||ART.has(nx)||DROP.has(nx)||PLACEP.has(nx))){adv.push(sign(w));continue}
     // content word
@@ -313,6 +313,7 @@ function clause(toks,isQ,orig){
     const last=modals.length?modals[modals.length-1]:verbs[verbs.length-1];const v=last.glosa.toLowerCase();
     const x=sub(v,'no '+v);if(x){last.id=x.id;last.glosa='NO-'+last.glosa;last.nota='verbo negativo';const k=neg.findIndex(n=>n.glosa==='NO');if(k>=0)neg.splice(k,1)}
   }
+  if(nameQ){const k=wh.findIndex(x=>x.glosa==='CÓMO');if(k>=0)wh[k]=sign('qué','cejas fruncidas')}
   const out=[...conj,...time,...subj,...place,...other,...verbs,...modals,...adv,...neg,...wh];
   if(isQ&&!wh.length&&!whNoun&&out.length){const l=out[out.length-1];l.nota=(l.nota?l.nota+'; ':'')+'cejas arriba (pregunta sí/no)'}
   if(conj.length&&conj[0].glosa==='SI'&&out.length>1){const l=out[out.length-1];l.nota=(l.nota?l.nota+'; ':'')+'cejas arriba, pausa'}
