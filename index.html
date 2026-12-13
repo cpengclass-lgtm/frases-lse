@@ -349,7 +349,8 @@ function translate(es,IDX,examples){
       const toks=sRaw.split(/(\s+)/);let first=true;
       for(let k=0;k<toks.length;k++){const t=toks[k];if(/^\s+$/.test(t)||!t)continue;const m=t.match(/^([¿¡]*)(\p{L}+)(.*)$/u);if(!m){continue}
         const lw=m[2].toLowerCase(),prevW=(toks.slice(0,k).reverse().find(x=>x.trim())||'').replace(/[¿¡]/g,'').toLowerCase();
-        if(ACC[lw]&&(first||m[1]||/^(por|a|de|con|en|para|desde|hasta|y)$/.test(prevW)))toks[k]=m[1]+ACC[lw]+m[3];
+        const hasWh=/(^|[\s¿])(qué|quién|quiénes|dónde|adónde|cuándo|cómo|cuánt[oa]s?|cuál|cuáles)(?=[\s?,.]|$)/i.test(toks.join(''));
+        if(ACC[lw]&&(first||m[1]||/^(por|a|de|con|en|para|desde|hasta|y)$/.test(prevW)||(lw!=='que'&&lw!=='como'&&!hasWh)||(lw==='como'&&!hasWh&&/^(se|te|me|le|les|nos|os|lo|la|estás|está|estáis|están|estas|esta|estan|es|son|eres|fue|fuiste|va|vas|van|ha|has|hago|haces|hace|puedo|puedes|puede|sabes|sabe|quieres|quiere|dice|dices|funciona)$/i.test(((toks.slice(k+1).find(x=>x.trim())||'').replace(/[?.,!]/g,''))))))toks[k]=m[1]+ACC[lw]+m[3];
         first=false}
       sRaw=toks.join('');
     }
