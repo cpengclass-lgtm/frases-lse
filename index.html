@@ -185,7 +185,7 @@ function conj(inf){
   add(inf,inf,-2);
 }
 let HEAD=null;const PHR=new Map();
-const PHR_OVR={'de acuerdo':9614}; // signos elegidos por signantes nativosconst NF=new Map(); // forms typed without accents: «estas» -> «estás»
+const PHR_OVR={'de acuerdo':9614}; /* signos elegidos por signantes nativos */const NF=new Map(); // forms typed without accents: «estas» -> «estás»
 let IDXREF=[];const BYID_RT=id=>IDXREF.find(x=>x.id===id);
 function init(IDX){IDXREF=IDX;
   if(HEAD)return;HEAD=new Map();
