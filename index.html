@@ -184,7 +184,7 @@ function conj(inf){
   if(t==='ar'){if(st.endsWith('c'))add(st.slice(0,-1)+'qué',inf,0);if(st.endsWith('g'))add(st+'ué',inf,0);if(st.endsWith('z'))add(st.slice(0,-1)+'cé',inf,0)}
   add(inf,inf,-2);
 }
-let HEAD=null;const NF=new Map(); // forms typed without accents: «estas» -> «estás»
+let HEAD=null;const PHR=new Map();const NF=new Map(); // forms typed without accents: «estas» -> «estás»
 function init(IDX){
   if(HEAD)return;HEAD=new Map();
   for(const x of IDX){const k=x.w.toLowerCase();if(!HEAD.has(k))HEAD.set(k,[]);HEAD.get(k).push(x)}
@@ -194,6 +194,13 @@ function init(IDX){
   for(const v of verbs)if(!['ir','ser','haber','estar'].includes(v))conj(v.replace('ír','ir'));
   for(const [v,fs] of Object.entries(IRR))for(const f of fs.split(' '))if(f)force(f,v==='morir2'?'morir':v,f in PERS_IRR?PERS_IRR[f]:-1);
   for(const [k,v] of FORMS){const n=nrm(k);if(n!==k&&!FORMS.has(n)&&!NF.has(n))NF.set(n,v)}
+  // fixed expressions from DILSE: «buenos días», «¿qué tal?», «de nada»…
+  const good=/saludo|cortesía|despedi|fórmula|agradec/i;
+  for(const x of IDX){if(!x.s)continue;const m=x.e.match(/\(#([^)]+)\)/);if(!m)continue;
+    if(/protesta/i.test(x.d))continue;
+    for(const alt of m[1].split(/,\s*o\s+|\s+o\s+/)){const ph=nrm(alt.replace(/[¿?¡!.]/g,'').trim());const n=ph.split(/\s+/).length;
+      if(n<2||n>5||/\b(alguien|algo|algun|alguno|uno|una cosa)\b/.test(ph)||/^no /.test(ph))continue;
+      const o=PHR.get(ph);const sc=(x.c!=null?2:0)+(good.test(x.d)?1:0);if(!o||sc>o.sc)PHR.set(ph,{x,sc,n})}}
 }
 // pick the best DILSE entry for a headword (main entry, with photo)
 const OVR={"bien": 10984, "uno": 4312, "rosa": 11325, "decir": 977, "cerca": 11593, "mañana": 9543, "conejo": 783, "helado": 1665, "primero": 5784, "tarde": 12454, "baño": 2745, "vestido": 2792, "medicina": 2197, "tienda": 2970, "banco": 9123, "metro": 2245, "estación": 11541, "derecha": 7668, "izquierda": 7789, "esperar": 1332, "grande": 1597, "pequeño": 2652, "carrera": 584, "aprobar": 12505, "suspender": 3502, "nota": 2413, "clase": 11596, "título": 2982, "elección": 9175, "antes": 207, "ya": 2853, "poco": 3653, "cámara": 4401, "razón": 3167, "beneficio": 401, "glosa": 12609, "exposición": 7299, "por qué": 3676};
@@ -236,7 +243,7 @@ function gl(g,note){return {glosa:g,id:null,nota:note||''}}
 
 function clause(toks,isQ,orig){
   const time=[],subj=[],place=[],other=[],verbs=[],modals=[],neg=[],wh=[],conj=[];
-  let nameQ=false,whNoun=0,copula=false,subjNoun=false,adv=[],mode=null,seenVerb=false,implied=null,exper=null,clit=null,group=null,afterArt=false,poss=null,negVerb=false;
+  let fixed=false,nameQ=false,whNoun=0,copula=false,subjNoun=false,adv=[],mode=null,seenVerb=false,implied=null,exper=null,clit=null,group=null,afterArt=false,poss=null,negVerb=false;
   const push=(arr,s)=>{arr.push(s)};
   for(let i=0;i<toks.length;i++){
     const raw=toks[i],nx=(toks[i+1]||'').toLowerCase(),pv=(toks[i-1]||'').toLowerCase();let w=raw.toLowerCase();
@@ -244,6 +251,9 @@ function clause(toks,isQ,orig){
     if(w==='se'&&pv==='no'&&/^(que|qué|donde|dónde|cuando|cuándo|como|cómo|quien|quién|nada|si)$/.test(nx))w='sé';
     if(/^(esta|estas)$/.test(w)&&((i===0&&isQ)||/^(en|a|al|con|muy|bien|mal|el|la|los|las|un|una|aquí|allí|ahí)$/.test(nx)||/^(yo|tu|tú|él|ella|usted|no|qué|que|dónde|donde|cómo|como|porque|ya|también|quién|cuándo|qué)$/.test(pv)))w=w==='esta'?'está':'estás';
     if(w==='tu'&&FORMS.get(nx)&&!nounLemma(nx))w='tú';
+    {let hit=null;for(let n=5;n>=2&&!hit;n--){if(i+n>toks.length)continue;const k=nrm(toks.slice(i,i+n).join(' ').replace(/[¿?¡!.,]/g,''));const h=PHR.get(k);if(h)hit={h,n}}
+      if(hit&&!(hit.n===2&&/^(pasado manana)$/.test(nrm(toks.slice(i,i+2).join(' '))))){const g=hit.h.x.e.match(/\(#([^)]+)\)/)[1].replace(/[¿?¡!]/g,'').toUpperCase().replace(/\s+/g,'-');
+        other.push({glosa:g,id:hit.h.x.id,nota:''});fixed=true;i+=hit.n-1;continue}}
     if(i===0&&CONJ[w]){conj.push(sign(CONJ[w]));continue}
     if(w==='cuando'&&!isQ){continue}
     if(/^(este|esta|estos|estas|ese|esa)$/.test(w)&&TIME.has(nx)){continue}
@@ -315,7 +325,7 @@ function clause(toks,isQ,orig){
   }
   if(nameQ){const k=wh.findIndex(x=>x.glosa==='CÓMO');if(k>=0)wh[k]=sign('qué','cejas fruncidas')}
   const out=[...conj,...time,...subj,...place,...other,...verbs,...modals,...adv,...neg,...wh];
-  if(isQ&&!wh.length&&!whNoun&&out.length){const l=out[out.length-1];l.nota=(l.nota?l.nota+'; ':'')+'cejas arriba (pregunta sí/no)'}
+  if(isQ&&!wh.length&&!whNoun&&!fixed&&out.length){const l=out[out.length-1];l.nota=(l.nota?l.nota+'; ':'')+'cejas arriba (pregunta sí/no)'}
   if(conj.length&&conj[0].glosa==='SI'&&out.length>1){const l=out[out.length-1];l.nota=(l.nota?l.nota+'; ':'')+'cejas arriba, pausa'}
   return out;
 }
