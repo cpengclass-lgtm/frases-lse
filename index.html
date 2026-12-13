@@ -430,10 +430,13 @@ const letterId=ch=>{const L=IDX.filter(x=>!x.s&&x.w.toLowerCase()===ch&&/letra/i
 
 // ---------- facial expressions (non-manual signs) ----------
 const XP={
-  up:{label:'cejas arriba',color:'#c27c0e',brows:'M11 13 Q15 8 19 12 M29 12 Q33 8 37 13',mouth:'M17 34 Q24 37 31 34'},
-  wh:{label:'cejas fruncidas',color:'#6b4bb3',brows:'M11 12 L20 16 M37 12 L28 16',mouth:'M17 35 Q24 33 31 35'},
-  neg:{label:'negar con la cabeza',color:'#b4452a',brows:'M12 15 L20 15 M28 15 L36 15',mouth:'M18 35 L30 35',shake:true}};
-function faceSVG(k){const f=XP[k];return `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#fff" stroke="${f.color}" stroke-width="3"/><path d="${f.brows}" fill="none" stroke="#13201b" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="21" r="2.6" fill="#13201b"/><circle cx="31" cy="21" r="2.6" fill="#13201b"/><path d="${f.mouth}" fill="none" stroke="#13201b" stroke-width="2.6" stroke-linecap="round"/>${f.shake?`<path d="M1 30 L5 26 M1 30 L5 34 M47 30 L43 26 M47 30 L43 34" stroke="${f.color}" stroke-width="2.6" stroke-linecap="round"/>`:''}</svg>`}
+  up:{label:'cejas arriba',color:'#c27c0e',brows:'M11 13 Q15 8 19 12 M29 12 Q33 8 37 13',mouth:''},
+  wh:{label:'cejas fruncidas',color:'#6b4bb3',brows:'M11 12 L20 16 M37 12 L28 16',mouth:''},
+  neg:{label:'negar con la cabeza',color:'#b4452a',brows:'M12 15 L20 15 M28 15 L36 15',mouth:'',shake:true}};
+// a slight smile, unless the sentence is sad or angry
+const SAD=/\b(triste|tristeza|enfadad[oa]s?|enfado|molest[oa]|llor\w*|muert[oa]|muri\w*|falleci\w*|enferm[oa]s?|dolor|duele|mal|miedo|preocupad[oa]|cáncer|cancer|tumor|odi\w*|grit\w*|perd[ií]\w*|siento|lo siento|horrible|fatal)\b/i;
+const mouthFor=()=>SAD.test(($('txt')&&$('txt').value)||'')?'M17 36 Q24 31 31 36':'M16 32 Q24 38 32 32';
+function faceSVG(k){const f=XP[k];return `<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#fff" stroke="${f.color}" stroke-width="3"/><path d="${f.brows}" fill="none" stroke="#13201b" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="21" r="2.6" fill="#13201b"/><circle cx="31" cy="21" r="2.6" fill="#13201b"/><path d="${f.mouth||mouthFor()}" fill="none" stroke="#13201b" stroke-width="2.6" stroke-linecap="round"/>${f.shake?`<path d="M1 30 L5 26 M1 30 L5 34 M47 30 L43 26 M47 30 L43 34" stroke="${f.color}" stroke-width="2.6" stroke-linecap="round"/>`:''}</svg>`}
 const xpKind=n=>/cejas fruncidas/i.test(n)?'wh':/cejas arriba/i.test(n)?'up':/negaci[oó]n con la cabeza|verbo negativo|negar con la cabeza/i.test(n)?'neg':null;
 const xpRest=n=>n.replace(/;?\s*(cejas fruncidas|cejas arriba|negaci[oó]n con la cabeza|negar con la cabeza|verbo negativo)\s*(\((pregunta[^)]*)\))?/gi,'').replace(/^[;,\s]+|[;,\s]+$/g,'');
 // which signs each expression covers: a question covers the whole question, a negation its verb and NO
