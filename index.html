@@ -184,8 +184,10 @@ function conj(inf){
   if(t==='ar'){if(st.endsWith('c'))add(st.slice(0,-1)+'qué',inf,0);if(st.endsWith('g'))add(st+'ué',inf,0);if(st.endsWith('z'))add(st.slice(0,-1)+'cé',inf,0)}
   add(inf,inf,-2);
 }
-let HEAD=null;const PHR=new Map();const NF=new Map(); // forms typed without accents: «estas» -> «estás»
-function init(IDX){
+let HEAD=null;const PHR=new Map();
+const PHR_OVR={'de acuerdo':9614}; // signos elegidos por signantes nativosconst NF=new Map(); // forms typed without accents: «estas» -> «estás»
+let IDXREF=[];const BYID_RT=id=>IDXREF.find(x=>x.id===id);
+function init(IDX){IDXREF=IDX;
   if(HEAD)return;HEAD=new Map();
   for(const x of IDX){const k=x.w.toLowerCase();if(!HEAD.has(k))HEAD.set(k,[]);HEAD.get(k).push(x)}
   const verbs=new Set([...HEAD.keys()].filter(k=>/^[a-záéíóúñü]+(ar|er|ir|ír)(se)?$/.test(k)).map(k=>k.replace(/se$/,'')));
@@ -252,8 +254,8 @@ function clause(toks,isQ,orig){
     if(/^(esta|estas)$/.test(w)&&((i===0&&isQ)||/^(en|a|al|con|muy|bien|mal|el|la|los|las|un|una|aquí|allí|ahí)$/.test(nx)||/^(yo|tu|tú|él|ella|usted|no|qué|que|dónde|donde|cómo|como|porque|ya|también|quién|cuándo|qué)$/.test(pv)))w=w==='esta'?'está':'estás';
     if(w==='tu'&&FORMS.get(nx)&&!nounLemma(nx))w='tú';
     if(w==='por'&&nx.replace(/[,.!?]/g,'')==='favor'){other.push({glosa:'POR-FAVOR',id:1432,nota:''});fixed=true;i++;continue} // petición cortés (DILSE «hazme el favor»)
-    {let hit=null;for(let n=5;n>=2&&!hit;n--){if(i+n>toks.length)continue;const k=nrm(toks.slice(i,i+n).join(' ').replace(/[¿?¡!.,]/g,''));const h=PHR.get(k);if(h)hit={h,n}}
-      if(hit&&!(hit.n===2&&/^(pasado manana)$/.test(nrm(toks.slice(i,i+2).join(' '))))){const g=hit.h.x.e.match(/\(#([^)]+)\)/)[1].replace(/[¿?¡!]/g,'').toUpperCase().replace(/\s+/g,'-');
+    {let hit=null;for(let n=5;n>=2&&!hit;n--){if(i+n>toks.length)continue;const k=nrm(toks.slice(i,i+n).join(' ').replace(/[¿?¡!.,]/g,''));const h=PHR_OVR[k]!=null&&BYID_RT(PHR_OVR[k])?{x:BYID_RT(PHR_OVR[k]),ov:k}:PHR.get(k);if(h)hit={h,n}}
+      if(hit&&!(hit.n===2&&/^(pasado manana)$/.test(nrm(toks.slice(i,i+2).join(' '))))){const g=(hit.h.ov||hit.h.x.e.match(/\(#([^)]+)\)/)[1]).replace(/[¿?¡!]/g,'').toUpperCase().replace(/\s+/g,'-');
         other.push({glosa:g,id:hit.h.x.id,nota:''});fixed=true;i+=hit.n-1;continue}}
     if(i===0&&CONJ[w]){conj.push(sign(CONJ[w]));continue}
     if(w==='cuando'&&!isQ){continue}
