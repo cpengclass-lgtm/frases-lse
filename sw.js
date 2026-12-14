@@ -1,6 +1,6 @@
 // Frases en LSE: offline support
-const SHELL='lse-app-v1', PH='lse-fotos-v1';
-const FILES=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','data/index.json'];
+const SHELL='lse-app-v2', PH='lse-fotos-v1';
+const FILES=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','data/index.json','vendor/gifenc.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(SHELL).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==SHELL&&k!==PH).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

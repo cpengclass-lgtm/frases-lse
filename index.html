@@ -110,6 +110,8 @@ footer a{color:inherit}
 
 <div class="row" style="margin-top:16px">
 <button class="main" id="mk" disabled>Crear imagen</button>
+<button class="main" id="mkGif" disabled>Hacer GIF</button>
+<label style="display:inline-flex;align-items:center;gap:6px;font-size:15px">Velocidad <select id="gifSp" style="font:inherit;font-size:15px;padding:6px;border-radius:8px"><option value="1700">Lenta</option><option value="1200" selected>Normal</option><option value="800">Rápida</option></select></label>
 <button id="cpTxt" disabled>Copiar glosa</button>
 <button id="save" disabled>Guardar como ejemplo correcto</button>
 <span class="status" id="st2"></span>
@@ -125,6 +127,7 @@ footer a{color:inherit}
 </main>
 <footer>Fotos de los signos: <a href="https://fundacioncnse-dilse.org/">DILSE, Diccionario de Lengua de Signos Española</a>, Fundación CNSE. Licencia CC BY-NC-SA 3.0: uso sin ánimo de lucro, con este crédito. La glosa automática es un borrador: revísala siempre.</footer>
 
+<script src="vendor/gifenc.js"></script>
 <script>
 // ---------- built-in rule translator (Spanish -> LSE gloss), no AI ----------
 const RT=(()=>{
@@ -516,7 +519,7 @@ function render(){
     ${x?`<a class="def" href="https://fundacioncnse-dilse.org/termino/${encodeURI(x.u)}">Ver vídeo en DILSE</a>`:''}</div>`}).join('');
   seq.forEach(async(t,i)=>{const p=await photo(t.id);const el=s.querySelector(`[data-ph="${i}"]`);if(p&&el){const im=new Image();im.alt=t.g;im.src=p;el.replaceChildren(im)}});
   $('gloss').textContent=seq.map(t=>t.g+(t.n?` (${t.n})`:'')).join('  ');
-  for(const b of ['mk','cpTxt','save'])$(b).disabled=!seq.length;
+  for(const b of ['mk','mkGif','cpTxt','save'])$(b).disabled=!seq.length;
 }
 $('strip').addEventListener('click',e=>{
   const b=e.target.closest('button[data-a]');if(!b)return;const i=+b.dataset.i,a=b.dataset.a;
@@ -725,6 +728,59 @@ async function makeImage(){
   $('out').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 $('mk').onclick=makeImage;
+
+// ---------- animated GIF: one sign after another ----------
+async function makeGif(){
+  if(!window.gifenc){$('st2').textContent='No se pudo cargar el creador de GIF.';return}
+  const btn=$('mkGif');btn.disabled=true;$('st2').textContent='Creando el GIF…';
+  try{
+    await document.fonts.ready;
+    const {GIFEncoder,quantize,applyPalette}=window.gifenc;
+    const W=480,H=460,PH=290,K=xpSpans(),ms=+$('gifSp').value||1200;
+    const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});
+    const enc=GIFEncoder();const font='"Atkinson Hyperlegible",sans-serif',emo='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    const glossAll=seq.map(t=>t.g).join(' ');
+    const frame=(delay)=>{const d=g.getImageData(0,0,W,H).data;const pal=quantize(d,256);enc.writeFrame(applyPalette(d,pal),W,H,{palette:pal,delay})};
+    for(let i=0;i<seq.length;i++){
+      const t=seq[i],kk=K[i];
+      g.fillStyle='#fff';g.fillRect(0,0,W,H);
+      if(kk){g.fillStyle=XP[kk].color;g.beginPath();g.roundRect(12,10,W-24,40,10);g.fill();
+        g.fillStyle='#fff';g.beginPath();g.arc(36,30,15,0,Math.PI*2);g.fill();
+        g.textAlign='center';g.textBaseline='middle';g.font='20px '+emo;g.fillText(emojiFor(kk),36,31);
+        g.textAlign='left';g.font='bold 18px '+font;g.fillText(XP[kk].label,60,31,W-80);g.textBaseline='alphabetic'}
+      const p=await photo(t.id);const top=60;
+      if(p){const im=new Image();im.src=p;await im.decode();const s=Math.min((W-24)/im.width,PH/im.height),iw=im.width*s,ih=im.height*s;g.drawImage(im,(W-iw)/2,top+(PH-ih)/2,iw,ih)}
+      else{g.fillStyle='#f3f7f5';g.fillRect(12,top,W-24,PH);g.fillStyle='#5a6a63';g.textAlign='center';g.font='16px '+font;g.fillText('sin foto',W/2,top+PH/2)}
+      g.fillStyle='#13201b';g.textAlign='center';g.font='bold 34px '+font;g.fillText(t.g,W/2,top+PH+42,W-24);
+      const nt=kk?xpRest(t.n||''):t.n;if(nt){g.fillStyle='#0f6b55';g.font='italic 16px '+font;g.fillText(nt,W/2,top+PH+66,W-24)}
+      // progress dots
+      const n=seq.length,dw=Math.min(16,(W-40)/n);for(let j=0;j<n;j++){g.fillStyle=j===i?'#0f6b55':'#d9e2de';g.beginPath();g.arc(W/2-(n-1)*dw/2+j*dw,H-30,j===i?5:4,0,Math.PI*2);g.fill()}
+      g.fillStyle='#5a6a63';g.font='10px '+font;g.fillText('Signos: DILSE, Fundación CNSE. CC BY-NC-SA 3.0',W/2,H-8,W-20);
+      frame(i===n-1?ms+600:ms);
+      $('st2').textContent=`Creando el GIF… ${i+1}/${n}`;await new Promise(r=>setTimeout(r,0));
+    }
+    // last frame: the whole sentence
+    g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#0f6b55';g.textAlign='center';g.font='bold 18px '+font;g.fillText('Frase en LSE',W/2,60);
+    g.fillStyle='#13201b';g.font='bold 30px '+font;const words=glossAll.split(' ');let line='',y=130;
+    for(const w of words){const tl=line?line+' '+w:w;if(g.measureText(tl).width>W-40&&line){g.fillText(line,W/2,y);y+=42;line=w}else line=tl}if(line)g.fillText(line,W/2,y);
+    const es=($('txt').value||'').trim();if(es){g.fillStyle='#5a6a63';g.font='italic 18px '+font;g.fillText(es.length>48?es.slice(0,47)+'…':es,W/2,Math.min(y+60,H-60),W-30)}
+    g.fillStyle='#5a6a63';g.font='10px '+font;g.fillText('Signos: DILSE, Fundación CNSE. CC BY-NC-SA 3.0',W/2,H-8,W-20);
+    frame(2500);
+    enc.finish();
+    const blob=new Blob([enc.bytes()],{type:'image/gif'}),url=URL.createObjectURL(blob);
+    $('out').innerHTML='<div class="row" style="margin-bottom:10px"><button class="main" id="dlGif">Descargar GIF</button><button id="shGif">Compartir</button></div>';
+    const im=new Image();im.src=url;im.alt='GIF de la frase en LSE';im.style.cssText='max-width:100%;border:1px solid var(--line);border-radius:8px;background:#fff';$('out').appendChild(im);
+    $('dlGif').onclick=async()=>{const d=await claude.use('downloads');if(!d){$('st2').textContent='Descarga no disponible aquí. Mantén pulsado el GIF para guardarlo.';return}
+      try{await d.save({filename:'frase-lse.gif',data:blob});$('st2').textContent=''}catch{$('st2').textContent='No se descargó.'}};
+    const file=new File([blob],'frase-lse.gif',{type:'image/gif'});
+    if(navigator.canShare&&navigator.canShare({files:[file]}))$('shGif').onclick=async()=>{try{await navigator.share({files:[file],title:'Frase en LSE'})}catch{}};
+    else $('shGif').style.display='none';
+    $('st2').textContent='GIF listo ('+Math.round(blob.size/1024)+' KB).';
+    $('out').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }catch(e){$('st2').textContent='No se pudo crear el GIF.';console.error(e)}
+  finally{btn.disabled=!seq.length}
+}
+$('mkGif').onclick=makeGif;
 $('cpTxt').onclick=async()=>{try{await navigator.clipboard.writeText($('gloss').textContent);$('st2').textContent='Glosa copiada.'}catch{$('st2').textContent='No se pudo copiar.'}};
 
 // ---------- examples (native signer corrections) ----------
