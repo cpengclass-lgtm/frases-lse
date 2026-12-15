@@ -138,7 +138,7 @@ footer a{color:inherit}
 <p class="status">La app ya funciona sin conexión para las fotos que hayas visto. Para tener los 10.500 signos siempre disponibles (unos 130 MB), descárgalos una vez:</p>
 <div class="row"><button id="offAll">Descargar todos los signos</button><button id="instBtn" style="display:none">Instalar la app</button><span class="status" id="offSt"></span></div></section>
 </main>
-<footer>Fotos de los signos: <a href="https://fundacioncnse-dilse.org/">DILSE, Diccionario de Lengua de Signos Española</a>, Fundación CNSE. Licencia CC BY-NC-SA 3.0: uso sin ánimo de lucro, con este crédito. La glosa automática es un borrador: revísala siempre.</footer>
+<footer>Fotos de los signos: <a href="https://fundacioncnse-dilse.org/">DILSE, Diccionario de Lengua de Signos Española</a>, Fundación CNSE. Licencia CC BY-NC-SA 3.0: uso sin ánimo de lucro, con este crédito. La glosa automática es un borrador: revísala siempre.<br>Herramienta creada por Cal Pierce.</footer>
 
 <script src="vendor/gifenc.js"></script>
 <script>
@@ -731,7 +731,7 @@ async function makeImage(){
     if(nt){g.fillStyle='#0f6b55';g.font='italic 15px "Atkinson Hyperlegible",sans-serif';g.fillText(nt,x+W/2,y0+PH+58,W-10)}
   }
   g.fillStyle='#5a6a63';g.textAlign='left';g.font='12px "Atkinson Hyperlegible",sans-serif';
-  g.fillText('Signos: DILSE, Fundación CNSE (fundacioncnse-dilse.org). CC BY-NC-SA 3.0',pad,ch-14,cw-pad*2);
+  g.fillText('Signos: DILSE, Fundación CNSE (fundacioncnse-dilse.org). CC BY-NC-SA 3.0 · Herramienta creada por Cal Pierce',pad,ch-14,cw-pad*2);
   lastBlob=await new Promise(r=>c.toBlob(r,'image/png'));
   $('out').innerHTML='<div class="row" style="margin-bottom:10px"><button class="main" id="cpImg">Copiar imagen</button><button id="dlImg">Descargar PNG</button></div>';
   c.style.width=cw+'px';$('out').appendChild(c);
@@ -768,7 +768,7 @@ async function makeGif(){
       const nt=kk?xpRest(t.n||''):t.n;if(nt){g.fillStyle='#0f6b55';g.font='italic 16px '+font;g.fillText(nt,W/2,top+PH+66,W-24)}
       // progress dots
       const n=seq.length,dw=Math.min(16,(W-40)/n);for(let j=0;j<n;j++){g.fillStyle=j===i?'#0f6b55':'#d9e2de';g.beginPath();g.arc(W/2-(n-1)*dw/2+j*dw,H-30,j===i?5:4,0,Math.PI*2);g.fill()}
-      g.fillStyle='#5a6a63';g.font='10px '+font;g.fillText('Signos: DILSE, Fundación CNSE. CC BY-NC-SA 3.0',W/2,H-8,W-20);
+      g.fillStyle='#5a6a63';g.font='10px '+font;g.fillText('Signos: DILSE, Fundación CNSE. CC BY-NC-SA 3.0 · Herramienta creada por Cal Pierce',W/2,H-8,W-20);
       frame(i===n-1?ms+600:ms);
       $('st2').textContent=`Creando el GIF… ${i+1}/${n}`;await new Promise(r=>setTimeout(r,0));
     }
@@ -777,7 +777,7 @@ async function makeGif(){
     g.fillStyle='#13201b';g.font='bold 30px '+font;const words=glossAll.split(' ');let line='',y=130;
     for(const w of words){const tl=line?line+' '+w:w;if(g.measureText(tl).width>W-40&&line){g.fillText(line,W/2,y);y+=42;line=w}else line=tl}if(line)g.fillText(line,W/2,y);
     const es=($('txt').value||'').trim();if(es){g.fillStyle='#5a6a63';g.font='italic 18px '+font;g.fillText(es.length>48?es.slice(0,47)+'…':es,W/2,Math.min(y+60,H-60),W-30)}
-    g.fillStyle='#5a6a63';g.font='10px '+font;g.fillText('Signos: DILSE, Fundación CNSE. CC BY-NC-SA 3.0',W/2,H-8,W-20);
+    g.fillStyle='#5a6a63';g.font='10px '+font;g.fillText('Signos: DILSE, Fundación CNSE. CC BY-NC-SA 3.0 · Herramienta creada por Cal Pierce',W/2,H-8,W-20);
     frame(2500);
     enc.finish();
     const blob=new Blob([enc.bytes()],{type:'image/gif'}),url=URL.createObjectURL(blob);

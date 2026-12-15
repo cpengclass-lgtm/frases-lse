@@ -35,4 +35,6 @@ Si la casilla no aparece, el equipo o la versión de Chrome todavía no lo admit
 
 Las fotos de los signos son del [DILSE, Diccionario de Lengua de Signos Española](https://fundacioncnse-dilse.org/), Fundación CNSE, con licencia [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/es/): uso sin ánimo de lucro, con este crédito. Esta app no está afiliada a la Fundación CNSE.
 
+Herramienta creada por Cal Pierce.
+
 Creador de GIF: [gifenc](https://github.com/mattdesl/gifenc) (MIT).
