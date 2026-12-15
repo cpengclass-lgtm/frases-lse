@@ -64,6 +64,8 @@ button:disabled{opacity:.5;cursor:default}
 input[type=text]{font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);flex:1}
 .out{margin-top:20px}
 .out canvas{max-width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}
+.disc{font-size:14px;color:var(--soft);margin:10px 0 0}
+.tips{margin-top:8px;font-size:15px;color:var(--soft)}.tips summary{cursor:pointer;color:var(--btn);font-weight:700}.tips li{margin:4px 0}.tips code{font-size:14px}
 .ex{margin-top:28px;color:var(--soft);font-size:15px}
 .ex li{margin:4px 0}#rulesBox{white-space:pre-wrap;margin-top:10px;padding:12px;border-left:4px solid var(--acc);background:var(--card);border-radius:6px;color:var(--ink)}#rulesBox:empty{display:none}
 footer{color:var(--soft);font-size:14px;max-width:1240px;margin:0 auto;padding:0 16px 30px}
@@ -87,6 +89,17 @@ footer a{color:inherit}
 <label id="aiWrap" class="status" style="display:none"><input type="checkbox" id="useAI" checked> Usar la IA de Chrome</label>
 <span class="status" id="st">Cargando diccionario…</span>
 </div>
+<p class="disc">⚠️ La traducción es automática y puede no ser 100&nbsp;% correcta. Es una ayuda para aprender: ante la duda, consulta a una persona sorda signante.</p>
+<details class="tips"><summary>Mejores resultados: la IA de Chrome en el ordenador</summary>
+<p>En el móvil la app usa reglas de gramática de LSE. En Chrome de ordenador puede usar además la IA integrada de Chrome (Gemini Nano), que ordena mejor las frases largas. Funciona en tu equipo, sin cuentas y sin enviar nada a internet.</p>
+<ol>
+<li><b>Requisitos:</b> Chrome reciente en Windows 10/11, macOS 13 o posterior, Linux o un Chromebook Plus; unos 22&nbsp;GB libres en disco; una tarjeta gráfica con más de 4&nbsp;GB de memoria o 16&nbsp;GB de RAM y 4 núcleos.</li>
+<li>Abre esta app en Chrome y escribe una frase. Si tu equipo es compatible, aparece la casilla <b>«Usar la IA de Chrome»</b> junto al botón.</li>
+<li>La primera vez Chrome descarga el modelo (unos GB, con wifi). Puede tardar varios minutos; mientras tanto la app usa las reglas.</li>
+<li>Para ver el estado del modelo, escribe <code>chrome://on-device-internals</code> en la barra de direcciones.</li>
+</ol>
+<p>Si no aparece la casilla, tu equipo o tu versión de Chrome todavía no lo admite: las reglas siguen funcionando igual.</p>
+</details>
 </section>
 
 <section class="panel" id="manual" style="display:none">
