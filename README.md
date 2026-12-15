@@ -37,4 +37,8 @@ Las fotos de los signos son del [DILSE, Diccionario de Lengua de Signos Español
 
 Herramienta creada por Cal Pierce.
 
+## Licencia
+
+El código, las reglas de gramática y el diseño de la app tienen [licencia MIT](LICENSE): cualquiera puede usarlos, copiarlos y modificarlos libremente, manteniendo el aviso de copyright. Las fotos y los datos del diccionario (carpeta `data/`) no están incluidos: siguen siendo del DILSE, Fundación CNSE, con licencia CC BY-NC-SA 3.0 (con crédito, sin uso comercial y compartiendo igual).
+
 Creador de GIF: [gifenc](https://github.com/mattdesl/gifenc) (MIT).
