@@ -345,6 +345,8 @@ function clause(toks,isQ,orig){
       if(MODAL.has(v)&&/(ar|er|ir)$/.test(nx)&&FORMS.get(nx)){modals.push(sign(v));seenVerb=true;continue}
       if(v==='llamar'&&clit&&/^(me|te|se|nos|os)$/.test(clit)&&(isQ||/^[A-ZÁÉÍÓÚÑ]/.test(toks[i+1]||''))){other.push({glosa:'NOMBRE',id:11670,nota:''});nameQ=true;seenVerb=true;continue} // «me llamo Paco» = YO NOMBRE P-A-C-O (Eugenio)
       if(v==='entrar'&&nx==='en'&&/^vigor/.test((toks[i+2]||'').toLowerCase())){verbs.push({glosa:'EMPEZAR',id:1227,nota:''},{glosa:'CONTINUAR',id:10957,nota:''});i+=2;seenVerb=true;continue} // «entrar en vigor» = EMPEZAR CONTINUAR (manos que ruedan; signantes nativos)
+      if(v==='picar'&&clit&&/^(me|te|le|nos|os|les)$/.test(clit)&&!/mosquit|abeja|avispa|pulga|araña|bicho|insecto|serpiente|medusa|chinche|garrapata|piojo|hormiga/i.test(toks.join(' '))){exper=clit;verbs.push({glosa:'PICOR',id:null,nota:'rascarse donde pica (sin foto en DILSE)'});seenVerb=true;continue}
+      if(v==='picar'&&/mosquit|abeja|avispa|pulga|araña|bicho|insecto|serpiente|medusa|chinche|garrapata|piojo|hormiga/i.test(toks.join(' '))){verbs.push({glosa:'PICAR',id:null,nota:'picadura de animal, no es el signo de picante (sin foto en DILSE)'});seenVerb=true;continue} // «me pica el ojo» = picor, no picante (signantes nativos)
       verbs.push(sign(v));seenVerb=true;continue}
     if(NUM.has(w)&&seenVerb&&(!nx||ART.has(nx)||DROP.has(nx)||PLACEP.has(nx))){adv.push(sign(w));continue}
     // content word
@@ -613,6 +615,7 @@ REGLAS DETALLADAS
 14. Elimina artículos, la mayoría de preposiciones (a, de, en, con, para) y conjunciones vacías. Mantén CON o PARA solo si DILSE tiene un signo con ese sentido y aporta significado.
 15. Las expresiones fijas españolas se traducen por su sentido (de nada → NADA (#de nada) si existe).
 16. Gentilicios (corrección de signantes nativos): la nacionalidad o el origen se signa igual que el país o lugar, para todas las naciones (español/española → ESPAÑA, francés → FRANCIA, gallego → GALICIA). Busca el país, no el gentilicio.
+17. «Picar» tiene tres sentidos: comida picante → PICAR (DILSE, picante); picor en el cuerpo («me pica el ojo») → YO OJO PICOR (sin foto: rascarse donde pica), nunca el signo de picante; picadura de un animal → PICAR sin foto.
 
 BÚSQUEDA DE SIGNOS
 Llama UNA vez a la herramienta buscar_signos con la forma base de todas las palabras con contenido (incluye pronombres, verbos en infinitivo y posibles verbos negativos como «no saber»). Si falta alguna, puedes llamarla otra vez. Elige el id cuya definición coincide con el sentido de la frase; prefiere entradas con foto. Si no hay signo, usa id null.
@@ -640,7 +643,7 @@ async function translate(){
 const LM_OPTS={expectedInputs:[{type:'text',languages:['es']}],expectedOutputs:[{type:'text',languages:['es']}]};
 const AI_SYS=`Eres intérprete de lengua de signos española (LSE). Conviertes una frase en español en una lista de signos (glosas en MAYÚSCULAS) en orden de LSE.
 Orden: TIEMPO, SUJETO, LUGAR, OBJETO, VERBO, NEGACIÓN, PREGUNTA (qué, quién, dónde, cuándo, cómo, cuánto al final).
-Reglas: verbos en infinitivo; sin artículos ni la mayoría de preposiciones; sin ser/estar; recupera el sujeto omitido (YO, TÚ...); sustantivo antes de adjetivo y de número; posesivo delante (MI MADRE); nacionalidad = signo del país (española → ESPAÑA); «hay» = HABER al final; NO detrás del verbo; condición con SI primero.
+Reglas: verbos en infinitivo; sin artículos ni la mayoría de preposiciones; sin ser/estar; recupera el sujeto omitido (YO, TÚ...); sustantivo antes de adjetivo y de número; posesivo delante (MI MADRE); nacionalidad = signo del país (española → ESPAÑA); «me pica el ojo» es picor (YO OJO PICOR), no picante; «hay» = HABER al final; NO detrás del verbo; condición con SI primero.
 Te doy los signos de una frase en un orden provisional. Tu trabajo es solo decidir el orden correcto en LSE.`;
 const AI_EX=[
 ['Tengo una cita en el colegio mañana','MAÑANA YO COLEGIO CITA TENER'],
@@ -650,7 +653,8 @@ const AI_EX=[
 ['Me gusta mucho el chocolate','YO CHOCOLATE GUSTAR MUCHO'],
 ['Mi padre no come carne','MI PADRE CARNE COMER NO'],
 ['Si llueve, no vamos a la playa','SI LLOVER, NOSOTROS PLAYA IR NO'],
-['La Constitución española entra en vigor','CONSTITUCIÓN ESPAÑA EMPEZAR CONTINUAR']];
+['La Constitución española entra en vigor','CONSTITUCIÓN ESPAÑA EMPEZAR CONTINUAR'],
+['Me pica el ojo','YO OJO PICOR']];
 const AI_SCHEMA={type:'object',properties:{signos:{type:'array',items:{type:'object',properties:{glosa:{type:'string'},id:{type:['integer','null']},nota:{type:'string'}},required:['glosa','id']}}},required:['signos']};
 let lmBase=null,aiState='unavailable';
 async function aiCheck(){if(!('LanguageModel' in self))return 'unavailable';try{aiState=await LanguageModel.availability(LM_OPTS)}catch{aiState='unavailable'}return aiState}
