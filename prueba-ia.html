@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba: IA en el móvil (Gemma 4)</title>
+<meta name="theme-color" content="#0e6b55">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#13201b,#e8f0ec);--soft:light-dark(#5a6a63,#9db0a7);--line:light-dark(#d9e2de,#2a3a33);--card:light-dark(#f3f7f5,#17231e);--acc:#0f6b55;--btn:light-dark(#0f6b55,#7fd6bd);--warn:#b4452a;--ok:light-dark(#0f6b55,#7fd6bd)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+header{background:var(--acc);color:#fff;padding:18px 16px 20px}
+header h1{margin:0 0 4px;font-size:22px}
+header p{margin:0;opacity:.9;font-size:15px}
+main{max-width:760px;margin:0 auto;padding:16px}
+section{margin:0 0 22px}
+h2{font-size:18px;margin:0 0 8px}
+.card{background:var(--card);border-radius:12px;padding:12px 14px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:15px}
+dt{color:var(--soft)}dd{margin:0;word-break:break-word}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--warn);font-weight:700}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--btn);background:var(--bg);color:var(--btn);cursor:pointer;margin:4px 6px 4px 0}
+button.main{background:var(--acc);color:#fff;border-color:var(--acc)}
+button:disabled{opacity:.45;cursor:default}
+textarea{width:100%;font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:200px}
+progress{width:100%;height:14px}
+.status{color:var(--soft);font-size:15px;min-height:1.5em}
+.status.err{color:var(--warn);font-weight:700}
+.res{border-top:1px solid var(--line);padding:10px 0}
+.res .es{font-weight:700}
+.res .lse{font-family:ui-monospace,monospace;font-size:17px;margin:4px 0;white-space:pre-wrap}
+.res .t{color:var(--soft);font-size:14px}
+small{color:var(--soft)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Prueba: IA dentro del móvil</h1>
+  <p>Gemma 4 E2B (Google, gratis) funcionando en el navegador, sin internet después de la descarga. Esta página es solo una prueba: la app no cambia.</p>
+</header>
+<main>
+
+<section>
+  <h2>1. Tu móvil</h2>
+  <div class="card"><dl id="dev"><dt>Comprobando…</dt><dd></dd></dl></div>
+</section>
+
+<section>
+  <h2>2. Descargar y cargar la IA</h2>
+  <p><small>La primera vez descarga unos 2,3 GB (usa wifi). Después se queda guardada en el navegador y carga sin internet. Puede tardar varios minutos.</small></p>
+  <button class="main" id="load">Descargar y cargar la IA</button>
+  <button id="del" hidden>Borrar la IA del móvil</button>
+  <progress id="bar" max="1" value="0" hidden></progress>
+  <p class="status" id="st"></p>
+</section>
+
+<section>
+  <h2>3. Probar frases</h2>
+  <p><small>Una frase por línea. Puedes cambiarlas o añadir las tuyas.</small></p>
+  <textarea id="frases">Me pica el ojo
+Esta comida pica mucho
+Mi novia es española
+La Constitución entró en vigor en 1978
+Mañana tengo una cita con el médico
+¿Cuántos años tiene tu hermana?
+Si mañana hace sol, vamos al parque
+Ayer no fui al trabajo porque estaba muy cansado</textarea>
+  <button class="main" id="run" disabled>Traducir a LSE</button>
+  <button id="copy" disabled>Copiar resultados</button>
+  <p class="status" id="st2"></p>
+  <div id="out"></div>
+</section>
+
+</main>
+<script type="module">
+const $=id=>document.getElementById(id);
+const MODEL='hf://litert-community/gemma-4-E2B-it-litert-lm';
+const LIB='https://cdn.jsdelivr.net/npm/@litert-lm/core@0.21.0/+esm';
+const CACHE_LIB='https://cdn.jsdelivr.net/npm/@litert-lm/core@0.21.0/dist/model_cache/index.js/+esm';
+
+// The same rules and examples the app gives Chrome's AI, plus the native signers' corrections.
+const SYS=`Eres intérprete de lengua de signos española (LSE). Conviertes una frase en español en una lista de signos (glosas en MAYÚSCULAS) en orden de LSE.
+Orden: TIEMPO, SUJETO, LUGAR, OBJETO, VERBO, NEGACIÓN, PREGUNTA (qué, quién, dónde, cuándo, cómo, cuánto al final).
+Reglas: verbos en infinitivo; sin artículos ni la mayoría de preposiciones; sin ser/estar; recupera el sujeto omitido (YO, TÚ...); sustantivo antes de adjetivo y de número; posesivo delante (MI MADRE); «hay» = HABER al final; NO detrás del verbo; condición con SI primero.
+Fíjate en el significado, no solo en la palabra: «me pica» (picor en el cuerpo) es PICOR, y «pica» (comida) es PICANTE.
+Una nacionalidad se signa con el signo de su país: español = ESPAÑA, francés = FRANCIA.
+«Entrar en vigor» = EMPEZAR CONTINUAR.
+Responde solo con la glosa en una línea, sin explicaciones.`;
+const EX=[
+['Tengo una cita en el colegio mañana','MAÑANA YO COLEGIO CITA TENER'],
+['Mi hermano tiene tres perros','MI HERMANO PERRO TRES TENER'],
+['Hay muchos estudiantes en el colegio','COLEGIO ESTUDIANTE MUCHO HABER'],
+['¿Dónde vives?','TÚ VIVIR DÓNDE'],
+['Me gusta mucho el chocolate','YO CHOCOLATE GUSTAR MUCHO'],
+['Mi padre no come carne','MI PADRE CARNE COMER NO'],
+['Si llueve, no vamos a la playa','SI LLOVER, NOSOTROS PLAYA IR NO'],
+['Me pica la pierna','YO PIERNA PICOR'],
+['Mi amigo es francés','MI AMIGO FRANCIA'],
+['La ley entra en vigor mañana','MAÑANA LEY EMPEZAR CONTINUAR']];
+const HIST=EX.flatMap(([es,lse])=>[{role:'user',content:es},{role:'assistant',content:lse}]);
+
+let lib=null,engine=null,lastResults=[];
+const gb=n=>(n/1e9).toFixed(2).replace('.',',')+' GB';
+const row=(k,v,cls)=>`<dt>${k}</dt><dd${cls?` class="${cls}"`:''}>${v}</dd>`;
+
+async function checkDevice(){
+  let h='';
+  const ua=navigator.userAgentData?.brands?.map(b=>b.brand+' '+b.version).filter(s=>!/Not/.test(s)).join(', ')||navigator.userAgent;
+  h+=row('Navegador',ua);
+  if(navigator.deviceMemory)h+=row('Memoria (aprox.)','al menos '+navigator.deviceMemory+' GB');
+  let gpuOk=false;
+  if(!('gpu' in navigator)){h+=row('WebGPU','no disponible','bad')}
+  else{
+    try{
+      const a=await navigator.gpu.requestAdapter();
+      if(!a){h+=row('WebGPU','sin adaptador','bad')}
+      else{
+        gpuOk=true;const i=a.info||{};
+        h+=row('WebGPU','sí','ok');
+        h+=row('Gráfica',[i.vendor,i.architecture,i.device,i.description].filter(Boolean).join(' · ')||'(sin datos)');
+        h+=row('Búfer máximo',gb(a.limits.maxBufferSize));
+        h+=row('Almacenamiento máx.',gb(a.limits.maxStorageBufferBindingSize));
+        h+=row('shader-f16',a.features.has('shader-f16')?'sí':'no');
+      }
+    }catch(e){h+=row('WebGPU','error: '+e.message,'bad')}
+  }
+  try{const s=await navigator.storage.estimate();h+=row('Espacio libre para webs',gb((s.quota||0)-(s.usage||0)),(s.quota-s.usage)<3e9?'bad':'')}catch{}
+  $('dev').innerHTML=h;
+  if(!gpuOk){$('load').disabled=true;$('st').className='status err';$('st').textContent='Este navegador no tiene WebGPU, así que la IA no puede funcionar aquí. Prueba con Chrome actualizado.'}
+  checkCached();
+}
+
+async function checkCached(){
+  try{
+    const mc=await import(CACHE_LIB);
+    const list=await mc.getDefaultModelCache()?.list?.()||[];
+    if(list.length){$('del').hidden=false;$('load').textContent='Cargar la IA (ya descargada)'}
+  }catch{}
+}
+
+$('load').onclick=async()=>{
+  $('load').disabled=true;$('bar').hidden=false;$('st').className='status';
+  const t0=performance.now();let src='';
+  try{
+    try{await navigator.storage.persist()}catch{}
+    $('st').textContent='Cargando la biblioteca…';
+    lib=await import(LIB);
+    $('st').textContent='Preparando la descarga…';
+    engine=await lib.Engine.create({
+      model:MODEL,
+      maxNumTokens:2048,
+      onModelLoadProgress:p=>{
+        src=p.source;
+        if(p.totalBytes){$('bar').value=p.loadedBytes/p.totalBytes}
+        $('st').textContent=(p.source==='cache'?'Leyendo la IA guardada… ':'Descargando… ')+gb(p.loadedBytes)+(p.totalBytes?' de '+gb(p.totalBytes):'');
+      }
+    });
+    const s=((performance.now()-t0)/1000).toFixed(0);
+    $('bar').value=1;
+    $('st').className='status';
+    $('st').innerHTML=`<span class="ok">IA lista</span> en ${s} s (${src==='cache'?'desde el móvil, sin descargar':'con descarga'}).`;
+    $('run').disabled=false;$('del').hidden=false;
+  }catch(e){
+    console.error(e);
+    $('st').className='status err';
+    $('st').textContent='No se pudo cargar la IA: '+(e?.message||e)+'. Copia este mensaje y mándamelo.';
+    $('load').disabled=false;
+  }
+};
+
+$('del').onclick=async()=>{
+  if(engine){try{await engine.close()}catch{}engine=null;$('run').disabled=true}
+  try{
+    const mc=await import(CACHE_LIB);const c=mc.getDefaultModelCache();
+    await c?.clear();
+    $('st').className='status';$('st').textContent='IA borrada del móvil.';$('del').hidden=true;$('load').textContent='Descargar y cargar la IA';$('load').disabled=false;
+  }catch(e){$('st').className='status err';$('st').textContent='No se pudo borrar: '+e.message}
+};
+
+$('run').onclick=async()=>{
+  const lines=$('frases').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  if(!lines.length)return;
+  $('run').disabled=true;$('copy').disabled=true;$('out').innerHTML='';lastResults=[];
+  for(const [n,es] of lines.entries()){
+    $('st2').className='status';$('st2').textContent=`Frase ${n+1} de ${lines.length}…`;
+    const box=document.createElement('div');box.className='res';
+    box.innerHTML=`<div class="es"></div><div class="lse"></div><div class="t"></div>`;
+    box.querySelector('.es').textContent=es;$('out').append(box);
+    const lse=box.querySelector('.lse'),tm=box.querySelector('.t');
+    let conv=null;
+    try{
+      // A fresh conversation for each sentence, so one answer can't affect the next.
+      conv=await engine.createConversation({systemMessage:SYS,initialMessages:HIST,sessionConfig:{maxOutputTokens:64,samplerParams:{temperature:0}}});
+      const t0=performance.now();let first=0,txt='',chunks=0;
+      for await(const ch of conv.sendMessageStream(es)){
+        for(const it of ch.content??[])if(it.type==='text'){if(!first)first=performance.now();txt+=it.text;chunks++;lse.textContent=txt}
+      }
+      const tot=(performance.now()-t0)/1000,ttf=first?(first-t0)/1000:tot;
+      const gen=tot-ttf,rate=gen>0&&chunks>1?((chunks-1)/gen).toFixed(1):'–';
+      tm.textContent=`${tot.toFixed(1)} s en total · primera palabra a los ${ttf.toFixed(1)} s · ~${rate} trozos/s`;
+      lastResults.push(`${es}\n→ ${txt.trim()}\n(${tot.toFixed(1)} s)`);
+    }catch(e){
+      console.error(e);lse.textContent='Error: '+(e?.message||e);lse.classList.add('bad');
+      lastResults.push(`${es}\n→ Error: ${e?.message||e}`);
+    }finally{try{await conv?.close()}catch{}}
+  }
+  $('st2').textContent='Hecho. Pulsa «Copiar resultados» y pégamelos.';
+  $('run').disabled=false;$('copy').disabled=false;
+};
+
+$('copy').onclick=async()=>{
+  const dev=[...$('dev').querySelectorAll('dt')].map(dt=>dt.textContent+': '+dt.nextElementSibling.textContent).join('\n');
+  const txt=`Prueba Gemma 4 E2B\n${dev}\n${$('st').textContent}\n\n${lastResults.join('\n\n')}`;
+  try{await navigator.clipboard.writeText(txt);$('st2').textContent='Copiado.'}
+  catch{$('st2').textContent='No se pudo copiar; selecciona el texto a mano.'}
+};
+
+checkDevice();
+</script>
+</body>
+</html>
