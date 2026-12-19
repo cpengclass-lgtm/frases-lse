@@ -31,6 +31,10 @@ En el móvil la app usa reglas de gramática de LSE. En **Chrome de ordenador** 
 
 Si la casilla no aparece, el equipo o la versión de Chrome todavía no lo admite: la app sigue funcionando con las reglas. Si el disco baja de 10 GB libres, Chrome borra el modelo y lo vuelve a descargar más tarde.
 
+## Prueba: IA dentro del móvil
+
+[prueba-ia.html](https://cpengclass-lgtm.github.io/frases-lse/prueba-ia.html) es una página de prueba, aparte de la app, que ejecuta Gemma 4 E2B (Google, Apache 2.0) en el navegador con WebGPU y [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) (Apache 2.0). La primera vez descarga unos 2,3 GB; después funciona sin internet. Sirve para ver si un móvil puede usar la IA y cómo traduce.
+
 ## Créditos
 
 Las fotos de los signos son del [DILSE, Diccionario de Lengua de Signos Española](https://fundacioncnse-dilse.org/), Fundación CNSE, con licencia [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/es/): uso sin ánimo de lucro, con este crédito. Esta app no está afiliada a la Fundación CNSE.
