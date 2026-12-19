@@ -31,9 +31,11 @@ En el móvil la app usa reglas de gramática de LSE. En **Chrome de ordenador** 
 
 Si la casilla no aparece, el equipo o la versión de Chrome todavía no lo admite: la app sigue funcionando con las reglas. Si el disco baja de 10 GB libres, Chrome borra el modelo y lo vuelve a descargar más tarde.
 
-## Prueba: IA dentro del móvil
+## IA en el móvil (Gemma)
 
-[prueba-ia.html](https://cpengclass-lgtm.github.io/frases-lse/prueba-ia.html) es una página de prueba, aparte de la app, que ejecuta Gemma 4 E2B (Google, Apache 2.0) en el navegador con WebGPU y [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) (Apache 2.0). La primera vez descarga unos 2,3 GB; después funciona sin internet. Sirve para ver si un móvil puede usar la IA y cómo traduce.
+En la app instalada, la sección «IA en el móvil» descarga una vez Gemma 4 E2B (Google, Apache 2.0, unos 2,3 GB) y la ejecuta dentro del navegador con WebGPU y [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) (Apache 2.0). Después funciona sin internet. Las reglas siguen eligiendo los signos del DILSE y los ejemplos guardados del signante nativo tienen prioridad; la IA decide el sentido y el orden.
+
+Algunos móviles (por ejemplo, Samsung con gráfica Xclipse, como el S22 europeo) necesitan activar `chrome://flags` → «Unsafe WebGPU Support». [prueba-ia.html](https://cpengclass-lgtm.github.io/frases-lse/prueba-ia.html) sirve para probar un móvil.
 
 ## Créditos
 
