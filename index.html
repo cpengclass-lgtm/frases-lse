@@ -148,6 +148,7 @@ footer a{color:inherit}
 <li>Busca <b>unsafe webgpu</b>.</li>
 <li>En «Unsafe WebGPU Support», cambia <b>Default</b> por <b>Enabled</b>.</li>
 <li>Pulsa <b>Relaunch</b> y vuelve a abrir la app.</li></ol>
+<p><b>En iPhone:</b> hace falta iOS 26 o posterior (Ajustes → General → Actualización de software) y un iPhone con 8&nbsp;GB de memoria (iPhone 15 Pro, 16 o posterior).</p>
 <p>Si sigue sin funcionar, tu móvil no puede usar esta IA: la app sigue funcionando con las reglas.</p></details></section>
 </main>
 <footer>Fotos de los signos: <a href="https://fundacioncnse-dilse.org/">DILSE, Diccionario de Lengua de Signos Española</a>, Fundación CNSE. Licencia CC BY-NC-SA 3.0: uso sin ánimo de lucro, con este crédito. La glosa automática es un borrador: revísala siempre.<br>Herramienta creada por Cal Pierce.</footer>
@@ -737,10 +738,12 @@ function gmFixOrder(toks,draft){
   const lost=[...new Set(draft.signos.map(x=>String(x.glosa).toUpperCase()).filter(g=>GM_PRON.test(g)&&!t.includes(g)))];
   return [...time,...lost,...rest];
 }
-let gmEngine=null,gmLoading=null;
+let gmEngine=null,gmLoading=null,gmOwnCache=null;
 const gmOn=()=>$('gmWrap').style.display!=='none'&&$('useGM').checked;
 const gmGB=n=>(n/1e9).toFixed(1).replace('.',',')+' GB';
-async function gmCache(){try{const mc=await import(GM_CACHE_LIB);return mc.getDefaultModelCache()||null}catch{return null}}
+// Chromium has a default model cache; Safari (iPhone) doesn't, so the app makes one with the Cache API.
+async function gmCache(){try{const mc=await import(GM_CACHE_LIB);const d=mc.getDefaultModelCache();if(d)return d;
+  if(!gmOwnCache&&typeof mc.createCacheApiModelCache==='function')gmOwnCache=mc.createCacheApiModelCache();return gmOwnCache||null}catch{return null}}
 async function gmStatus(){
   if(!('gpu' in navigator))return 'nogpu';
   try{if(!await navigator.gpu.requestAdapter())return 'noadapter'}catch{return 'noadapter'}
@@ -751,8 +754,8 @@ function gmLoad(onProgress){
   if(gmEngine)return Promise.resolve(gmEngine);
   if(!gmLoading)gmLoading=(async()=>{
     try{await navigator.storage?.persist?.()}catch{}
-    const lib=await import(GM_LIB);
-    gmEngine=await lib.Engine.create({model:GM_MODEL,maxNumTokens:2048,onModelLoadProgress:p=>onProgress&&onProgress(p)});
+    const lib=await import(GM_LIB);await gmCache();
+    gmEngine=await lib.Engine.create({model:GM_MODEL,maxNumTokens:2048,...(gmOwnCache?{modelCache:gmOwnCache}:{}),onModelLoadProgress:p=>onProgress&&onProgress(p)});
     return gmEngine;
   })().catch(e=>{gmLoading=null;throw e});
   return gmLoading;
@@ -762,7 +765,8 @@ async function gmInit(){
   $('gmBox').style.display='';
   const st=await gmStatus();
   if(st==='nogpu'||st==='noadapter'){$('gmDl').disabled=true;$('gmSt').textContent='Este navegador no tiene WebGPU activado.';$('gmHelp').style.display='';return}
-  if(st==='nocache'){$('gmDl').disabled=true;$('gmSt').textContent='Este navegador no puede guardar la IA. Usa Chrome.';return}
+  if(st==='nocache'){$('gmDl').disabled=true;$('gmSt').textContent='Este navegador no puede guardar la IA.';return}
+  if(/iPhone|iPad/.test(navigator.userAgent)&&st!=='cached')$('gmSt').textContent='En iPhone es experimental: la IA necesita mucha memoria y Safari puede cerrar la página.';
   if(st==='cached'){gmShowReady();$('gmSt').textContent='La IA está en el móvil.';$('st').textContent='Listo. Traducción con la IA del móvil y los signos del DILSE.'}
 }
 $('gmDl').onclick=async()=>{
