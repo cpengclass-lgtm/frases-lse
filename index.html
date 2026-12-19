@@ -87,11 +87,12 @@ footer a{color:inherit}
 <button id="addBtn">Añadir signo a mano</button>
 <button id="mOpen" style="display:none">Mejorar con mi chat de Claude</button>
 <label id="aiWrap" class="status" style="display:none"><input type="checkbox" id="useAI" checked> Usar la IA de Chrome</label>
+<label id="gmWrap" class="status" style="display:none"><input type="checkbox" id="useGM" checked> Usar la IA del móvil</label>
 <span class="status" id="st">Cargando diccionario…</span>
 </div>
 <p class="disc">⚠️ La traducción es automática y puede no ser 100&nbsp;% correcta. Es una ayuda para aprender: ante la duda, consulta a una persona sorda signante.</p>
 <details class="tips"><summary>Mejores resultados: la IA de Chrome en el ordenador</summary>
-<p>En el móvil la app usa reglas de gramática de LSE. En Chrome de ordenador puede usar además la IA integrada de Chrome (Gemini Nano), que ordena mejor las frases largas. Funciona en tu equipo, sin cuentas y sin enviar nada a internet.</p>
+<p>En el móvil la app usa reglas de gramática de LSE, o la IA del móvil si la descargas (más abajo, «IA en el móvil»). En Chrome de ordenador puede usar además la IA integrada de Chrome (Gemini Nano), que ordena mejor las frases largas. Funciona en tu equipo, sin cuentas y sin enviar nada a internet.</p>
 <ol>
 <li><b>Requisitos:</b> Chrome reciente en Windows 10/11, macOS 13 o posterior, Linux o un Chromebook Plus; unos 22&nbsp;GB libres en disco; una tarjeta gráfica con más de 4&nbsp;GB de memoria o 16&nbsp;GB de RAM y 4 núcleos.</li>
 <li>Abre esta app en Chrome y escribe una frase. Si tu equipo es compatible, aparece la casilla <b>«Usar la IA de Chrome»</b> junto al botón.</li>
@@ -137,6 +138,17 @@ footer a{color:inherit}
 <section class="ex" id="offBox" style="display:none"><h3>Usar sin internet</h3>
 <p class="status">La app ya funciona sin conexión para las fotos que hayas visto. Para tener los 10.500 signos siempre disponibles (unos 130 MB), descárgalos una vez:</p>
 <div class="row"><button id="offAll">Descargar todos los signos</button><button id="instBtn" style="display:none">Instalar la app</button><span class="status" id="offSt"></span></div></section>
+<section class="ex" id="gmBox" style="display:none"><h3>IA en el móvil (Gemma)</h3>
+<p class="status">Una IA gratuita de Google (Gemma 4) que funciona dentro del móvil, sin internet y sin enviar nada a ningún sitio. Entiende mejor el sentido de la frase (por ejemplo, «me pica el ojo» es picor, no picante). Se descarga una sola vez: unos 2,3&nbsp;GB, mejor con wifi. Después, cada frase tarda unos segundos.</p>
+<div class="row"><button id="gmDl">Descargar la IA (2,3 GB)</button><button id="gmDel" style="display:none">Borrar la IA del móvil</button><span class="status" id="gmSt"></span></div>
+<progress id="gmBar" max="1" value="0" style="display:none;width:100%"></progress>
+<details class="tips" id="gmHelp" style="display:none"><summary>Mi móvil dice que no es compatible</summary>
+<p>La IA necesita WebGPU, que Chrome no activa en algunos móviles (por ejemplo, los Samsung con gráfica Xclipse, como el S22 vendido en España). Se puede activar así:</p>
+<ol><li>Abre Chrome y escribe <code>chrome://flags</code> en la barra de direcciones.</li>
+<li>Busca <b>unsafe webgpu</b>.</li>
+<li>En «Unsafe WebGPU Support», cambia <b>Default</b> por <b>Enabled</b>.</li>
+<li>Pulsa <b>Relaunch</b> y vuelve a abrir la app.</li></ol>
+<p>Si sigue sin funcionar, tu móvil no puede usar esta IA: la app sigue funcionando con las reglas.</p></details></section>
 </main>
 <footer>Fotos de los signos: <a href="https://fundacioncnse-dilse.org/">DILSE, Diccionario de Lengua de Signos Española</a>, Fundación CNSE. Licencia CC BY-NC-SA 3.0: uso sin ánimo de lucro, con este crédito. La glosa automática es un borrador: revísala siempre.<br>Herramienta creada por Cal Pierce.</footer>
 
@@ -627,9 +639,11 @@ Responde SOLO con JSON, sin texto alrededor: {"signos":[{"glosa":"MAÑANA","id":
 async function translate(){
   const es=$('txt').value.trim();if(!es)return;
   if(!sample){lastEs=es;
+    if(gmOn()){$('go').disabled=true;$('st').className='status';$('st').textContent='Traduciendo con la IA del móvil…';
+      try{applyAnswer(JSON.stringify(await gmTranslate(es)));$('go').disabled=false;return}catch(e){console.warn('Gemma',e);$('go').disabled=false;window.__aiErr=String(e&&e.message||e)}}
     if(aiState!=='unavailable'&&$('useAI').checked){$('go').disabled=true;$('st').className='status';$('st').textContent='Pensando el orden con la IA de Chrome…';
       try{applyAnswer(JSON.stringify(await aiTranslate(es)));$('go').disabled=false;return}catch(e){console.warn('IA',e);$('go').disabled=false;window.__aiErr=String(e&&e.message||e)}}
-    try{applyAnswer(JSON.stringify(RT.translate(es,IDX,examples)));if(window.__aiErr){$('st').textContent='La IA de Chrome no respondió ('+window.__aiErr.slice(0,80)+'): traducido con las reglas.';window.__aiErr=null}}catch(e){$('st').className='status err';$('st').textContent='No se pudo traducir. Añade los signos a mano.'}if(!STANDALONE)$('mOpen').style.display='';return}
+    try{applyAnswer(JSON.stringify(RT.translate(es,IDX,examples)));if(window.__aiErr){$('st').textContent='La IA no respondió ('+window.__aiErr.slice(0,80)+'): traducido con las reglas.';window.__aiErr=null}}catch(e){$('st').className='status err';$('st').textContent='No se pudo traducir. Añade los signos a mano.'}if(!STANDALONE)$('mOpen').style.display='';return}
   $('go').disabled=true;$('st').className='status';$('st').textContent='Pensando el orden en LSE…';lastEs=es;
   const ex=examples.slice(-25).map(x=>`Español: ${x.es}\nLSE: ${x.lse}`).join('\n\n');
   const prompt=RULES+(learned?`\n\nREGLAS APRENDIDAS DE LAS CORRECCIONES DEL SIGNANTE NATIVO (tienen prioridad sobre las anteriores):\n${learned}`:'')+(ex?`\n\nEjemplos corregidos por un signante nativo (síguelos como modelo):\n${ex}`:'')+`\n\nFrase: ${es}`;
@@ -686,6 +700,89 @@ async function aiTranslate(es){
     const changed=ord.some((v,i)=>v!==i);
     return {signos:ord.map(i=>draft.signos[i]),explicacion:changed?'Signos elegidos por las reglas; orden revisado por la IA de Chrome. Es un borrador: revísalo.':'Signos y orden por las reglas; la IA de Chrome está de acuerdo con el orden. Revísalo.'};
   }finally{try{s.destroy()}catch{}}
+}
+
+// ---------- On-phone AI: Gemma 4 E2B in the browser (LiteRT-LM, WebGPU) ----------
+// Optional 2.3 GB download, cached by the browser; works offline afterwards. The rules still run first:
+// a sentence that matches a saved native-signer example keeps that example, and the rules' sign ids are reused.
+const GM_VER='0.21.0',GM_BASE='https://cdn.jsdelivr.net/npm/@litert-lm/core@'+GM_VER;
+const GM_LIB=GM_BASE+'/+esm',GM_CACHE_LIB=GM_BASE+'/dist/model_cache/index.js/+esm';
+const GM_MODEL='hf://litert-community/gemma-4-E2B-it-litert-lm';
+const GM_SYS=`Eres intérprete de lengua de signos española (LSE). Conviertes una frase en español en una lista de signos (glosas en MAYÚSCULAS) en orden de LSE.
+Orden: TIEMPO, SUJETO, LUGAR, OBJETO, VERBO, NEGACIÓN, PREGUNTA (qué, quién, dónde, cuándo, cómo, cuánto al final).
+Reglas: verbos en infinitivo; sin artículos ni la mayoría de preposiciones; sin ser/estar; recupera el sujeto omitido (YO, TÚ...); sustantivo antes de adjetivo y de número; posesivo delante y sin tilde (MI MADRE, TU HERMANA, SU CASA); «hay» = HABER al final; NO justo detrás del verbo; condición con SI primero.
+Fíjate en el sentido, no solo en la palabra: «me pica» (picor en el cuerpo) es PICOR; la comida que pica es PICANTE.
+Una nacionalidad se signa con el signo de su país: español = ESPAÑA, francés = FRANCIA.
+«Entrar en vigor» = EMPEZAR CONTINUAR.
+Responde solo con la glosa en MAYÚSCULAS, en una línea, sin explicaciones.`;
+const GM_ALIAS={PICANTE:'PICAR'};
+let gmEngine=null,gmLoading=null;
+const gmOn=()=>$('gmWrap').style.display!=='none'&&$('useGM').checked;
+const gmGB=n=>(n/1e9).toFixed(1).replace('.',',')+' GB';
+async function gmCache(){try{const mc=await import(GM_CACHE_LIB);return mc.getDefaultModelCache()||null}catch{return null}}
+async function gmStatus(){
+  if(!('gpu' in navigator))return 'nogpu';
+  try{if(!await navigator.gpu.requestAdapter())return 'noadapter'}catch{return 'noadapter'}
+  const c=await gmCache();if(!c)return 'nocache';
+  try{return (await c.list()).some(e=>/gemma-4-E2B/i.test((e.hfRepo||'')+(e.url||'')+e.key))?'cached':'ready'}catch{return 'ready'}
+}
+function gmLoad(onProgress){
+  if(gmEngine)return Promise.resolve(gmEngine);
+  if(!gmLoading)gmLoading=(async()=>{
+    try{await navigator.storage?.persist?.()}catch{}
+    const lib=await import(GM_LIB);
+    gmEngine=await lib.Engine.create({model:GM_MODEL,maxNumTokens:2048,onModelLoadProgress:p=>onProgress&&onProgress(p)});
+    return gmEngine;
+  })().catch(e=>{gmLoading=null;throw e});
+  return gmLoading;
+}
+function gmShowReady(){$('gmWrap').style.display='';$('gmDl').style.display='none';$('gmDel').style.display='';$('gmHelp').style.display='none'}
+async function gmInit(){
+  $('gmBox').style.display='';
+  const st=await gmStatus();
+  if(st==='nogpu'||st==='noadapter'){$('gmDl').disabled=true;$('gmSt').textContent='Este navegador no tiene WebGPU activado.';$('gmHelp').style.display='';return}
+  if(st==='nocache'){$('gmDl').disabled=true;$('gmSt').textContent='Este navegador no puede guardar la IA. Usa Chrome.';return}
+  if(st==='cached'){gmShowReady();$('gmSt').textContent='La IA está en el móvil.';$('st').textContent='Listo. Traducción con la IA del móvil y los signos del DILSE.'}
+}
+$('gmDl').onclick=async()=>{
+  $('gmDl').disabled=true;$('gmBar').style.display='';$('gmSt').textContent='Preparando…';
+  try{
+    await gmLoad(p=>{if(p.totalBytes)$('gmBar').value=p.loadedBytes/p.totalBytes;
+      $('gmSt').textContent=(p.source==='cache'?'Cargando… ':'Descargando… ')+gmGB(p.loadedBytes)+(p.totalBytes?' de '+gmGB(p.totalBytes):'')});
+    $('gmBar').style.display='none';gmShowReady();$('gmSt').textContent='Lista. La IA del móvil se usará al pulsar «Pasar a LSE».';
+  }catch(e){console.warn('Gemma',e);$('gmBar').style.display='none';$('gmDl').disabled=false;$('gmSt').textContent='No se pudo descargar: '+String(e&&e.message||e).slice(0,120)}
+};
+$('gmDel').onclick=async()=>{
+  try{if(gmEngine)await gmEngine.close()}catch{}gmEngine=null;gmLoading=null;
+  try{await (await gmCache())?.clear()}catch{}
+  $('gmWrap').style.display='none';$('gmDel').style.display='none';$('gmDl').style.display='';$('gmDl').disabled=false;$('gmSt').textContent='IA borrada del móvil.';
+};
+function gmTokens(txt){
+  const line=String(txt||'').split('\n').map(l=>l.trim()).find(l=>/[A-Za-zÁÉÍÓÚÑáéíóúñ]/.test(l))||'';
+  return line.replace(/^(LSE|GLOSA)\s*:\s*/i,'').toUpperCase().replace(/[^A-ZÁÉÍÓÚÜÑ0-9\- ]/g,' ').split(/\s+/).filter(Boolean).slice(0,30);
+}
+async function gmTranslate(es){
+  const draft=RT.translate(es,IDX,examples);
+  if(/^Frase igual/.test(draft.explicacion))return draft;
+  if(!gmEngine)await gmLoad(p=>{$('st').textContent='Cargando la IA del móvil… '+(p.totalBytes?Math.round(100*p.loadedBytes/p.totalBytes)+'%':'')});
+  $('st').textContent='Traduciendo con la IA del móvil…';
+  const ex=[...AI_EX,...examples.slice(-10).map(x=>[x.es,String(x.lse||'').replace(/\[\d+\]/g,'').replace(/\s*\([^)]*\)/g,'')])];
+  const conv=await gmEngine.createConversation({systemMessage:GM_SYS,initialMessages:ex.flatMap(([a,b])=>[{role:'user',content:a},{role:'assistant',content:b}]),
+    sessionConfig:{maxOutputTokens:64,samplerParams:{temperature:0}}});
+  let txt='';
+  try{
+    const r=await Promise.race([conv.sendMessage(es),new Promise((_,ko)=>setTimeout(()=>ko(new Error('tiempo')),60000))]);
+    txt=(r.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('');
+  }finally{try{await conv.close()}catch{}}
+  const toks=gmTokens(txt);if(!toks.length)throw new Error('respuesta vacía');
+  // Reuse the rules' choice of sign (and its note) when the AI names the same word; otherwise look it up.
+  const byG=new Map();for(const x of draft.signos){const k=norm(x.glosa);if(!byG.has(k))byG.set(k,x)}
+  // Then the rules' own word lookup (plurals, feminine, verb forms, nationalities: HERMANA → HERMANO), then the dictionary.
+  const signos=toks.flatMap(t=>{const g=GM_ALIAS[t]||t,k=norm(g),d=byG.get(k);if(d)return [{...d}];
+    if(!/^\d+$/.test(g)){try{const r=RT.translate(g.toLowerCase(),IDX,[]).signos.filter(x=>x.id!=null);if(r.length===1)return [{...r[0],nota:r[0].nota||''}]}catch{}}
+    const hit=search(g,5).find(x=>x.h===k||x.n===k);
+    return [hit?{glosa:g,id:hit.id,nota:''}:{glosa:g,id:null,nota:'sin signo en el DILSE: revísalo'}]});
+  return {signos,explicacion:'Traducido por la IA del móvil (Gemma). Es un borrador: revísalo.'};
 }
 
 function applyAnswer(txt){
@@ -856,7 +953,8 @@ claude.use('db').then(d=>{db=d;if(!d)return;try{d.collection('ejemplos').orderBy
 // ---------- installable app: offline, install, examples export ----------
 if(STANDALONE){
   $('learn').style.display='none';$('exExp').style.display='';$('exImp').style.display='';$('offBox').style.display='';
-  aiCheck().then(st=>new Promise(r=>setTimeout(()=>r(st),1500))).then(st=>{if(st!=='unavailable'){$('aiWrap').style.display='';$('st').textContent='Listo. Traducción con la IA de Chrome'+(st==='available'?'':' (se descarga la primera vez)')+' y las reglas de LSE.'}else $('st').textContent='Listo. Traducción con las reglas de LSE.'});
+  aiCheck().then(st=>new Promise(r=>setTimeout(()=>r(st),1500))).then(st=>{if($('gmWrap').style.display!=='none'){if(st!=='unavailable')$('aiWrap').style.display='';$('st').textContent='Listo. Traducción con la IA del móvil y los signos del DILSE.';return}if(st!=='unavailable'){$('aiWrap').style.display='';$('st').textContent='Listo. Traducción con la IA de Chrome'+(st==='available'?'':' (se descarga la primera vez)')+' y las reglas de LSE.'}else $('st').textContent='Listo. Traducción con las reglas de LSE.'});
+  gmInit().catch(()=>{});
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
   let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('instBtn').style.display=''});
   $('instBtn').onclick=async()=>{if(!instEv)return;instEv.prompt();await instEv.userChoice;instEv=null;$('instBtn').style.display='none'};
