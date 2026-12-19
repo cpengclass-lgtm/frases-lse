@@ -330,6 +330,7 @@ function clause(toks,isQ,orig){
     if((w==='mañana'||w==='mañanas')&&/^(la|las|esta|una|cada|toda|todas|el)$/.test(pv)){const t=sign('mañana','',/Parte del día/);if(whNoun===1){t.nota='cejas fruncidas (pregunta)';whNoun=2}time.push(t);mode=null;continue}
     if(TIME.has(w)&&!(w==='tarde'&&seenVerb&&!/^(la|esta|por)$/.test((toks[i-1]||'').toLowerCase()))){{const t=sign(w);if(whNoun===1){t.nota='cejas fruncidas (pregunta)';whNoun=2}time.push(t)}mode=null;afterArt=false;continue}
     if(ART.has(w)){if(w==='al')mode='place';else if(w==='del'){}afterArt=true;if(mode!=='place'&&mode!=='with')mode=null;continue}
+    if(w==='a'&&!seenVerb&&/^(mí|ti|él|ella|usted|nosotros|nosotras|vosotros|vosotras|ellos|ellas|ustedes)$/.test(nx)){if(nx==='mí')toks[i+1]='yo';else if(nx==='ti')toks[i+1]='tú';continue} // «a ella le gusta»: who feels it, not a place
     if(PLACEP.has(w)){mode=(w==='a'&&!seenVerb&&verbs.length===0&&false)?null:'place';
       // "a" before a person after a verb = object marker
       if(w==='a'&&seenVerb&&nx&&!ART.has(nx)&&!POSS[nx]&&/^[A-ZÁÉÍÓÚÑ]/.test(toks[i+1]||''))mode=null;
@@ -716,6 +717,26 @@ Una nacionalidad se signa con el signo de su país: español = ESPAÑA, francés
 «Entrar en vigor» = EMPEZAR CONTINUAR.
 Responde solo con la glosa en MAYÚSCULAS, en una línea, sin explicaciones.`;
 const GM_ALIAS={PICANTE:'PICAR'};
+const GM_EX=[['No me gusta el café','YO CAFÉ NO-GUSTAR'],['Mi hermano no sabe nadar','MI HERMANO NADAR NO-SABER'],
+['Cuando llego a casa, ceno','YO CASA LLEGAR, YO CENAR'],['Por la mañana mi madre me llama','MAÑANA MI MADRE YO LLAMAR']];
+const GM_TIME=/^(AYER|HOY|MAÑANA|NOCHE|TARDE|ANOCHE|PASADO-MAÑANA|LUNES|MARTES|MIÉRCOLES|JUEVES|VIERNES|SÁBADO|DOMINGO)$/;
+const GM_PRON=/^(YO|TÚ|NOSOTROS|NOSOTRAS|VOSOTROS|VOSOTRAS|USTED|USTEDES)$/;
+// Keep the grammar rules the small model sometimes breaks: time first, NO after the verb (or DILSE's own negative verb), no lost «yo/tú».
+function gmFixOrder(toks,draft){
+  let t=[...toks];
+  const isVerb=g=>/(AR|ER|IR|ÍR)$/.test(g)&&(g.length>3||g==='IR');
+  const negSign=v=>IDX.find(x=>x.s&&norm(x.e)===norm(v)+' (#no '+norm(v)+')');
+  for(let i=0;i<t.length;i++){
+    if(t[i]!=='NO')continue;
+    const j=isVerb(t[i+1]||'')?i+1:(isVerb(t[i-1]||'')?i-1:-1);if(j<0)continue;
+    const n=negSign(t[j]);
+    if(n){t.splice(Math.min(i,j),2,'NO-'+t[j]);continue}
+    if(j===i+1){t[i]=t[j];t[j]='NO';i++}
+  }
+  const time=t.filter(g=>GM_TIME.test(g)),rest=t.filter(g=>!GM_TIME.test(g));
+  const lost=[...new Set(draft.signos.map(x=>String(x.glosa).toUpperCase()).filter(g=>GM_PRON.test(g)&&!t.includes(g)))];
+  return [...time,...lost,...rest];
+}
 let gmEngine=null,gmLoading=null;
 const gmOn=()=>$('gmWrap').style.display!=='none'&&$('useGM').checked;
 const gmGB=n=>(n/1e9).toFixed(1).replace('.',',')+' GB';
@@ -766,7 +787,7 @@ async function gmTranslate(es){
   if(/^Frase igual/.test(draft.explicacion))return draft;
   if(!gmEngine)await gmLoad(p=>{$('st').textContent='Cargando la IA del móvil… '+(p.totalBytes?Math.round(100*p.loadedBytes/p.totalBytes)+'%':'')});
   $('st').textContent='Traduciendo con la IA del móvil…';
-  const ex=[...AI_EX,...examples.slice(-10).map(x=>[x.es,String(x.lse||'').replace(/\[\d+\]/g,'').replace(/\s*\([^)]*\)/g,'')])];
+  const ex=[...AI_EX,...GM_EX,...examples.slice(-10).map(x=>[x.es,String(x.lse||'').replace(/\[\d+\]/g,'').replace(/\s*\([^)]*\)/g,'')])];
   const conv=await gmEngine.createConversation({systemMessage:GM_SYS,initialMessages:ex.flatMap(([a,b])=>[{role:'user',content:a},{role:'assistant',content:b}]),
     sessionConfig:{maxOutputTokens:64,samplerParams:{temperature:0}}});
   let txt='';
@@ -774,11 +795,12 @@ async function gmTranslate(es){
     const r=await Promise.race([conv.sendMessage(es),new Promise((_,ko)=>setTimeout(()=>ko(new Error('tiempo')),60000))]);
     txt=(r.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('');
   }finally{try{await conv.close()}catch{}}
-  const toks=gmTokens(txt);if(!toks.length)throw new Error('respuesta vacía');
+  const toks=gmFixOrder(gmTokens(txt),draft);if(!toks.length)throw new Error('respuesta vacía');
   // Reuse the rules' choice of sign (and its note) when the AI names the same word; otherwise look it up.
   const byG=new Map();for(const x of draft.signos){const k=norm(x.glosa);if(!byG.has(k))byG.set(k,x)}
   // Then the rules' own word lookup (plurals, feminine, verb forms, nationalities: HERMANA → HERMANO), then the dictionary.
   const signos=toks.flatMap(t=>{const g=GM_ALIAS[t]||t,k=norm(g),d=byG.get(k);if(d)return [{...d}];
+    {const m=g.match(/^NO-(.+)$/);if(m){const v=norm(m[1]),n=IDX.find(x=>x.s&&norm(x.e)===v+' (#no '+v+')');if(n)return [{glosa:g,id:n.id,nota:'negación con la cabeza'}]}}
     if(!/^\d+$/.test(g)){try{const r=RT.translate(g.toLowerCase(),IDX,[]).signos.filter(x=>x.id!=null);if(r.length===1)return [{...r[0],nota:r[0].nota||''}]}catch{}}
     const hit=search(g,5).find(x=>x.h===k||x.n===k);
     return [hit?{glosa:g,id:hit.id,nota:''}:{glosa:g,id:null,nota:'sin signo en el DILSE: revísalo'}]});
