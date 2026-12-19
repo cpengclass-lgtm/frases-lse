@@ -148,7 +148,7 @@ footer a{color:inherit}
 <li>Busca <b>unsafe webgpu</b>.</li>
 <li>En «Unsafe WebGPU Support», cambia <b>Default</b> por <b>Enabled</b>.</li>
 <li>Pulsa <b>Relaunch</b> y vuelve a abrir la app.</li></ol>
-<p><b>En iPhone:</b> hace falta iOS 26 o posterior (Ajustes → General → Actualización de software) y un iPhone con 8&nbsp;GB de memoria (iPhone 15 Pro, 16 o posterior).</p>
+<p><b>En iPhone</b> todavía no funciona: Safari no puede cargar un modelo tan grande.</p>
 <p>Si sigue sin funcionar, tu móvil no puede usar esta IA: la app sigue funcionando con las reglas.</p></details></section>
 </main>
 <footer>Fotos de los signos: <a href="https://fundacioncnse-dilse.org/">DILSE, Diccionario de Lengua de Signos Española</a>, Fundación CNSE. Licencia CC BY-NC-SA 3.0: uso sin ánimo de lucro, con este crédito. La glosa automática es un borrador: revísala siempre.<br>Herramienta creada por Cal Pierce.</footer>
@@ -761,12 +761,15 @@ function gmLoad(onProgress){
   return gmLoading;
 }
 function gmShowReady(){$('gmWrap').style.display='';$('gmDl').style.display='none';$('gmDel').style.display='';$('gmHelp').style.display='none'}
+const GM_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 async function gmInit(){
+  // iPhone/iPad: tested on an iPhone 16e (iOS 26, 8 GB), Safari can't load the 2.3 GB model ("Error fetching data").
+  // Hide the option there and free any partly downloaded model.
+  if(GM_IOS){try{await (await gmCache())?.clear()}catch{}return}
   $('gmBox').style.display='';
   const st=await gmStatus();
   if(st==='nogpu'||st==='noadapter'){$('gmDl').disabled=true;$('gmSt').textContent='Este navegador no tiene WebGPU activado.';$('gmHelp').style.display='';return}
   if(st==='nocache'){$('gmDl').disabled=true;$('gmSt').textContent='Este navegador no puede guardar la IA.';return}
-  if(/iPhone|iPad/.test(navigator.userAgent)&&st!=='cached')$('gmSt').textContent='En iPhone es experimental: la IA necesita mucha memoria y Safari puede cerrar la página.';
   if(st==='cached'){gmShowReady();$('gmSt').textContent='La IA está en el móvil.';$('st').textContent='Listo. Traducción con la IA del móvil y los signos del DILSE.'}
 }
 $('gmDl').onclick=async()=>{
