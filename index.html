@@ -336,8 +336,16 @@ function mwv(toks,i,clit){
   if(v==='perder'&&refl&&(!n1||/^(en|por)$/.test(n1)))return R([S('PERDER',2661,'perderse: no encontrar el camino')],0);
   if(v==='tener'&&/^(hambre|sed|sueño|miedo|frío|calor|prisa|suerte)$/.test(n1))return R([],0);
   // «hacer» + noun: HACER (#1650) is «fabricar», so most of these use the noun's or the action's own sign
+  if(v==='hacer'&&w==='hace'&&(NUM.has(n1)||/^(un|una|unos|unas|muchos|muchas|pocos|pocas|varios|varias)$/.test(n1))&&/^(año|años|mes|meses|semana|semanas|día|días|hora|horas|minuto|minutos|rato)$/.test(n2)){
+    if(lw(i-1)==='desde')return R([],0);                                                              // desde hace tres meses: sin HACER
+    const u={años:'año',meses:'mes',semanas:'semana',días:'día',horas:'hora',minutos:'minuto'}[n2]||n2,q=/^(un|una|unos|unas)$/.test(n1)?[]:[sign(/^(muchos|muchas)$/.test(n1)?'mucho':/^(pocos|pocas)$/.test(n1)?'poco':/^(varios|varias)$/.test(n1)?'varios':n1)];
+    return R([sign(u),...q,S('ANTES',207,'hace + tiempo')],2,{p:-1,time:true})}                              // hace dos años = AÑO DOS ANTES (Cal)
   if(v==='hacer'){const a=/^(la|las|el|los|una|unas|un|mis|tus|sus)$/.test(n1),nn=a?n2:n1,k=a?2:1;
-    if(a&&/^(comida|cena)$/.test(nn))return R([S('COCINAR',731)],k);                                   // hacer la comida = cocinar
+    if(a&&/^(comida|cena)$/.test(nn))return R([S('COCINAR',731)],k);
+    if(/^(la|mi|tu|su)$/.test(n1)&&n2==='cama')return R([S('CAMA',11562),S('PREPARAR',10931)],2);    // hacer la cama = CAMA PREPARAR (Cal)
+    if(n1==='la'&&n2==='compra')return R([S('COMPRAR',768)],2);                                       // hacer la compra = COMPRAR (Cal)
+    if(n1==='cola')return R([],0);                                                                     // hacer cola = COLA (Cal)
+    if(n1==='caso'&&toks.slice(Math.max(0,i-3),i).some(t=>/^(no|nunca|nadie)$/i.test(t)))return R([S('NI-CASO',603)],1,{clearNeg:true}); // no hacer caso = NI-CASO (Cal)                                   // hacer la comida = cocinar
     if(/^(deporte|ejercicio|yoga|gimnasia)$/.test(nn))return R([],0);                                  // hacer deporte = DEPORTE
     if(/^(pregunta|preguntas)$/.test(nn))return R([S('PREGUNTAR',3695)],k);
     if(/^(foto|fotos|fotografía|fotografías)$/.test(nn))return R([S('FOTO',4659)],k);
@@ -405,7 +413,7 @@ function clause(toks,isQ,orig){
     if(DROP.has(w)){if(w==='de')mode=mode;continue}
     // verb with enclitic (llamarme, levantarse, decirle)
     {const r=mwv(toks,i,clit);if(r){if(r.p>=0&&implied==null)implied=r.p;if(r.clearNeg){neg.length=0;negVerb=false}if(r.exper)exper=r.exper;
-      if(r.copula)copula=true;else{afterArt=false;mode=null;copula=false}(r.aux?modals:verbs).push(...r.signs);i+=r.skip;seenVerb=true;continue}}
+      if(r.copula)copula=true;else{afterArt=false;mode=null;copula=false}(r.time?time:r.aux?modals:verbs).push(...r.signs);i+=r.skip;seenVerb=true;continue}}
     let f=FORMS.get(w)||(NF.has(w)&&!nounLemma(w)?NF.get(w):null);
     if(!f){const m=w.match(/^(.+?(?:ar|er|ir|ír|ando|iendo))(me|te|se|nos|os|lo|la|le|los|las|les)$/);if(m&&FORMS.get(m[1].replace(/á(?=ndo)/,'a').replace(/ié(?=ndo)/,'ie')))f=FORMS.get(m[1].replace(/á(?=ndo)/,'a').replace(/ié(?=ndo)/,'ie'))}
     const capName=/^[A-ZÁÉÍÓÚÑ]/.test(raw)&&i>0;
@@ -487,7 +495,7 @@ function translate(es,IDX,examples){
       const T=p.split(/\s+/).filter(Boolean),segs=[[]];let hasVerb=false;
       for(let i=0;i<T.length;i++){const w=T[i].toLowerCase(),f=FORMS.get(w),prev=(T[i-1]||'').toLowerCase();
         const nounish=((w==='falta'||nounLemma(w))&&(FORMS.get(prev)||{}).v==='hacer')||ART.has(prev)||POSS[prev]||NUM.has(prev)||(nounLemma(w)&&/^(en|desde|hasta|para|por|sin|con)$/.test(prev))||(w==='cuenta'&&(FORMS.get(prev)||{}).v==='dar')||(nounLemma(w)&&FORMS.get(prev)&&FORMS.get(prev).v==='tener')||(nounLemma(w)&&FORMS.get(prev)&&/^(ser|estar)$/.test(FORMS.get(prev).v));
-        const fn=ART.has(w)||DROP.has(w)||PLACEP.has(w)||KEEPP[w]||POSS[w]||(w in SUBJ)||CLIT.has(w)||WH[w]||NEGW.has(w)||TIME.has(w)||NUM.has(w)||CONJ[w];
+        const fn=(w==='hace'&&/^(un|una|unos|unas|muchos|muchas|pocos|pocas|varios|varias|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|\d+)$/.test((T[i+1]||'').toLowerCase()))||ART.has(w)||DROP.has(w)||PLACEP.has(w)||KEEPP[w]||POSS[w]||(w in SUBJ)||CLIT.has(w)||WH[w]||NEGW.has(w)||TIME.has(w)||NUM.has(w)||CONJ[w];
         const finite=f&&!fn&&f.p!==-2&&!/^(ser|estar|haber)$/.test(f.v)&&!nounish&&!(prev==='que'&&/^(tener|haber)$/.test((FORMS.get((T[i-2]||'').toLowerCase())||{}).v||''));
         const queViene=prev==='que'&&/^(viene|vienen)$/.test(w);
         if(finite&&!queViene&&hasVerb&&!['que','a','de'].includes(prev)&&!(f.v==='ir'&&(T[i+1]||'').toLowerCase()==='a')){const cur=segs[segs.length-1],nw=[];while(cur.length&&NEGW.has(cur[cur.length-1].toLowerCase()))nw.unshift(cur.pop());segs.push(nw)}
