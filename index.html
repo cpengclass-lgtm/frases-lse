@@ -728,6 +728,10 @@ const GM_ALIAS={PICANTE:'PICAR'};
 const GM_EX=[['No me gusta el café','YO CAFÉ NO-GUSTAR'],['Mi hermano no sabe nadar','MI HERMANO NADAR NO-SABER'],
 ['Cuando llego a casa, ceno','YO CASA LLEGAR, YO CENAR'],['Por la mañana mi madre me llama','MAÑANA MI MADRE YO LLAMAR']];
 const GM_TIME=/^(AYER|HOY|MAÑANA|NOCHE|TARDE|ANOCHE|PASADO-MAÑANA|LUNES|MARTES|MIÉRCOLES|JUEVES|VIERNES|SÁBADO|DOMINGO)$/;
+const GM_WH=/^(QUÉ|QUIÉN|DÓNDE|CUÁNDO|CÓMO|CUÁNTO|CUÁL|POR-QUÉ|PARA-QUÉ)$/;
+// Questions typed without accents («¿Cuando…?»): the small AI was trained on «¿Cuándo…?», so add them before asking it.
+const GM_ACC={que:'qué',quien:'quién',quienes:'quiénes',donde:'dónde',adonde:'adónde',cuando:'cuándo',como:'cómo',cuanto:'cuánto',cuanta:'cuánta',cuantos:'cuántos',cuantas:'cuántas',cual:'cuál',cuales:'cuáles'};
+const gmAccent=es=>/\?\s*$/.test(es)||/^\s*¿/.test(es)?es.replace(/(^|¿|\b(?:por|para|de|a|en|con|desde|hasta)\s+)(que|quienes|quien|donde|adonde|cuando|como|cuantos|cuantas|cuanto|cuanta|cuales|cual)\b/i,(m,a,w)=>{const r=GM_ACC[w.toLowerCase()];return a+(w[0]===w[0].toUpperCase()?r[0].toUpperCase()+r.slice(1):r)}):es;
 const GM_PRON=/^(YO|TÚ|NOSOTROS|NOSOTRAS|VOSOTROS|VOSOTRAS|USTED|USTEDES)$/;
 // Keep the grammar rules the small model sometimes breaks: time first, NO after the verb (or DILSE's own negative verb), no lost «yo/tú».
 function gmFixOrder(toks,draft){
@@ -743,7 +747,10 @@ function gmFixOrder(toks,draft){
   }
   const time=t.filter(g=>GM_TIME.test(g)),rest=t.filter(g=>!GM_TIME.test(g));
   const lost=[...new Set(draft.signos.map(x=>String(x.glosa).toUpperCase()).filter(g=>GM_PRON.test(g)&&!t.includes(g)))];
-  return [...time,...lost,...rest];
+  // Question words go last; one the AI dropped (the rules found it) is put back.
+  const wh=rest.filter(g=>GM_WH.test(g)),body=rest.filter(g=>!GM_WH.test(g));
+  const dwh=draft.signos.map(x=>String(x.glosa).toUpperCase()).filter(g=>GM_WH.test(g));
+  return [...time,...lost,...body,...(wh.length?wh:dwh)];
 }
 let gmEngine=null,gmLoading=null,gmOwnCache=null;
 const gmOn=()=>$('gmWrap').style.display!=='none'&&$('useGM').checked;
@@ -834,7 +841,7 @@ async function gmTranslate(es){
     sessionConfig:{maxOutputTokens:64,samplerParams:{temperature:0}}});
   let txt='';
   try{
-    const r=await Promise.race([conv.sendMessage(es),new Promise((_,ko)=>setTimeout(()=>ko(new Error('tiempo')),60000))]);
+    const r=await Promise.race([conv.sendMessage(gmAccent(es)),new Promise((_,ko)=>setTimeout(()=>ko(new Error('tiempo')),60000))]);
     txt=(r.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('');
   }finally{try{await conv.close()}catch{}}
   const toks=gmFixOrder(gmTokens(txt),draft);if(!toks.length)throw new Error('respuesta vacía');
@@ -846,6 +853,10 @@ async function gmTranslate(es){
     if(!/^\d+$/.test(g)){try{const r=RT.translate(g.toLowerCase(),IDX,[]).signos.filter(x=>x.id!=null);if(r.length===1)return [{...r[0],nota:r[0].nota||''}]}catch{}}
     const hit=search(g,5).find(x=>x.h===k||x.n===k);
     return [hit?{glosa:g,id:hit.id,nota:''}:{glosa:g,id:null,nota:'sin signo en el DILSE: revísalo'}]});
+  // A yes/no question keeps its raised eyebrows on the last sign, as the rules mark it.
+  {const up=draft.signos[draft.signos.length-1],last=signos[signos.length-1];
+   if(up&&last&&/cejas arriba/.test(up.nota||'')&&!/cejas/.test(last.nota||''))last.nota=(last.nota?last.nota+'; ':'')+up.nota}
+  for(const x of signos)if(GM_WH.test(String(x.glosa).toUpperCase())&&!/cejas/.test(x.nota||''))x.nota=(x.nota?x.nota+'; ':'')+'cejas fruncidas';
   return {signos,explicacion:(GM_BETA?'Traducido por la IA pequeña (beta).':'Traducido por la IA del móvil (Gemma).')+' Es un borrador: revísalo.'};
 }
 
