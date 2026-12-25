@@ -165,7 +165,7 @@ const END={
  ir:{pres:['o','es','e','imos','ís','en'],pret:['í','iste','ió','imos','isteis','ieron'],imp:['ía','ías','ía','íamos','íais','ían'],subj:['a','as','a','amos','áis','an'],ger:'iendo',part:'ido'}};
 const FUT=['é','ás','á','emos','éis','án'],COND=['ía','ías','ía','íamos','íais','ían'];
 const IE='pensar empezar comenzar querer entender perder cerrar despertar sentar sentir preferir recomendar nevar mentir encender defender calentar merendar fregar regar negar atravesar divertir convertir hervir advertir sugerir'.split(' ');
-const UE='poder volver dormir contar encontrar recordar costar mover llover morir soñar probar mostrar acostar almorzar devolver doler colgar resolver rogar torcer oler volar sonar aprobar'.split(' ');
+const UE='soler acordar poder volver dormir contar encontrar recordar costar mover llover morir soñar probar mostrar acostar almorzar devolver doler colgar resolver rogar torcer oler volar sonar aprobar'.split(' ');
 const EI='pedir servir repetir seguir vestir elegir medir corregir conseguir despedir reír sonreír freír impedir competir'.split(' ');
 // irregular forms: verb -> space-separated forms (all mapped to that verb); person for the first six of a 'pres' list
 const IRR={
@@ -231,6 +231,7 @@ function init(IDX){IDXREF=IDX;
   const verbs=new Set([...HEAD.keys()].filter(k=>/^[a-záéíóúñü]+(ar|er|ir|ír)(se)?$/.test(k)).map(k=>k.replace(/se$/,'')));
   for(const v of Object.keys(IRR))if(v!=='morir2')verbs.add(v);
   ['ser','estar','haber','ir','tener','gustar','encantar','doler','necesitar','vivir','trabajar','estudiar','comer','beber'].forEach(v=>verbs.add(v));
+  ['echar','llevar','lavar','cepillar','soler','acordar'].forEach(v=>verbs.add(v));
   for(const v of verbs)if(!['ir','ser','haber','estar'].includes(v))conj(v.replace('ír','ir'));
   for(const [v,fs] of Object.entries(IRR))for(const f of fs.split(' '))if(f)force(f,v==='morir2'?'morir':v,f in PERS_IRR?PERS_IRR[f]:-1);
   for(const [k,v] of FORMS){const n=nrm(k);if(n!==k&&!FORMS.has(n)&&!NF.has(n))NF.set(n,v)}
@@ -293,6 +294,49 @@ const NEGW=new Set(['no','nunca','nada','nadie','tampoco','jamás']);
 const NUM=new Set('uno una dos tres cuatro cinco seis siete ocho nueve diez once doce veinte cien mil mucho mucha muchos muchas poco poca pocos pocas todo toda todos todas varios varias bastante bastantes algunos algunas'.split(' '));
 const CONJ={pero:'pero',porque:'porque',aunque:'aunque',si:'si',mientras:'mientras'};
 const DEF_PREF={'mañana':/siguiente|sigue inmediatamente/i,'tener':/Poseer/i,'querer':/Desear/i,'ir':/Moverse/i,'saber':/noticia/i,'tarde':/Tiempo que hay desde/i,'deber':/obligaci|auxiliar/i};
+// Multi-word verbs (verbos con preposición o pronombre y perífrasis): the sign follows the meaning, not the words.
+// Signs come from DILSE senses (ids). aux:true = goes after the main verb, like DEBER.
+const MW_ART=/^(el|la|los|las|mis|tus|sus)$/,MW_REFL=/^(me|te|se|nos|os)$/;
+const MW_LAV={manos:[7816,'LAVARSE-LAS-MANOS'],cara:[7815,'LAVARSE-LA-CARA'],dientes:[7817,'LAVARSE-LOS-DIENTES'],pelo:[7813,'LAVARSE-EL-PELO'],cabeza:[7814,'LAVARSE-LA-CABEZA']};
+function mwv(toks,i,clit){
+  const lw=k=>(toks[k]||'').toLowerCase().replace(/[¿?¡!.,]/g,'');
+  let w=lw(i),f=FORMS.get(w),att=null;
+  if(!f){const m=w.match(/^(.+?(?:ar|er|ir|ír|ando|iendo))(me|te|se|nos|os|lo|la|le|los|las|les)$/);if(m&&FORMS.get(m[1])){f=FORMS.get(m[1]);att=m[2]}}
+  if(!f)return null;
+  const v=f.v,p=f.p,n1=lw(i+1),n2=lw(i+2),cl=clit||att,refl=cl&&MW_REFL.test(cl);
+  const inf=s=>/(ar|er|ir|ír)(me|te|se|nos|os|lo|la|le|las|los)?$/.test(s)&&!!FORMS.get(s.replace(/(me|te|se|nos|os|lo|la|le|las|los)$/,''));
+  const ger=s=>/(ando|iendo|yendo)(me|te|se|lo|la|le)?$/.test(s);
+  const S=(g,id,nota)=>({glosa:g,id,nota:nota||''});
+  const R=(signs,skip,o)=>({signs,skip,p:(w==='di'&&v==='dar')?0:p,...(o||{})});
+  if(v==='echar'&&n1==='de'&&n2==='menos')return R([S('AÑORAR',4267)],2);
+  if(v==='echar'&&/^(mucho|tanto|un poco)$/.test(n1)&&n2==='de'&&lw(i+3)==='menos')return R([S('AÑORAR',4267),sign('mucho')].slice(0,n1==='mucho'||n1==='tanto'?2:1),3);                       // echar de menos = añorar (DILSE: recordar con pena la ausencia)
+  if(v==='echar'&&/^(una|la)$/.test(n1)&&n2==='mano')return R([S('TENDER-UNA-MANO',4053)],2);     // echar una mano = ayudar (DILSE «tender a alguien la mano»)
+  if(v==='dar'&&n1==='cuenta')return R([S('DARSE-CUENTA',5891)],n2==='de'?2:1);                  // darse cuenta (de)
+  if(v==='dar'&&n1==='igual')return R([S('DAR-IGUAL',967)],1);                                    // dar igual = ser indiferente
+  if(v==='quedar'&&n1==='con')return R([S('QUEDAR',3292,'quedar con alguien: cita')],1);
+  if(v==='quedar'&&n1==='en'&&(inf(n2)||n2==='que'))return R([S('QUEDAR',3294,'ponerse de acuerdo')],1);
+  if(v==='acordar'&&refl&&n1==='de')return R([S('ACORDAR',65,'recordar')],1);                    // acordarse de = recordar
+  if(v==='volver'&&n1==='a'&&inf(n2))return R([S('VOLVER',2838,'otra vez')],1,{aux:true});        // volver a + infinitivo = repetir
+  if(v==='volver')return R([S('VOLVER',2837)],0);                                                  // volver (regresar), no «traducir»
+  if(v==='dejar'&&n1==='de'&&inf(n2))return R([S('DEJAR',996,'dejar de hacer algo')],1,{aux:true});
+  if((v==='empezar'||v==='comenzar')&&n1==='a'&&inf(n2))return R([S('EMPEZAR',1227)],1,{aux:true});
+  if(v==='poner'&&refl&&n1==='a'&&inf(n2))return R([S('EMPEZAR',1227)],1,{aux:true});            // ponerse a + infinitivo = empezar
+  if(v==='poner'&&refl&&n1&&!MW_ART.test(n1)&&!/^(un|una|unos|unas|mi|tu|su|a|en|de|con)$/.test(n1)&&!FORMS.get(n1))return R([],0,{copula:true}); // ponerse nervioso = estar nervioso (no es vestirse)
+  if((v==='seguir'||v==='continuar')&&ger(n1))return R([S('SEGUIR',3033,'seguir haciendo')],0,{aux:true});
+  if(v==='soler'&&inf(n1))return R([S('SOLER',3099,'costumbre')],0,{aux:true});
+  if(v==='terminar'&&n1==='de'&&inf(n2))return R([S('TERMINAR',2960)],1,{aux:true});
+  if(v==='poder'&&lw(i-1)==='no'&&n1==='más')return R([S('NO-PODER-MÁS',3662,'agotado')],1,{clearNeg:true});
+  if(v==='querer'&&n1==='decir')return R([S('QUERER-DECIR',3305)],1);
+  if(v==='pasar'&&(cl==='lo'||lw(i-1)==='lo')&&n1==='bien')return R([S('PASARLO-BIEN',8191)],1);
+  if(v==='lavar'&&refl&&MW_ART.test(n1)&&MW_LAV[n2])return R([S(MW_LAV[n2][1],MW_LAV[n2][0])],2);
+  if(v==='cepillar'&&refl&&MW_ART.test(n1)&&n2==='dientes')return R([S('CEPILLARSE-LOS-DIENTES',6359)],2);
+  if(v==='encontrar'&&refl&&n1==='con')return R([S('ENCONTRAR',1254,'encontrarse con alguien')],1);
+  if(v==='encontrar'&&refl&&/^(bien|mal|mejor|peor|fatal|cansado|cansada|enfermo|enferma)$/.test(n1))return R([S('ENCONTRAR',6592,'cómo se está')],0);
+  if(v==='parecer'&&cl&&/^(me|te|le|nos|os|les)$/.test(cl)&&/^(bien|mal|genial|fatal|perfecto|raro)$/.test(n1))return R([S('PARECER',7705,'opinión')],0);
+  if(v==='perder'&&refl&&(!n1||/^(en|por)$/.test(n1)))return R([S('PERDER',2661,'perderse: no encontrar el camino')],0);
+  if(v==='tener'&&/^(hambre|sed|sueño|miedo|frío|calor|prisa|suerte)$/.test(n1))return R([],0);  // tengo hambre = YO HAMBRE
+  return null;
+}
 function sign(w,note,pref){const x=best(w,pref||DEF_PREF[w]);return {glosa:w.toUpperCase(),id:x?x.id:null,nota:note||''}}
 function gl(g,note){return {glosa:g,id:null,nota:note||''}}
 
@@ -342,11 +386,13 @@ function clause(toks,isQ,orig){
     if(CLIT.has(w)&&!afterArt){clit=w;continue}
     if(DROP.has(w)){if(w==='de')mode=mode;continue}
     // verb with enclitic (llamarme, levantarse, decirle)
+    {const r=mwv(toks,i,clit);if(r){if(r.p>=0&&implied==null)implied=r.p;if(r.clearNeg){neg.length=0;negVerb=false}
+      if(r.copula)copula=true;else{afterArt=false;mode=null;copula=false}(r.aux?modals:verbs).push(...r.signs);i+=r.skip;seenVerb=true;continue}}
     let f=FORMS.get(w)||(NF.has(w)&&!nounLemma(w)?NF.get(w):null);
     if(!f){const m=w.match(/^(.+?(?:ar|er|ir|ír|ando|iendo))(me|te|se|nos|os|lo|la|le|los|las|les)$/);if(m&&FORMS.get(m[1].replace(/á(?=ndo)/,'a').replace(/ié(?=ndo)/,'ie')))f=FORMS.get(m[1].replace(/á(?=ndo)/,'a').replace(/ié(?=ndo)/,'ie'))}
     const capName=/^[A-ZÁÉÍÓÚÑ]/.test(raw)&&i>0;
     const isHead=capName?(HEAD.has(w)&&best(w)?w:null):nounLemma(w);
-    const nounContext=afterArt||poss||copula||mode==='place'||(i>0&&NUM.has((toks[i-1]||'').toLowerCase()))||(i>0&&(FORMS.get((toks[i-1]||'').toLowerCase())||{}).v==='tener');
+    const nounContext=afterArt||poss||copula||mode==='place'||(i>0&&/^(en|a|de|desde|hasta|para|por|sin)$/.test(pv))||(i>0&&NUM.has((toks[i-1]||'').toLowerCase()))||(i>0&&(FORMS.get((toks[i-1]||'').toLowerCase())||{}).v==='tener');
     if(f&&!(nounContext&&isHead)&&!(isHead&&isHead===w&&verbs.length&&!/(ar|er|ir)$/.test(w))){
       const v=f.v;afterArt=false;mode=null;copula=false;
       if(v==='ser'||v==='estar'){if(f.p>=0&&implied==null)implied=f.p;seenVerb=true;copula=true;continue}
@@ -422,7 +468,7 @@ function translate(es,IDX,examples){
       // split a clause at each new conjugated verb: «fui al supermercado ayer | vi un gato»
       const T=p.split(/\s+/).filter(Boolean),segs=[[]];let hasVerb=false;
       for(let i=0;i<T.length;i++){const w=T[i].toLowerCase(),f=FORMS.get(w),prev=(T[i-1]||'').toLowerCase();
-        const nounish=ART.has(prev)||POSS[prev]||NUM.has(prev)||(nounLemma(w)&&FORMS.get(prev)&&FORMS.get(prev).v==='tener')||(nounLemma(w)&&FORMS.get(prev)&&/^(ser|estar)$/.test(FORMS.get(prev).v));
+        const nounish=ART.has(prev)||POSS[prev]||NUM.has(prev)||(nounLemma(w)&&/^(en|desde|hasta|para|por|sin|con)$/.test(prev))||(w==='cuenta'&&(FORMS.get(prev)||{}).v==='dar')||(nounLemma(w)&&FORMS.get(prev)&&FORMS.get(prev).v==='tener')||(nounLemma(w)&&FORMS.get(prev)&&/^(ser|estar)$/.test(FORMS.get(prev).v));
         const fn=ART.has(w)||DROP.has(w)||PLACEP.has(w)||KEEPP[w]||POSS[w]||(w in SUBJ)||CLIT.has(w)||WH[w]||NEGW.has(w)||TIME.has(w)||NUM.has(w)||CONJ[w];
         const finite=f&&!fn&&f.p!==-2&&!/^(ser|estar|haber)$/.test(f.v)&&!nounish&&!(prev==='que'&&/^(tener|haber)$/.test((FORMS.get((T[i-2]||'').toLowerCase())||{}).v||''));
         const queViene=prev==='que'&&/^(viene|vienen)$/.test(w);
