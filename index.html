@@ -234,6 +234,7 @@ function init(IDX){IDXREF=IDX;
   ['echar','llevar','lavar','cepillar','soler','acordar'].forEach(v=>verbs.add(v));
   for(const v of verbs)if(!['ir','ser','haber','estar'].includes(v))conj(v.replace('ír','ir'));
   for(const [v,fs] of Object.entries(IRR))for(const f of fs.split(' '))if(f)force(f,v==='morir2'?'morir':v,f in PERS_IRR?PERS_IRR[f]:-1);
+  force('sigo','seguir',0);force('sigues','seguir',1);force('sigue','seguir',2);force('siguen','seguir',5);
   for(const [k,v] of FORMS){const n=nrm(k);if(n!==k&&!FORMS.has(n)&&!NF.has(n))NF.set(n,v)}
   // fixed expressions from DILSE: «buenos días», «¿qué tal?», «de nada»…
   const good=/saludo|cortesía|despedi|fórmula|agradec/i;
@@ -312,6 +313,7 @@ function mwv(toks,i,clit){
   if(v==='echar'&&/^(mucho|tanto|un poco)$/.test(n1)&&n2==='de'&&lw(i+3)==='menos')return R([S('AÑORAR',4267),sign('mucho')].slice(0,n1==='mucho'||n1==='tanto'?2:1),3);                       // echar de menos = añorar (DILSE: recordar con pena la ausencia)
   if(v==='echar'&&/^(una|la)$/.test(n1)&&n2==='mano')return R([S('TENDER-UNA-MANO',4053)],2);     // echar una mano = ayudar (DILSE «tender a alguien la mano»)
   if(v==='dar'&&n1==='cuenta')return R([S('DARSE-CUENTA',5891)],n2==='de'?2:1);                  // darse cuenta (de)
+  if(v==='dar'&&(/^(clase|clases)$/.test(n1)||(/^(una|la|las|sus|mis|tus)$/.test(n1)&&/^(clase|clases)$/.test(n2))))return R([S('ENSEÑAR',1277,'dar clase')],/^(clase|clases)$/.test(n1)?1:2); // dar clase = ENSEÑAR (Cal)
   if(v==='dar'&&n1==='igual')return R([S('DAR-IGUAL',967)],1);                                    // dar igual = ser indiferente
   if(v==='quedar'&&n1==='con')return R([S('QUEDAR',3292,'quedar con alguien: cita')],1);
   if(v==='quedar'&&n1==='en'&&(inf(n2)||n2==='que'))return R([S('QUEDAR',3294,'ponerse de acuerdo')],1);
@@ -817,6 +819,7 @@ function gmFixOrder(toks,draft){
     if(n){t.splice(Math.min(i,j),2,'NO-'+t[j]);continue}
     if(j===i+1){t[i]=t[j];t[j]='NO';i++}
   }
+  for(let i=0;i<t.length-1;i++)if((t[i]==='CLASE'&&t[i+1]==='DAR')||(t[i]==='DAR'&&t[i+1]==='CLASE'))t.splice(i,2,'ENSEÑAR'); // dar clase = ENSEÑAR (Cal)
   const time=t.filter(g=>GM_TIME.test(g)),rest=t.filter(g=>!GM_TIME.test(g));
   const lost=[...new Set(draft.signos.map(x=>String(x.glosa).toUpperCase()).filter(g=>GM_PRON.test(g)&&!t.includes(g)))];
   // Question words go last; one the AI dropped (the rules found it) is put back.
@@ -903,6 +906,11 @@ function gmTokens(txt){
   const line=String(txt||'').split('\n').map(l=>l.trim()).find(l=>/[A-Za-zÁÉÍÓÚÑáéíóúñ]/.test(l))||'';
   return line.replace(/^(LSE|GLOSA)\s*:\s*/i,'').toUpperCase().replace(/[^A-ZÁÉÍÓÚÜÑ0-9\- ]/g,' ').split(/\s+/).filter(Boolean).slice(0,30);
 }
+// Does an unknown gloss come from the sentence? Each part must share its start with a word typed («DARSE-INGLÉS» from «Sigo dando clases» doesn't).
+function gmInSentence(g,es){
+  const ws=norm(es).split(/[^a-z0-9ñ]+/).filter(Boolean);
+  return norm(g).split(/[^a-z0-9ñ]+/).filter(Boolean).every(p=>ws.some(w=>{const n=Math.min(4,p.length,w.length);return n>=2&&w.slice(0,n)===p.slice(0,n)}));
+}
 async function gmTranslate(es){
   const draft=RT.translate(es,IDX,examples);
   if(/^Frase igual/.test(draft.explicacion))return draft;
@@ -924,6 +932,7 @@ async function gmTranslate(es){
     {const m=g.match(/^NO-(.+)$/);if(m){const v=norm(m[1]),n=IDX.find(x=>x.s&&norm(x.e)===v+' (#no '+v+')');if(n)return [{glosa:g,id:n.id,nota:'negación con la cabeza'}]}}
     if(!/^\d+$/.test(g)){try{const r=RT.translate(g.toLowerCase(),IDX,[]).signos.filter(x=>x.id!=null);if(r.length===1)return [{...r[0],nota:r[0].nota||''}]}catch{}}
     const hit=search(g,5).find(x=>x.h===k||x.n===k);
+    if(!hit&&!gmInSentence(g,es))return []; // invented by the AI (no sign, and no word of the sentence behind it): leave it out
     return [hit?{glosa:g,id:hit.id,nota:''}:{glosa:g,id:null,nota:'sin signo en el DILSE: revísalo'}]});
   // A yes/no question keeps its raised eyebrows on the last sign, as the rules mark it.
   {const up=draft.signos[draft.signos.length-1],last=signos[signos.length-1];
