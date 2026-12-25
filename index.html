@@ -148,7 +148,7 @@ footer a{color:inherit}
 <li>Busca <b>unsafe webgpu</b>.</li>
 <li>En «Unsafe WebGPU Support», cambia <b>Default</b> por <b>Enabled</b>.</li>
 <li>Pulsa <b>Relaunch</b> y vuelve a abrir la app.</li></ol>
-<p><b>En iPhone:</b> hace falta iOS 26 o posterior (Ajustes → General → Actualización de software) y un iPhone con 8&nbsp;GB de memoria (iPhone 15 Pro, 16 o posterior).</p>
+<p><b>En iPhone</b> todavía no funciona: Safari no puede cargar un modelo tan grande.</p>
 <p>Si sigue sin funcionar, tu móvil no puede usar esta IA: la app sigue funcionando con las reglas.</p></details></section>
 </main>
 <footer>Fotos de los signos: <a href="https://fundacioncnse-dilse.org/">DILSE, Diccionario de Lengua de Signos Española</a>, Fundación CNSE. Licencia CC BY-NC-SA 3.0: uso sin ánimo de lucro, con este crédito. La glosa automática es un borrador: revísala siempre.<br>Herramienta creada por Cal Pierce.</footer>
@@ -707,9 +707,14 @@ async function aiTranslate(es){
 // ---------- On-phone AI: Gemma 4 E2B in the browser (LiteRT-LM, WebGPU) ----------
 // Optional 2.3 GB download, cached by the browser; works offline afterwards. The rules still run first:
 // a sentence that matches a saved native-signer example keeps that example, and the rules' sign ids are reused.
+const GM_BETA_DEFAULT='';
 const GM_VER='0.21.0',GM_BASE='https://cdn.jsdelivr.net/npm/@litert-lm/core@'+GM_VER;
 const GM_LIB=GM_BASE+'/+esm',GM_CACHE_LIB=GM_BASE+'/dist/model_cache/index.js/+esm';
-const GM_MODEL='hf://litert-community/gemma-4-E2B-it-litert-lm';
+// Beta (separate from the normal app): ?beta=<user>/<repo> loads a small Gemma 3 270M trained on LSE glosses
+// (training/entrenar_modelo_lse.ipynb). It gets only the sentence, as in training: no long instructions or examples.
+const GM_BETA=(()=>{const v=new URLSearchParams(location.search).get('beta');return v==null?null:(v.trim()||GM_BETA_DEFAULT)})();
+const GM_MODEL=GM_BETA?'hf://'+GM_BETA+'/model.litertlm':'hf://litert-community/gemma-4-E2B-it-litert-lm';
+const GM_MODEL_RE=GM_BETA?new RegExp(GM_BETA.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'):/gemma-4-E2B/i;
 const GM_SYS=`Eres intérprete de lengua de signos española (LSE). Conviertes una frase en español en una lista de signos (glosas en MAYÚSCULAS) en orden de LSE.
 Orden: TIEMPO, SUJETO, LUGAR, OBJETO, VERBO, NEGACIÓN, PREGUNTA (qué, quién, dónde, cuándo, cómo, cuánto al final).
 Reglas: verbos en infinitivo; sin artículos ni la mayoría de preposiciones; sin ser/estar; recupera el sujeto omitido (YO, TÚ...); sustantivo antes de adjetivo y de número; posesivo delante y sin tilde (MI MADRE, TU HERMANA, SU CASA); «hay» = HABER al final; NO justo detrás del verbo; condición con SI primero.
@@ -748,7 +753,7 @@ async function gmStatus(){
   if(!('gpu' in navigator))return 'nogpu';
   try{if(!await navigator.gpu.requestAdapter())return 'noadapter'}catch{return 'noadapter'}
   const c=await gmCache();if(!c)return 'nocache';
-  try{return (await c.list()).some(e=>/gemma-4-E2B/i.test((e.hfRepo||'')+(e.url||'')+e.key))?'cached':'ready'}catch{return 'ready'}
+  try{return (await c.list()).some(e=>GM_MODEL_RE.test((e.hfRepo||'')+(e.url||'')+e.key))?'cached':'ready'}catch{return 'ready'}
 }
 function gmLoad(onProgress){
   if(gmEngine)return Promise.resolve(gmEngine);
@@ -761,12 +766,20 @@ function gmLoad(onProgress){
   return gmLoading;
 }
 function gmShowReady(){$('gmWrap').style.display='';$('gmDl').style.display='none';$('gmDel').style.display='';$('gmHelp').style.display='none'}
+const GM_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 async function gmInit(){
+  // iPhone/iPad: tested on an iPhone 16e (iOS 26, 8 GB), Safari can't load the 2.3 GB model ("Error fetching data").
+  // Hide the option there and free any partly downloaded model.
+  if(GM_BETA!=null&&!GM_BETA){$('gmBox').style.display='';$('gmDl').disabled=true;$('gmSt').textContent='Beta: falta el nombre del modelo en la dirección (?beta=usuario/modelo).';return}
+  if(GM_BETA){document.querySelector('header h1').insertAdjacentHTML('beforeend',' <small style="font-size:.5em;background:#fff;color:#0f6b55;border-radius:6px;padding:2px 8px;vertical-align:middle">BETA</small>');
+    document.querySelector('#gmBox h3').textContent='IA pequeña en el móvil (beta)';
+    document.querySelector('#gmBox p').textContent='Versión de prueba: una IA pequeña (Gemma 3 270M) entrenada con frases de LSE. Se descarga una vez (unos 300 MB) y funciona sin internet. Puede equivocarse más que la normal.';
+    $('gmDl').textContent='Descargar la IA pequeña (300 MB)'}
+  else if(GM_IOS){try{await (await gmCache())?.clear()}catch{}return}
   $('gmBox').style.display='';
   const st=await gmStatus();
   if(st==='nogpu'||st==='noadapter'){$('gmDl').disabled=true;$('gmSt').textContent='Este navegador no tiene WebGPU activado.';$('gmHelp').style.display='';return}
   if(st==='nocache'){$('gmDl').disabled=true;$('gmSt').textContent='Este navegador no puede guardar la IA.';return}
-  if(/iPhone|iPad/.test(navigator.userAgent)&&st!=='cached')$('gmSt').textContent='En iPhone es experimental: la IA necesita mucha memoria y Safari puede cerrar la página.';
   if(st==='cached'){gmShowReady();$('gmSt').textContent='La IA está en el móvil.';$('st').textContent='Listo. Traducción con la IA del móvil y los signos del DILSE.'}
 }
 $('gmDl').onclick=async()=>{
@@ -792,7 +805,7 @@ async function gmTranslate(es){
   if(!gmEngine)await gmLoad(p=>{$('st').textContent='Cargando la IA del móvil… '+(p.totalBytes?Math.round(100*p.loadedBytes/p.totalBytes)+'%':'')});
   $('st').textContent='Traduciendo con la IA del móvil…';
   const ex=[...AI_EX,...GM_EX,...examples.slice(-10).map(x=>[x.es,String(x.lse||'').replace(/\[\d+\]/g,'').replace(/\s*\([^)]*\)/g,'')])];
-  const conv=await gmEngine.createConversation({systemMessage:GM_SYS,initialMessages:ex.flatMap(([a,b])=>[{role:'user',content:a},{role:'assistant',content:b}]),
+  const conv=await gmEngine.createConversation(GM_BETA?{sessionConfig:{maxOutputTokens:48,samplerParams:{temperature:0}}}:{systemMessage:GM_SYS,initialMessages:ex.flatMap(([a,b])=>[{role:'user',content:a},{role:'assistant',content:b}]),
     sessionConfig:{maxOutputTokens:64,samplerParams:{temperature:0}}});
   let txt='';
   try{
@@ -808,7 +821,7 @@ async function gmTranslate(es){
     if(!/^\d+$/.test(g)){try{const r=RT.translate(g.toLowerCase(),IDX,[]).signos.filter(x=>x.id!=null);if(r.length===1)return [{...r[0],nota:r[0].nota||''}]}catch{}}
     const hit=search(g,5).find(x=>x.h===k||x.n===k);
     return [hit?{glosa:g,id:hit.id,nota:''}:{glosa:g,id:null,nota:'sin signo en el DILSE: revísalo'}]});
-  return {signos,explicacion:'Traducido por la IA del móvil (Gemma). Es un borrador: revísalo.'};
+  return {signos,explicacion:(GM_BETA?'Traducido por la IA pequeña (beta).':'Traducido por la IA del móvil (Gemma).')+' Es un borrador: revísalo.'};
 }
 
 function applyAnswer(txt){
