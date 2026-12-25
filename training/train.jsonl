@@ -199,8 +199,8 @@
 {"messages": [{"role": "user", "content": "Tengo mucha ilusión por el viaje"}, {"role": "assistant", "content": "YO VIAJE ILUSIÓN MUCHO"}]}
 {"messages": [{"role": "user", "content": "Mi hijo tiene miedo de los perros"}, {"role": "assistant", "content": "MI HIJO PERRO MIEDO"}]}
 {"messages": [{"role": "user", "content": "Tengo confianza en ti"}, {"role": "assistant", "content": "YO TÚ CONFIANZA"}]}
-{"messages": [{"role": "user", "content": "Echo de menos a mi familia"}, {"role": "assistant", "content": "YO MI FAMILIA ECHAR-DE-MENOS"}]}
-{"messages": [{"role": "user", "content": "Te echo de menos"}, {"role": "assistant", "content": "YO TÚ ECHAR-DE-MENOS"}]}
+{"messages": [{"role": "user", "content": "Echo de menos a mi familia"}, {"role": "assistant", "content": "YO MI FAMILIA AÑORAR"}]}
+{"messages": [{"role": "user", "content": "Te echo de menos"}, {"role": "assistant", "content": "YO TÚ AÑORAR"}]}
 {"messages": [{"role": "user", "content": "Me despierto a las seis"}, {"role": "assistant", "content": "YO HORA SEIS DESPERTARSE"}]}
 {"messages": [{"role": "user", "content": "Por la mañana me ducho"}, {"role": "assistant", "content": "MAÑANA YO DUCHARSE"}]}
 {"messages": [{"role": "user", "content": "Me visto rápido"}, {"role": "assistant", "content": "YO VESTIRSE RÁPIDO"}]}
