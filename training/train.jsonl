@@ -322,7 +322,7 @@
 {"messages": [{"role": "user", "content": "Este sofá es muy cómodo"}, {"role": "assistant", "content": "SOFÁ ESTE CÓMODO MUCHO"}]}
 {"messages": [{"role": "user", "content": "Aunque llueve, salgo a correr"}, {"role": "assistant", "content": "LLOVER AUNQUE, YO CORRER SALIR"}]}
 {"messages": [{"role": "user", "content": "Me gusta, sin embargo es caro"}, {"role": "assistant", "content": "YO GUSTAR, SIN-EMBARGO CARO"}]}
-{"messages": [{"role": "user", "content": "Te lo explico para que lo entiendas"}, {"role": "assistant", "content": "YO TÚ EXPLICAR PARA ENTENDER"}]}
+{"messages": [{"role": "user", "content": "Te lo explico para que lo entiendas"}, {"role": "assistant", "content": "YO TÚ EXPLICAR, TÚ ENTENDER"}]}
 {"messages": [{"role": "user", "content": "Si llueve, nos quedamos en casa"}, {"role": "assistant", "content": "SI LLOVER, NOSOTROS CASA QUEDARSE"}]}
 {"messages": [{"role": "user", "content": "Si tienes hambre, come"}, {"role": "assistant", "content": "SI TÚ HAMBRE, COMER"}]}
 {"messages": [{"role": "user", "content": "Si no vienes, me enfado"}, {"role": "assistant", "content": "SI TÚ VENIR NO, YO ENFADADO"}]}
@@ -499,7 +499,7 @@
 {"messages": [{"role": "user", "content": "Necesito unas gafas nuevas"}, {"role": "assistant", "content": "YO GAFAS NUEVO NECESITAR"}]}
 {"messages": [{"role": "user", "content": "Me pongo el gorro porque hace frío"}, {"role": "assistant", "content": "FRÍO, YO GORRO PONER"}]}
 {"messages": [{"role": "user", "content": "Mi vestido es azul"}, {"role": "assistant", "content": "MI VESTIDO AZUL"}]}
-{"messages": [{"role": "user", "content": "Compro calcetines para mi padre"}, {"role": "assistant", "content": "YO MI PADRE PARA CALCETÍN COMPRAR"}]}
+{"messages": [{"role": "user", "content": "Compro calcetines para mi padre"}, {"role": "assistant", "content": "YO MI PADRE CALCETÍN COMPRAR"}]}
 {"messages": [{"role": "user", "content": "¿Puedo pagar con tarjeta?"}, {"role": "assistant", "content": "YO TARJETA PAGAR PODER"}]}
 {"messages": [{"role": "user", "content": "Está muy barato"}, {"role": "assistant", "content": "BARATO MUCHO"}]}
 {"messages": [{"role": "user", "content": "La mitad es para ti"}, {"role": "assistant", "content": "MITAD PARA-TI"}]}
@@ -556,7 +556,7 @@
 {"messages": [{"role": "user", "content": "Mi gato duerme todo el día"}, {"role": "assistant", "content": "MI GATO DÍA TODO DORMIR"}]}
 {"messages": [{"role": "user", "content": "Paseo al perro por la mañana"}, {"role": "assistant", "content": "MAÑANA YO PERRO PASEAR"}]}
 {"messages": [{"role": "user", "content": "Tengo que limpiar la casa"}, {"role": "assistant", "content": "YO CASA LIMPIAR DEBER"}]}
-{"messages": [{"role": "user", "content": "Cocino para mi familia"}, {"role": "assistant", "content": "YO MI FAMILIA PARA COCINAR"}]}
+{"messages": [{"role": "user", "content": "Cocino para mi familia"}, {"role": "assistant", "content": "YO MI FAMILIA COCINAR"}]}
 {"messages": [{"role": "user", "content": "Hago la compra los sábados"}, {"role": "assistant", "content": "SÁBADO YO COMPRA HACER"}]}
 {"messages": [{"role": "user", "content": "El supermercado está cerrado"}, {"role": "assistant", "content": "SUPERMERCADO CERRADO"}]}
 {"messages": [{"role": "user", "content": "Trabajo desde casa"}, {"role": "assistant", "content": "YO CASA TRABAJAR"}]}
@@ -683,7 +683,7 @@
 {"messages": [{"role": "user", "content": "Mi abuelo lee el periódico"}, {"role": "assistant", "content": "MI ABUELO PERIÓDICO LEER"}]}
 {"messages": [{"role": "user", "content": "Veo el fútbol en la televisión"}, {"role": "assistant", "content": "YO TELEVISIÓN FÚTBOL VER"}]}
 {"messages": [{"role": "user", "content": "Hacemos una fiesta en casa"}, {"role": "assistant", "content": "NOSOTROS CASA FIESTA HACER"}]}
-{"messages": [{"role": "user", "content": "Viajo mucho por mi trabajo"}, {"role": "assistant", "content": "YO MI TRABAJO POR VIAJAR MUCHO"}]}
+{"messages": [{"role": "user", "content": "Viajo mucho por mi trabajo"}, {"role": "assistant", "content": "MI TRABAJO, YO VIAJAR MUCHO"}]}
 {"messages": [{"role": "user", "content": "Estoy muy feliz"}, {"role": "assistant", "content": "YO FELIZ MUCHO"}]}
 {"messages": [{"role": "user", "content": "Mi amiga está triste porque su perro murió"}, {"role": "assistant", "content": "SU PERRO MORIR, MI AMIGO TRISTE"}]}
 {"messages": [{"role": "user", "content": "Tengo miedo"}, {"role": "assistant", "content": "YO MIEDO"}]}
