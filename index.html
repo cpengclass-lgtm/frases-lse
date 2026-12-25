@@ -335,6 +335,16 @@ function mwv(toks,i,clit){
   if(v==='parecer'&&cl&&/^(me|te|le|nos|os|les)$/.test(cl)&&/^(bien|mal|genial|fatal|perfecto|raro)$/.test(n1))return R([S('PARECER',7705,'opinión')],0);
   if(v==='perder'&&refl&&(!n1||/^(en|por)$/.test(n1)))return R([S('PERDER',2661,'perderse: no encontrar el camino')],0);
   if(v==='tener'&&/^(hambre|sed|sueño|miedo|frío|calor|prisa|suerte)$/.test(n1))return R([],0);
+  // «hacer» + noun: HACER (#1650) is «fabricar», so most of these use the noun's or the action's own sign
+  if(v==='hacer'){const a=/^(la|las|el|los|una|unas|un|mis|tus|sus)$/.test(n1),nn=a?n2:n1,k=a?2:1;
+    if(a&&/^(comida|cena)$/.test(nn))return R([S('COCINAR',731)],k);                                   // hacer la comida = cocinar
+    if(/^(deporte|ejercicio|yoga|gimnasia)$/.test(nn))return R([],0);                                  // hacer deporte = DEPORTE
+    if(/^(pregunta|preguntas)$/.test(nn))return R([S('PREGUNTAR',3695)],k);
+    if(/^(foto|fotos|fotografía|fotografías)$/.test(nn))return R([S('FOTO',4659)],k);
+    if(nn==='deberes')return R([S('DEBERES',6192)],k);
+    if(n1==='daño')return R([...(cl&&/^(me|te|le|nos|os|les)$/.test(cl)?[{me:sign('yo'),te:sign('tú'),nos:gl('NOSOTROS','señalar'),os:gl('VOSOTROS','señalar'),le:gl('ÉL','señalar'),les:gl('ELLOS','señalar')}[cl]]:[]),S('DAÑO',964,'hacer daño')],1,{p:-1});
+    if(refl&&n1==='de'&&n2==='noche')return R([S('HACERSE-DE-NOCHE',2407)],2);
+  }
   // chosen by Cal (2026-12-25) from DILSE pictures:
   if(v==='llevar'&&refl&&/^(bien|mal|fatal|genial)$/.test(n1)){if(n2==='con')toks[i+2]='de';return R([sign(/^(bien|genial)$/.test(n1)?'bien':'mal')],1)} // llevarse bien con alguien = BIEN
   if(v==='acabar'&&n1==='de'&&inf(n2))return R([S('YA',2852,'acaba de pasar')],1,{aux:true});      // acabar de + inf = YA al final
@@ -476,7 +486,7 @@ function translate(es,IDX,examples){
       // split a clause at each new conjugated verb: «fui al supermercado ayer | vi un gato»
       const T=p.split(/\s+/).filter(Boolean),segs=[[]];let hasVerb=false;
       for(let i=0;i<T.length;i++){const w=T[i].toLowerCase(),f=FORMS.get(w),prev=(T[i-1]||'').toLowerCase();
-        const nounish=(w==='falta'&&(FORMS.get(prev)||{}).v==='hacer')||ART.has(prev)||POSS[prev]||NUM.has(prev)||(nounLemma(w)&&/^(en|desde|hasta|para|por|sin|con)$/.test(prev))||(w==='cuenta'&&(FORMS.get(prev)||{}).v==='dar')||(nounLemma(w)&&FORMS.get(prev)&&FORMS.get(prev).v==='tener')||(nounLemma(w)&&FORMS.get(prev)&&/^(ser|estar)$/.test(FORMS.get(prev).v));
+        const nounish=((w==='falta'||nounLemma(w))&&(FORMS.get(prev)||{}).v==='hacer')||ART.has(prev)||POSS[prev]||NUM.has(prev)||(nounLemma(w)&&/^(en|desde|hasta|para|por|sin|con)$/.test(prev))||(w==='cuenta'&&(FORMS.get(prev)||{}).v==='dar')||(nounLemma(w)&&FORMS.get(prev)&&FORMS.get(prev).v==='tener')||(nounLemma(w)&&FORMS.get(prev)&&/^(ser|estar)$/.test(FORMS.get(prev).v));
         const fn=ART.has(w)||DROP.has(w)||PLACEP.has(w)||KEEPP[w]||POSS[w]||(w in SUBJ)||CLIT.has(w)||WH[w]||NEGW.has(w)||TIME.has(w)||NUM.has(w)||CONJ[w];
         const finite=f&&!fn&&f.p!==-2&&!/^(ser|estar|haber)$/.test(f.v)&&!nounish&&!(prev==='que'&&/^(tener|haber)$/.test((FORMS.get((T[i-2]||'').toLowerCase())||{}).v||''));
         const queViene=prev==='que'&&/^(viene|vienen)$/.test(w);
