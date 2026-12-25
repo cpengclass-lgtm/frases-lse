@@ -8,7 +8,9 @@ import glob, hashlib, json, os
 
 here = os.path.dirname(os.path.abspath(__file__))
 pairs, seen = [], set()
+gen = set()
 for path in sorted(glob.glob(os.path.join(here, 'pares_*.tsv'))):
+    is_gen = os.path.basename(path).startswith('pares_gen')
     for line in open(path, encoding='utf-8'):
         line = line.rstrip('\n')
         if not line.strip() or line.startswith('#') or '\t' not in line:
@@ -19,6 +21,8 @@ for path in sorted(glob.glob(os.path.join(here, 'pares_*.tsv'))):
             continue
         seen.add(key)
         pairs.append((es, lse))
+        if is_gen:
+            gen.add(es)
 
 def is_test(es):
     return int(hashlib.sha1(es.encode('utf-8')).hexdigest(), 16) % 10 == 0
@@ -26,8 +30,10 @@ def is_test(es):
 def row(es, lse):
     return json.dumps({'messages': [{'role': 'user', 'content': es}, {'role': 'assistant', 'content': lse}]}, ensure_ascii=False)
 
-train = [row(*p) for p in pairs if not is_test(p[0])]
-test = [row(*p) for p in pairs if is_test(p[0])]
+# Generated pairs (pares_gen*.tsv, from generar.py) only train; the hand-written ones count twice so the
+# 3,500 template sentences don't drown them. The test set is only hand-written pairs.
+train = [row(*p) for p in pairs if p[0] in gen] + [row(*p) for p in pairs if p[0] not in gen and not is_test(p[0])] * 2
+test = [row(*p) for p in pairs if p[0] not in gen and is_test(p[0])]
 open(os.path.join(here, 'train.jsonl'), 'w', encoding='utf-8').write('\n'.join(train) + '\n')
 open(os.path.join(here, 'test.jsonl'), 'w', encoding='utf-8').write('\n'.join(test) + '\n')
 print(f'{len(pairs)} pares: {len(train)} para entrenar, {len(test)} para la prueba')
