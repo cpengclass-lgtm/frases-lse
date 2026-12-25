@@ -334,7 +334,15 @@ function mwv(toks,i,clit){
   if(v==='encontrar'&&refl&&/^(bien|mal|mejor|peor|fatal|cansado|cansada|enfermo|enferma)$/.test(n1))return R([S('ENCONTRAR',6592,'cómo se está')],0);
   if(v==='parecer'&&cl&&/^(me|te|le|nos|os|les)$/.test(cl)&&/^(bien|mal|genial|fatal|perfecto|raro)$/.test(n1))return R([S('PARECER',7705,'opinión')],0);
   if(v==='perder'&&refl&&(!n1||/^(en|por)$/.test(n1)))return R([S('PERDER',2661,'perderse: no encontrar el camino')],0);
-  if(v==='tener'&&/^(hambre|sed|sueño|miedo|frío|calor|prisa|suerte)$/.test(n1))return R([],0);  // tengo hambre = YO HAMBRE
+  if(v==='tener'&&/^(hambre|sed|sueño|miedo|frío|calor|prisa|suerte)$/.test(n1))return R([],0);
+  // chosen by Cal (2026-12-25) from DILSE pictures:
+  if(v==='llevar'&&refl&&/^(bien|mal|fatal|genial)$/.test(n1)){if(n2==='con')toks[i+2]='de';return R([sign(/^(bien|genial)$/.test(n1)?'bien':'mal')],1)} // llevarse bien con alguien = BIEN
+  if(v==='acabar'&&n1==='de'&&inf(n2))return R([S('YA',2852,'acaba de pasar')],1,{aux:true});      // acabar de + inf = YA al final
+  if(v==='haber'&&w==='hay'&&n1==='que'&&inf(n2))return R([S('NECESITAR',2380)],1,{aux:true});      // hay que + inf = NECESITAR
+  if(v==='hacer'&&n1==='falta')return R([S('FALTAR',1414)],1);                                      // hacer falta = FALTAR
+  if(v==='tener'&&n1==='ganas'&&n2==='de')return R([S('APETECER',238)],2,{aux:inf(lw(i+3))});       // tener ganas de = APETECER
+  if(v==='caer'&&cl&&/^(me|te|le|nos|os|les)$/.test(cl)&&/^(bien|mal|fatal|genial)$/.test(n1))      // caer bien / mal = GUSTAR / NO-GUSTAR
+    return R([{me:sign('yo'),te:sign('tú'),nos:gl('NOSOTROS','señalar'),os:gl('VOSOTROS','señalar'),le:gl('ÉL','señalar'),les:gl('ELLOS','señalar')}[cl],/^(bien|genial)$/.test(n1)?S('GUSTAR',10943):S('NO-GUSTAR',7685,'verbo negativo')],1,{p:-1});  // tengo hambre = YO HAMBRE
   return null;
 }
 function sign(w,note,pref){const x=best(w,pref||DEF_PREF[w]);return {glosa:w.toUpperCase(),id:x?x.id:null,nota:note||''}}
@@ -386,7 +394,7 @@ function clause(toks,isQ,orig){
     if(CLIT.has(w)&&!afterArt){clit=w;continue}
     if(DROP.has(w)){if(w==='de')mode=mode;continue}
     // verb with enclitic (llamarme, levantarse, decirle)
-    {const r=mwv(toks,i,clit);if(r){if(r.p>=0&&implied==null)implied=r.p;if(r.clearNeg){neg.length=0;negVerb=false}
+    {const r=mwv(toks,i,clit);if(r){if(r.p>=0&&implied==null)implied=r.p;if(r.clearNeg){neg.length=0;negVerb=false}if(r.exper)exper=r.exper;
       if(r.copula)copula=true;else{afterArt=false;mode=null;copula=false}(r.aux?modals:verbs).push(...r.signs);i+=r.skip;seenVerb=true;continue}}
     let f=FORMS.get(w)||(NF.has(w)&&!nounLemma(w)?NF.get(w):null);
     if(!f){const m=w.match(/^(.+?(?:ar|er|ir|ír|ando|iendo))(me|te|se|nos|os|lo|la|le|los|las|les)$/);if(m&&FORMS.get(m[1].replace(/á(?=ndo)/,'a').replace(/ié(?=ndo)/,'ie')))f=FORMS.get(m[1].replace(/á(?=ndo)/,'a').replace(/ié(?=ndo)/,'ie'))}
@@ -468,7 +476,7 @@ function translate(es,IDX,examples){
       // split a clause at each new conjugated verb: «fui al supermercado ayer | vi un gato»
       const T=p.split(/\s+/).filter(Boolean),segs=[[]];let hasVerb=false;
       for(let i=0;i<T.length;i++){const w=T[i].toLowerCase(),f=FORMS.get(w),prev=(T[i-1]||'').toLowerCase();
-        const nounish=ART.has(prev)||POSS[prev]||NUM.has(prev)||(nounLemma(w)&&/^(en|desde|hasta|para|por|sin|con)$/.test(prev))||(w==='cuenta'&&(FORMS.get(prev)||{}).v==='dar')||(nounLemma(w)&&FORMS.get(prev)&&FORMS.get(prev).v==='tener')||(nounLemma(w)&&FORMS.get(prev)&&/^(ser|estar)$/.test(FORMS.get(prev).v));
+        const nounish=(w==='falta'&&(FORMS.get(prev)||{}).v==='hacer')||ART.has(prev)||POSS[prev]||NUM.has(prev)||(nounLemma(w)&&/^(en|desde|hasta|para|por|sin|con)$/.test(prev))||(w==='cuenta'&&(FORMS.get(prev)||{}).v==='dar')||(nounLemma(w)&&FORMS.get(prev)&&FORMS.get(prev).v==='tener')||(nounLemma(w)&&FORMS.get(prev)&&/^(ser|estar)$/.test(FORMS.get(prev).v));
         const fn=ART.has(w)||DROP.has(w)||PLACEP.has(w)||KEEPP[w]||POSS[w]||(w in SUBJ)||CLIT.has(w)||WH[w]||NEGW.has(w)||TIME.has(w)||NUM.has(w)||CONJ[w];
         const finite=f&&!fn&&f.p!==-2&&!/^(ser|estar|haber)$/.test(f.v)&&!nounish&&!(prev==='que'&&/^(tener|haber)$/.test((FORMS.get((T[i-2]||'').toLowerCase())||{}).v||''));
         const queViene=prev==='que'&&/^(viene|vienen)$/.test(w);
