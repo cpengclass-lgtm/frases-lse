@@ -1,0 +1,71 @@
+{"messages": [{"role": "user", "content": "¿Cómo te llamas?"}, {"role": "assistant", "content": "TÚ NOMBRE QUÉ"}]}
+{"messages": [{"role": "user", "content": "Otra vez, por favor"}, {"role": "assistant", "content": "OTRA-VEZ POR-FAVOR"}]}
+{"messages": [{"role": "user", "content": "Mi amigo es inglés"}, {"role": "assistant", "content": "MI AMIGO INGLATERRA"}]}
+{"messages": [{"role": "user", "content": "Mi abuela está enferma"}, {"role": "assistant", "content": "MI ABUELA ENFERMO"}]}
+{"messages": [{"role": "user", "content": "No me gusta el color gris"}, {"role": "assistant", "content": "YO COLOR GRIS NO-GUSTAR"}]}
+{"messages": [{"role": "user", "content": "Bebo agua todos los días"}, {"role": "assistant", "content": "DÍA TODO YO AGUA BEBER"}]}
+{"messages": [{"role": "user", "content": "Hay muchos libros en la mesa"}, {"role": "assistant", "content": "MESA LIBRO MUCHO HABER"}]}
+{"messages": [{"role": "user", "content": "¿Cuánto cuesta el café?"}, {"role": "assistant", "content": "CAFÉ COSTAR CUÁNTO"}]}
+{"messages": [{"role": "user", "content": "El perro está fuera"}, {"role": "assistant", "content": "PERRO FUERA"}]}
+{"messages": [{"role": "user", "content": "El domingo voy a la playa"}, {"role": "assistant", "content": "DOMINGO YO PLAYA IR"}]}
+{"messages": [{"role": "user", "content": "El año pasado aprendí lengua de signos"}, {"role": "assistant", "content": "AÑO PASADO YO LENGUA-DE-SIGNOS APRENDER"}]}
+{"messages": [{"role": "user", "content": "¿Qué hora es?"}, {"role": "assistant", "content": "HORA QUÉ"}]}
+{"messages": [{"role": "user", "content": "Mi jefe es muy simpático"}, {"role": "assistant", "content": "MI JEFE SIMPÁTICO MUCHO"}]}
+{"messages": [{"role": "user", "content": "Hay veinte alumnos en la clase"}, {"role": "assistant", "content": "CLASE ALUMNO VEINTE HABER"}]}
+{"messages": [{"role": "user", "content": "Quiero ir a casa"}, {"role": "assistant", "content": "YO CASA IR QUERER"}]}
+{"messages": [{"role": "user", "content": "Mi abuela vive sola"}, {"role": "assistant", "content": "MI ABUELA SOLO VIVIR"}]}
+{"messages": [{"role": "user", "content": "Mi hermana no sabe nadar"}, {"role": "assistant", "content": "MI HERMANA NADAR NO-SABER"}]}
+{"messages": [{"role": "user", "content": "¿Te gusta el cine?"}, {"role": "assistant", "content": "TÚ CINE GUSTAR"}]}
+{"messages": [{"role": "user", "content": "¿Cuál es tu libro?"}, {"role": "assistant", "content": "TU LIBRO CUÁL"}]}
+{"messages": [{"role": "user", "content": "Mis padres están orgullosos de mí"}, {"role": "assistant", "content": "MI PADRE YO ORGULLOSO"}]}
+{"messages": [{"role": "user", "content": "Estoy sorprendido"}, {"role": "assistant", "content": "YO SORPRENDIDO"}]}
+{"messages": [{"role": "user", "content": "La intérprete llega a las nueve"}, {"role": "assistant", "content": "INTÉRPRETE HORA NUEVE LLEGAR"}]}
+{"messages": [{"role": "user", "content": "Voy a la asociación de sordos"}, {"role": "assistant", "content": "YO ASOCIACIÓN SORDO IR"}]}
+{"messages": [{"role": "user", "content": "Mi abuelo está jubilado"}, {"role": "assistant", "content": "MI ABUELO JUBILADO"}]}
+{"messages": [{"role": "user", "content": "El curso empieza en septiembre"}, {"role": "assistant", "content": "SEPTIEMBRE CURSO EMPEZAR"}]}
+{"messages": [{"role": "user", "content": "Voy a votar"}, {"role": "assistant", "content": "YO VOTAR IR"}]}
+{"messages": [{"role": "user", "content": "Reciclo el plástico"}, {"role": "assistant", "content": "YO PLÁSTICO RECICLAR"}]}
+{"messages": [{"role": "user", "content": "Es posible"}, {"role": "assistant", "content": "POSIBLE"}]}
+{"messages": [{"role": "user", "content": "No voy porque estoy enfermo"}, {"role": "assistant", "content": "YO ENFERMO, YO IR NO"}]}
+{"messages": [{"role": "user", "content": "¿Dónde aprendiste lengua de signos?"}, {"role": "assistant", "content": "TÚ LENGUA-DE-SIGNOS APRENDER DÓNDE"}]}
+{"messages": [{"role": "user", "content": "¿Qué te pasa?"}, {"role": "assistant", "content": "TÚ PASAR QUÉ"}]}
+{"messages": [{"role": "user", "content": "Es tu responsabilidad"}, {"role": "assistant", "content": "TU RESPONSABILIDAD"}]}
+{"messages": [{"role": "user", "content": "No tienes razón"}, {"role": "assistant", "content": "TÚ RAZÓN NO-TENER"}]}
+{"messages": [{"role": "user", "content": "La ley entra en vigor el lunes"}, {"role": "assistant", "content": "LUNES LEY EMPEZAR CONTINUAR"}]}
+{"messages": [{"role": "user", "content": "Pongo una denuncia en la policía"}, {"role": "assistant", "content": "YO POLICÍA DENUNCIA PONER"}]}
+{"messages": [{"role": "user", "content": "Tengo algunos ahorros"}, {"role": "assistant", "content": "YO AHORRO POCO TENER"}]}
+{"messages": [{"role": "user", "content": "La investigación es muy importante"}, {"role": "assistant", "content": "INVESTIGACIÓN IMPORTANTE MUCHO"}]}
+{"messages": [{"role": "user", "content": "Hay demasiada publicidad"}, {"role": "assistant", "content": "PUBLICIDAD DEMASIADO HABER"}]}
+{"messages": [{"role": "user", "content": "La expresión facial es un componente no manual"}, {"role": "assistant", "content": "EXPRESIÓN-FACIAL COMPONENTE-NO-MANUAL"}]}
+{"messages": [{"role": "user", "content": "Aprovecho el tiempo"}, {"role": "assistant", "content": "YO TIEMPO APROVECHAR"}]}
+{"messages": [{"role": "user", "content": "Mantengo la calma"}, {"role": "assistant", "content": "YO CALMA MANTENER"}]}
+{"messages": [{"role": "user", "content": "Me gusta mucho el arte"}, {"role": "assistant", "content": "YO ARTE GUSTAR MUCHO"}]}
+{"messages": [{"role": "user", "content": "Esta pintura es preciosa"}, {"role": "assistant", "content": "PINTURA ESTE PRECIOSO"}]}
+{"messages": [{"role": "user", "content": "El tribunal decide mañana"}, {"role": "assistant", "content": "MAÑANA TRIBUNAL DECIDIR"}]}
+{"messages": [{"role": "user", "content": "En Andalucía hay otro dialecto"}, {"role": "assistant", "content": "ANDALUCÍA DIALECTO OTRO HABER"}]}
+{"messages": [{"role": "user", "content": "Afirmo que es verdad"}, {"role": "assistant", "content": "YO VERDAD AFIRMAR"}]}
+{"messages": [{"role": "user", "content": "A ella no le gusta cuando la llamo por la noche"}, {"role": "assistant", "content": "NOCHE YO ELLA LLAMAR, ELLA NO-GUSTAR"}]}
+{"messages": [{"role": "user", "content": "Si estudias, apruebas"}, {"role": "assistant", "content": "SI TÚ ESTUDIAR, TÚ APROBAR"}]}
+{"messages": [{"role": "user", "content": "Ayer no fui al trabajo porque estaba muy cansado"}, {"role": "assistant", "content": "AYER YO CANSADO MUCHO, YO TRABAJO IR NO"}]}
+{"messages": [{"role": "user", "content": "Me voy a casa porque es tarde"}, {"role": "assistant", "content": "TARDE, YO CASA IR"}]}
+{"messages": [{"role": "user", "content": "El baño está al fondo a la derecha"}, {"role": "assistant", "content": "BAÑO FONDO DERECHA"}]}
+{"messages": [{"role": "user", "content": "No tengo dinero"}, {"role": "assistant", "content": "YO DINERO NO-TENER"}]}
+{"messages": [{"role": "user", "content": "Tengo tos"}, {"role": "assistant", "content": "YO TOS"}]}
+{"messages": [{"role": "user", "content": "Mi profesor de lengua de signos es sordo"}, {"role": "assistant", "content": "MI LENGUA-DE-SIGNOS PROFESOR SORDO"}]}
+{"messages": [{"role": "user", "content": "Hasta mañana"}, {"role": "assistant", "content": "HASTA-MAÑANA"}]}
+{"messages": [{"role": "user", "content": "Lavo los platos"}, {"role": "assistant", "content": "YO PLATO LAVAR"}]}
+{"messages": [{"role": "user", "content": "Voy al supermercado"}, {"role": "assistant", "content": "YO SUPERMERCADO IR"}]}
+{"messages": [{"role": "user", "content": "Hoy no trabajo, estoy de vacaciones"}, {"role": "assistant", "content": "HOY YO TRABAJAR NO, VACACIONES"}]}
+{"messages": [{"role": "user", "content": "¿Por qué no comes?"}, {"role": "assistant", "content": "TÚ COMER NO POR-QUÉ"}]}
+{"messages": [{"role": "user", "content": "¿Tienes hambre?"}, {"role": "assistant", "content": "TÚ HAMBRE"}]}
+{"messages": [{"role": "user", "content": "No me gusta"}, {"role": "assistant", "content": "YO NO-GUSTAR"}]}
+{"messages": [{"role": "user", "content": "No trabajo los domingos"}, {"role": "assistant", "content": "DOMINGO YO TRABAJAR NO"}]}
+{"messages": [{"role": "user", "content": "Necesito cuatro sillas"}, {"role": "assistant", "content": "YO SILLA CUATRO NECESITAR"}]}
+{"messages": [{"role": "user", "content": "Pienso en ti"}, {"role": "assistant", "content": "YO TÚ PENSAR"}]}
+{"messages": [{"role": "user", "content": "Ayer por la noche vi una película"}, {"role": "assistant", "content": "AYER NOCHE YO PELÍCULA VER"}]}
+{"messages": [{"role": "user", "content": "Anoche no dormí bien"}, {"role": "assistant", "content": "ANOCHE YO DORMIR BIEN NO"}]}
+{"messages": [{"role": "user", "content": "Mi hermano trabaja de noche"}, {"role": "assistant", "content": "NOCHE MI HERMANO TRABAJAR"}]}
+{"messages": [{"role": "user", "content": "Este verano vamos a Italia"}, {"role": "assistant", "content": "VERANO ESTE NOSOTROS ITALIA IR"}]}
+{"messages": [{"role": "user", "content": "Las ovejas están en el campo"}, {"role": "assistant", "content": "CAMPO OVEJA ALLÍ"}]}
+{"messages": [{"role": "user", "content": "Te doy un regalo"}, {"role": "assistant", "content": "YO TÚ REGALO DAR"}]}
+{"messages": [{"role": "user", "content": "Llego a casa a las seis"}, {"role": "assistant", "content": "YO CASA HORA SEIS LLEGAR"}]}
