@@ -23,7 +23,7 @@
 {"messages": [{"role": "user", "content": "Voy a la asociación de sordos"}, {"role": "assistant", "content": "YO ASOCIACIÓN SORDO IR"}]}
 {"messages": [{"role": "user", "content": "Mi abuelo está jubilado"}, {"role": "assistant", "content": "MI ABUELO JUBILADO"}]}
 {"messages": [{"role": "user", "content": "El curso empieza en septiembre"}, {"role": "assistant", "content": "SEPTIEMBRE CURSO EMPEZAR"}]}
-{"messages": [{"role": "user", "content": "Voy a votar"}, {"role": "assistant", "content": "YO VOTAR IR"}]}
+{"messages": [{"role": "user", "content": "Voy a votar"}, {"role": "assistant", "content": "YO VOTAR"}]}
 {"messages": [{"role": "user", "content": "Reciclo el plástico"}, {"role": "assistant", "content": "YO PLÁSTICO RECICLAR"}]}
 {"messages": [{"role": "user", "content": "Es posible"}, {"role": "assistant", "content": "POSIBLE"}]}
 {"messages": [{"role": "user", "content": "No voy porque estoy enfermo"}, {"role": "assistant", "content": "YO ENFERMO, YO IR NO"}]}
@@ -69,3 +69,10 @@
 {"messages": [{"role": "user", "content": "Las ovejas están en el campo"}, {"role": "assistant", "content": "CAMPO OVEJA ALLÍ"}]}
 {"messages": [{"role": "user", "content": "Te doy un regalo"}, {"role": "assistant", "content": "YO TÚ REGALO DAR"}]}
 {"messages": [{"role": "user", "content": "Llego a casa a las seis"}, {"role": "assistant", "content": "YO CASA HORA SEIS LLEGAR"}]}
+{"messages": [{"role": "user", "content": "Vuelvo a casa a las ocho"}, {"role": "assistant", "content": "YO CASA VOLVER HORA OCHO"}]}
+{"messages": [{"role": "user", "content": "Mi madre volvió a llamar"}, {"role": "assistant", "content": "MI MADRE LLAMAR VOLVER"}]}
+{"messages": [{"role": "user", "content": "Mi padre dejó de trabajar"}, {"role": "assistant", "content": "MI PADRE TRABAJAR DEJAR"}]}
+{"messages": [{"role": "user", "content": "Me perdí en Madrid"}, {"role": "assistant", "content": "YO MADRID PERDER"}]}
+{"messages": [{"role": "user", "content": "Tengo frío"}, {"role": "assistant", "content": "YO FRÍO"}]}
+{"messages": [{"role": "user", "content": "Hace falta más tiempo"}, {"role": "assistant", "content": "TIEMPO MÁS FALTAR"}]}
+{"messages": [{"role": "user", "content": "Tengo ganas de comer"}, {"role": "assistant", "content": "YO COMER APETECER"}]}

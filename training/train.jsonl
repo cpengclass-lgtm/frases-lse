@@ -199,8 +199,8 @@
 {"messages": [{"role": "user", "content": "Tengo mucha ilusión por el viaje"}, {"role": "assistant", "content": "YO VIAJE ILUSIÓN MUCHO"}]}
 {"messages": [{"role": "user", "content": "Mi hijo tiene miedo de los perros"}, {"role": "assistant", "content": "MI HIJO PERRO MIEDO"}]}
 {"messages": [{"role": "user", "content": "Tengo confianza en ti"}, {"role": "assistant", "content": "YO TÚ CONFIANZA"}]}
-{"messages": [{"role": "user", "content": "Echo de menos a mi familia"}, {"role": "assistant", "content": "YO MI FAMILIA ECHAR-DE-MENOS"}]}
-{"messages": [{"role": "user", "content": "Te echo de menos"}, {"role": "assistant", "content": "YO TÚ ECHAR-DE-MENOS"}]}
+{"messages": [{"role": "user", "content": "Echo de menos a mi familia"}, {"role": "assistant", "content": "YO MI FAMILIA AÑORAR"}]}
+{"messages": [{"role": "user", "content": "Te echo de menos"}, {"role": "assistant", "content": "YO TÚ AÑORAR"}]}
 {"messages": [{"role": "user", "content": "Me despierto a las seis"}, {"role": "assistant", "content": "YO HORA SEIS DESPERTARSE"}]}
 {"messages": [{"role": "user", "content": "Por la mañana me ducho"}, {"role": "assistant", "content": "MAÑANA YO DUCHARSE"}]}
 {"messages": [{"role": "user", "content": "Me visto rápido"}, {"role": "assistant", "content": "YO VESTIRSE RÁPIDO"}]}
@@ -546,7 +546,7 @@
 {"messages": [{"role": "user", "content": "Tengo cuarenta años"}, {"role": "assistant", "content": "YO AÑO CUARENTA"}]}
 {"messages": [{"role": "user", "content": "Mi abuela murió el año pasado"}, {"role": "assistant", "content": "AÑO PASADO MI ABUELA MORIR"}]}
 {"messages": [{"role": "user", "content": "Estoy embarazada"}, {"role": "assistant", "content": "YO EMBARAZADA"}]}
-{"messages": [{"role": "user", "content": "Vamos a tener un bebé"}, {"role": "assistant", "content": "NOSOTROS BEBÉ TENER FUTURO"}]}
+{"messages": [{"role": "user", "content": "Vamos a tener un bebé"}, {"role": "assistant", "content": "NOSOTROS BEBÉ TENER"}]}
 {"messages": [{"role": "user", "content": "Mi hermana tiene novio"}, {"role": "assistant", "content": "MI HERMANA NOVIO TENER"}]}
 {"messages": [{"role": "user", "content": "Me caso el año que viene"}, {"role": "assistant", "content": "AÑO PRÓXIMO YO CASARSE"}]}
 {"messages": [{"role": "user", "content": "Quiero mucho a mi familia"}, {"role": "assistant", "content": "YO MI FAMILIA QUERER MUCHO"}]}
@@ -678,7 +678,7 @@
 {"messages": [{"role": "user", "content": "Mi padre trabaja en un banco"}, {"role": "assistant", "content": "MI PADRE BANCO TRABAJAR"}]}
 {"messages": [{"role": "user", "content": "El sábado juego al fútbol con mi hijo"}, {"role": "assistant", "content": "SÁBADO YO MI HIJO CON FÚTBOL JUGAR"}]}
 {"messages": [{"role": "user", "content": "Me encanta el cine"}, {"role": "assistant", "content": "YO CINE GUSTAR MUCHO"}]}
-{"messages": [{"role": "user", "content": "Vamos a bailar"}, {"role": "assistant", "content": "NOSOTROS BAILAR IR"}]}
+{"messages": [{"role": "user", "content": "Vamos a bailar"}, {"role": "assistant", "content": "NOSOTROS BAILAR"}]}
 {"messages": [{"role": "user", "content": "Mi hermana toca la guitarra"}, {"role": "assistant", "content": "MI HERMANA GUITARRA TOCAR"}]}
 {"messages": [{"role": "user", "content": "Mi abuelo lee el periódico"}, {"role": "assistant", "content": "MI ABUELO PERIÓDICO LEER"}]}
 {"messages": [{"role": "user", "content": "Veo el fútbol en la televisión"}, {"role": "assistant", "content": "YO TELEVISIÓN FÚTBOL VER"}]}
@@ -733,3 +733,54 @@
 {"messages": [{"role": "user", "content": "Me quedo en casa"}, {"role": "assistant", "content": "YO CASA QUEDARSE"}]}
 {"messages": [{"role": "user", "content": "Vuelvo mañana"}, {"role": "assistant", "content": "MAÑANA YO VOLVER"}]}
 {"messages": [{"role": "user", "content": "Mi hermano vuelve de Londres el lunes"}, {"role": "assistant", "content": "LUNES MI HERMANO LONDRES VOLVER"}]}
+{"messages": [{"role": "user", "content": "Echo de menos a mi madre"}, {"role": "assistant", "content": "YO MI MADRE AÑORAR"}]}
+{"messages": [{"role": "user", "content": "Te echo mucho de menos"}, {"role": "assistant", "content": "YO TÚ AÑORAR MUCHO"}]}
+{"messages": [{"role": "user", "content": "Mi hermana echa de menos Sevilla"}, {"role": "assistant", "content": "MI HERMANA SEVILLA AÑORAR"}]}
+{"messages": [{"role": "user", "content": "¿Me echas de menos?"}, {"role": "assistant", "content": "TÚ YO AÑORAR"}]}
+{"messages": [{"role": "user", "content": "Me di cuenta del error"}, {"role": "assistant", "content": "YO ERROR DARSE-CUENTA"}]}
+{"messages": [{"role": "user", "content": "¿Te has dado cuenta?"}, {"role": "assistant", "content": "TÚ DARSE-CUENTA"}]}
+{"messages": [{"role": "user", "content": "Mi padre no se dio cuenta"}, {"role": "assistant", "content": "MI PADRE DARSE-CUENTA NO"}]}
+{"messages": [{"role": "user", "content": "Quedo con Ana mañana"}, {"role": "assistant", "content": "MAÑANA YO ANA QUEDAR"}]}
+{"messages": [{"role": "user", "content": "¿Quedamos con tus amigos el sábado?"}, {"role": "assistant", "content": "SÁBADO NOSOTROS TU AMIGO QUEDAR"}]}
+{"messages": [{"role": "user", "content": "Quedamos en vernos el lunes"}, {"role": "assistant", "content": "LUNES NOSOTROS VER QUEDAR"}]}
+{"messages": [{"role": "user", "content": "Hoy me quedo en casa"}, {"role": "assistant", "content": "HOY YO CASA QUEDAR"}]}
+{"messages": [{"role": "user", "content": "Me acuerdo de mi abuelo"}, {"role": "assistant", "content": "YO MI ABUELO ACORDAR"}]}
+{"messages": [{"role": "user", "content": "¿Te acuerdas de mí?"}, {"role": "assistant", "content": "TÚ YO ACORDAR"}]}
+{"messages": [{"role": "user", "content": "No me acuerdo de su nombre"}, {"role": "assistant", "content": "YO SU NOMBRE ACORDAR NO"}]}
+{"messages": [{"role": "user", "content": "Mañana vuelvo a Madrid"}, {"role": "assistant", "content": "MAÑANA YO MADRID VOLVER"}]}
+{"messages": [{"role": "user", "content": "Vuelvo a leer el libro"}, {"role": "assistant", "content": "YO LIBRO LEER VOLVER"}]}
+{"messages": [{"role": "user", "content": "Dejé de fumar"}, {"role": "assistant", "content": "YO FUMAR DEJAR"}]}
+{"messages": [{"role": "user", "content": "Empiezo a trabajar mañana"}, {"role": "assistant", "content": "MAÑANA YO TRABAJAR EMPEZAR"}]}
+{"messages": [{"role": "user", "content": "El niño se puso a llorar"}, {"role": "assistant", "content": "NIÑO LLORAR EMPEZAR"}]}
+{"messages": [{"role": "user", "content": "Sigo estudiando lengua de signos"}, {"role": "assistant", "content": "YO LENGUA-DE-SIGNOS ESTUDIAR SEGUIR"}]}
+{"messages": [{"role": "user", "content": "Mi hermana sigue viviendo en Madrid"}, {"role": "assistant", "content": "MI HERMANA MADRID VIVIR SEGUIR"}]}
+{"messages": [{"role": "user", "content": "Suelo cenar en casa"}, {"role": "assistant", "content": "YO CASA CENAR SOLER"}]}
+{"messages": [{"role": "user", "content": "Mi abuela suele leer por la noche"}, {"role": "assistant", "content": "NOCHE MI ABUELA LEER SOLER"}]}
+{"messages": [{"role": "user", "content": "Terminé de leer el libro"}, {"role": "assistant", "content": "YO LIBRO LEER TERMINAR"}]}
+{"messages": [{"role": "user", "content": "No puedo más"}, {"role": "assistant", "content": "YO NO-PODER-MÁS"}]}
+{"messages": [{"role": "user", "content": "¿Qué quiere decir esta palabra?"}, {"role": "assistant", "content": "PALABRA QUERER-DECIR QUÉ"}]}
+{"messages": [{"role": "user", "content": "Me da igual"}, {"role": "assistant", "content": "DAR-IGUAL"}]}
+{"messages": [{"role": "user", "content": "A mi hermano le da igual"}, {"role": "assistant", "content": "MI HERMANO DAR-IGUAL"}]}
+{"messages": [{"role": "user", "content": "Lo pasamos bien en la fiesta"}, {"role": "assistant", "content": "NOSOTROS FIESTA PASARLO-BIEN"}]}
+{"messages": [{"role": "user", "content": "Me lavo las manos"}, {"role": "assistant", "content": "YO LAVARSE-LAS-MANOS"}]}
+{"messages": [{"role": "user", "content": "Los niños se lavan los dientes"}, {"role": "assistant", "content": "NIÑO LAVARSE-LOS-DIENTES"}]}
+{"messages": [{"role": "user", "content": "Me encuentro mal"}, {"role": "assistant", "content": "YO MAL ENCONTRAR"}]}
+{"messages": [{"role": "user", "content": "Me parece bien"}, {"role": "assistant", "content": "BIEN PARECER"}]}
+{"messages": [{"role": "user", "content": "Mi novio me echa una mano"}, {"role": "assistant", "content": "MI NOVIO TENDER-UNA-MANO"}]}
+{"messages": [{"role": "user", "content": "Me pongo nervioso"}, {"role": "assistant", "content": "YO NERVIOSO"}]}
+{"messages": [{"role": "user", "content": "Mi madre se pone triste"}, {"role": "assistant", "content": "MI MADRE TRISTE"}]}
+{"messages": [{"role": "user", "content": "Tengo sueño"}, {"role": "assistant", "content": "YO SUEÑO"}]}
+{"messages": [{"role": "user", "content": "Acabo de comer"}, {"role": "assistant", "content": "YO COMER YA"}]}
+{"messages": [{"role": "user", "content": "Mi madre acaba de llegar"}, {"role": "assistant", "content": "MI MADRE LLEGAR YA"}]}
+{"messages": [{"role": "user", "content": "Acabamos de ver la película"}, {"role": "assistant", "content": "NOSOTROS PELÍCULA VER YA"}]}
+{"messages": [{"role": "user", "content": "Voy a comer"}, {"role": "assistant", "content": "YO COMER"}]}
+{"messages": [{"role": "user", "content": "Mañana voy a estudiar"}, {"role": "assistant", "content": "MAÑANA YO ESTUDIAR"}]}
+{"messages": [{"role": "user", "content": "¿Vas a venir a la fiesta?"}, {"role": "assistant", "content": "TÚ FIESTA VENIR"}]}
+{"messages": [{"role": "user", "content": "Hay que estudiar"}, {"role": "assistant", "content": "ESTUDIAR NECESITAR"}]}
+{"messages": [{"role": "user", "content": "Hay que comprar pan"}, {"role": "assistant", "content": "PAN COMPRAR NECESITAR"}]}
+{"messages": [{"role": "user", "content": "Hace falta dinero"}, {"role": "assistant", "content": "DINERO FALTAR"}]}
+{"messages": [{"role": "user", "content": "Tengo ganas de verte"}, {"role": "assistant", "content": "YO TÚ VER APETECER"}]}
+{"messages": [{"role": "user", "content": "Mi jefe me cae mal"}, {"role": "assistant", "content": "MI JEFE YO NO-GUSTAR"}]}
+{"messages": [{"role": "user", "content": "Tu hermana me cae bien"}, {"role": "assistant", "content": "TU HERMANA YO GUSTAR"}]}
+{"messages": [{"role": "user", "content": "Me llevo bien con mi hermano"}, {"role": "assistant", "content": "YO MI HERMANO BIEN"}]}
+{"messages": [{"role": "user", "content": "Mi hermana y yo nos llevamos mal"}, {"role": "assistant", "content": "MI HERMANA YO MAL"}]}
