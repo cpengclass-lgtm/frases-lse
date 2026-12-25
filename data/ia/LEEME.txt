@@ -1,0 +1,13 @@
+IA pequeña de Frases en LSE (beta)
+
+Archivos model.litertlm.* : partes de un modelo derivado de Gemma 3 270M (instrucciones),
+de Google. ARCHIVOS MODIFICADOS: el modelo original se ha reentrenado con unas 800 frases
+de español con su glosa en LSE (carpeta training/ del repositorio), y después se ha
+convertido y comprimido a 8 bits para el navegador. La app los une en un solo archivo.
+
+Gemma y este modelo derivado están sujetos a los Términos de uso de Gemma (copia en
+GEMMA_TERMS.txt, y en ai.google.dev/gemma/terms) y a la Política de usos prohibidos de
+Gemma (ai.google.dev/gemma/prohibited_use_policy). Quien use o comparta este modelo debe
+cumplir las restricciones de uso de la sección 3.2 de esos términos.
+
+Gemma is provided under and subject to the Gemma Terms of Use found at ai.google.dev/gemma/terms
