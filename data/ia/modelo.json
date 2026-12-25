@@ -1,0 +1,22 @@
+{
+ "model": "gemma-3-270m-it + LSE (beta)",
+ "sha256": "d1de5e0255ba4340614a1d6c15d9183dd773aa1098a0a94c70b8b6a97252b385",
+ "parts": [
+  {
+   "name": "model.litertlm.000",
+   "bytes": 95000000
+  },
+  {
+   "name": "model.litertlm.001",
+   "bytes": 95000000
+  },
+  {
+   "name": "model.litertlm.002",
+   "bytes": 95000000
+  },
+  {
+   "name": "model.litertlm.003",
+   "bytes": 8093376
+  }
+ ]
+}

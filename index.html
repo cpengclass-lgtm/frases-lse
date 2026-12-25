@@ -707,13 +707,15 @@ async function aiTranslate(es){
 // ---------- On-phone AI: Gemma 4 E2B in the browser (LiteRT-LM, WebGPU) ----------
 // Optional 2.3 GB download, cached by the browser; works offline afterwards. The rules still run first:
 // a sentence that matches a saved native-signer example keeps that example, and the rules' sign ids are reused.
-const GM_BETA_DEFAULT='';
+const GM_BETA_DEFAULT='app';
 const GM_VER='0.21.0',GM_BASE='https://cdn.jsdelivr.net/npm/@litert-lm/core@'+GM_VER;
 const GM_LIB=GM_BASE+'/+esm',GM_CACHE_LIB=GM_BASE+'/dist/model_cache/index.js/+esm';
-// Beta (separate from the normal app): ?beta=<user>/<repo> loads a small Gemma 3 270M trained on LSE glosses
-// (training/entrenar_modelo_lse.ipynb). It gets only the sentence, as in training: no long instructions or examples.
+// Beta (separate from the normal app): ?beta loads a small Gemma 3 270M trained on LSE glosses (training/),
+// served with the app in parts under 100 MB (data/ia/modelo.json); ?beta=<user>/<repo> loads one from Hugging Face.
+// It gets only the sentence, as in training: no long instructions or examples.
 const GM_BETA=(()=>{const v=new URLSearchParams(location.search).get('beta');return v==null?null:(v.trim()||GM_BETA_DEFAULT)})();
-const GM_MODEL=GM_BETA?'hf://'+GM_BETA+'/model.litertlm':'hf://litert-community/gemma-4-E2B-it-litert-lm';
+const GM_LOCAL=GM_BETA==='app',GM_LOCAL_CACHE='litertlm-lse-pequena-v1';
+const GM_MODEL=GM_LOCAL?null:GM_BETA?'hf://'+GM_BETA+'/model.litertlm':'hf://litert-community/gemma-4-E2B-it-litert-lm';
 const GM_MODEL_RE=GM_BETA?new RegExp(GM_BETA.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'):/gemma-4-E2B/i;
 const GM_SYS=`Eres intérprete de lengua de signos española (LSE). Conviertes una frase en español en una lista de signos (glosas en MAYÚSCULAS) en orden de LSE.
 Orden: TIEMPO, SUJETO, LUGAR, OBJETO, VERBO, NEGACIÓN, PREGUNTA (qué, quién, dónde, cuándo, cómo, cuánto al final).
@@ -749,9 +751,29 @@ const gmGB=n=>(n/1e9).toFixed(1).replace('.',',')+' GB';
 // Chromium has a default model cache; Safari (iPhone) doesn't, so the app makes one with the Cache API.
 async function gmCache(){try{const mc=await import(GM_CACHE_LIB);const d=mc.getDefaultModelCache();if(d)return d;
   if(!gmOwnCache&&typeof mc.createCacheApiModelCache==='function')gmOwnCache=mc.createCacheApiModelCache();return gmOwnCache||null}catch{return null}}
+// The app's own small model: download its parts once into the Cache API, then load it as one Blob.
+async function gmLocalParts(){return (await (await fetch('data/ia/modelo.json',{cache:'no-cache'})).json())}
+async function gmLocalCached(){
+  try{const m=await gmLocalParts(),c=await caches.open(GM_LOCAL_CACHE);
+    for(const p of m.parts)if(!await c.match('data/ia/'+p.name))return false;return true}catch{return false}}
+async function gmLocalBlob(onProgress){
+  const m=await gmLocalParts(),c=await caches.open(GM_LOCAL_CACHE),total=m.parts.reduce((a,p)=>a+p.bytes,0);
+  for(const k of await c.keys())if(!m.parts.some(p=>k.url.endsWith('/data/ia/'+p.name)))await c.delete(k);
+  let done=0;const blobs=[];
+  for(const p of m.parts){
+    const url='data/ia/'+p.name;let r=await c.match(url),src='cache';
+    if(!r){src='network';const net=await fetch(url,{cache:'no-store'});if(!net.ok)throw new Error('No se pudo descargar '+p.name+' ('+net.status+')');
+      const rd=net.body.getReader(),chunks=[];let got=0;
+      for(;;){const {done:d,value}=await rd.read();if(d)break;chunks.push(value);got+=value.length;onProgress&&onProgress({loadedBytes:done+got,totalBytes:total,source:src})}
+      const b=new Blob(chunks);if(b.size!==p.bytes)throw new Error('Descarga incompleta de '+p.name);
+      await c.put(url,new Response(b,{headers:{'Content-Type':'application/octet-stream'}}));r=await c.match(url)}
+    blobs.push(await r.blob());done+=p.bytes;onProgress&&onProgress({loadedBytes:done,totalBytes:total,source:src})}
+  return new Blob(blobs);
+}
 async function gmStatus(){
   if(!('gpu' in navigator))return 'nogpu';
   try{if(!await navigator.gpu.requestAdapter())return 'noadapter'}catch{return 'noadapter'}
+  if(GM_LOCAL)return ('caches' in self)?(await gmLocalCached()?'cached':'ready'):'nocache';
   const c=await gmCache();if(!c)return 'nocache';
   try{return (await c.list()).some(e=>GM_MODEL_RE.test((e.hfRepo||'')+(e.url||'')+e.key))?'cached':'ready'}catch{return 'ready'}
 }
@@ -759,8 +781,11 @@ function gmLoad(onProgress){
   if(gmEngine)return Promise.resolve(gmEngine);
   if(!gmLoading)gmLoading=(async()=>{
     try{await navigator.storage?.persist?.()}catch{}
-    const lib=await import(GM_LIB);await gmCache();
-    gmEngine=await lib.Engine.create({model:GM_MODEL,maxNumTokens:2048,...(gmOwnCache?{modelCache:gmOwnCache}:{}),onModelLoadProgress:p=>onProgress&&onProgress(p)});
+    const lib=await import(GM_LIB);
+    if(GM_LOCAL){const blob=await gmLocalBlob(onProgress);
+      gmEngine=await lib.Engine.create({model:blob,maxNumTokens:512,activationDataType:lib.ActivationDataType?.FLOAT32??0});return gmEngine}
+    await gmCache();
+    gmEngine=await lib.Engine.create({model:GM_MODEL,maxNumTokens:2048,...(GM_BETA?{activationDataType:lib.ActivationDataType?.FLOAT32??0}:{}),...(gmOwnCache?{modelCache:gmOwnCache}:{}),onModelLoadProgress:p=>onProgress&&onProgress(p)});
     return gmEngine;
   })().catch(e=>{gmLoading=null;throw e});
   return gmLoading;
@@ -773,7 +798,7 @@ async function gmInit(){
   if(GM_BETA!=null&&!GM_BETA){$('gmBox').style.display='';$('gmDl').disabled=true;$('gmSt').textContent='Beta: falta el nombre del modelo en la dirección (?beta=usuario/modelo).';return}
   if(GM_BETA){document.querySelector('header h1').insertAdjacentHTML('beforeend',' <small style="font-size:.5em;background:#fff;color:#0f6b55;border-radius:6px;padding:2px 8px;vertical-align:middle">BETA</small>');
     document.querySelector('#gmBox h3').textContent='IA pequeña en el móvil (beta)';
-    document.querySelector('#gmBox p').textContent='Versión de prueba: una IA pequeña (Gemma 3 270M) entrenada con frases de LSE. Se descarga una vez (unos 300 MB) y funciona sin internet. Puede equivocarse más que la normal.';
+    document.querySelector('#gmBox p').innerHTML='Versión de prueba: una IA pequeña entrenada con frases de LSE. Se descarga una vez (unos 300 MB) y funciona sin internet. Puede equivocarse más que la normal.<br><small>Modelo derivado de Gemma 3 270M de Google, modificado (reentrenado para LSE). Gemma is provided under and subject to the Gemma Terms of Use found at <a href="data/ia/GEMMA_TERMS.txt" target="_blank">ai.google.dev/gemma/terms</a>. Al usarlo aceptas esos términos y su <a href="https://ai.google.dev/gemma/prohibited_use_policy" target="_blank" rel="noopener">política de usos prohibidos</a>. <a href="data/ia/LEEME.txt" target="_blank">Más información</a>.</small>';
     $('gmDl').textContent='Descargar la IA pequeña (300 MB)'}
   else if(GM_IOS){try{await (await gmCache())?.clear()}catch{}return}
   $('gmBox').style.display='';
@@ -792,7 +817,7 @@ $('gmDl').onclick=async()=>{
 };
 $('gmDel').onclick=async()=>{
   try{if(gmEngine)await gmEngine.close()}catch{}gmEngine=null;gmLoading=null;
-  try{await (await gmCache())?.clear()}catch{}
+  try{if(GM_LOCAL)await caches.delete(GM_LOCAL_CACHE);else await (await gmCache())?.clear()}catch{}
   $('gmWrap').style.display='none';$('gmDel').style.display='none';$('gmDl').style.display='';$('gmDl').disabled=false;$('gmSt').textContent='IA borrada del móvil.';
 };
 function gmTokens(txt){
