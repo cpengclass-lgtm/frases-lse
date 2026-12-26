@@ -76,3 +76,6 @@
 {"messages": [{"role": "user", "content": "Tengo frío"}, {"role": "assistant", "content": "YO FRÍO"}]}
 {"messages": [{"role": "user", "content": "Hace falta más tiempo"}, {"role": "assistant", "content": "TIEMPO MÁS FALTAR"}]}
 {"messages": [{"role": "user", "content": "Tengo ganas de comer"}, {"role": "assistant", "content": "YO COMER APETECER"}]}
+{"messages": [{"role": "user", "content": "Mi padre hizo una mesa de madera"}, {"role": "assistant", "content": "MI PADRE MESA MADERA HACER"}]}
+{"messages": [{"role": "user", "content": "Hacemos una foto"}, {"role": "assistant", "content": "NOSOTROS FOTO"}]}
+{"messages": [{"role": "user", "content": "Hacemos cola en el banco"}, {"role": "assistant", "content": "NOSOTROS BANCO COLA"}]}
