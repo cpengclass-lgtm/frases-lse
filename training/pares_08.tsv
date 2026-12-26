@@ -37,7 +37,7 @@ No estoy cansado	YO CANSADO NO
 No es difícil	DIFÍCIL NO
 Mi coche no es nuevo	MI COCHE NUEVO NO
 Mi casa	MI CASA
-Tu hermana	TU HERMANA
+Tu hermana	TU HERMANO MUJER
 Su padre es médico	SU PADRE MÉDICO
 Nuestra casa es grande	NOSOTROS CASA GRANDE
 El coche de mi padre es blanco	MI PADRE COCHE BLANCO
@@ -47,7 +47,7 @@ Vivo en Madrid	YO MADRID VIVIR
 Mi familia vive en Barcelona	MI FAMILIA BARCELONA VIVIR
 Trabajo en Valencia	YO VALENCIA TRABAJAR
 Voy a Sevilla en tren	YO SEVILLA TREN IR
-Mi amiga vive en Londres	MI AMIGO LONDRES VIVIR
+Mi amiga vive en Londres	MI AMIGO MUJER LONDRES VIVIR
 El libro está encima de la mesa	MESA LIBRO ENCIMA
 El perro está detrás de la puerta	PUERTA PERRO DETRÁS
 La silla está delante de la ventana	VENTANA SILLA DELANTE
@@ -64,13 +64,13 @@ Tengo muchos amigos sordos	YO AMIGO SORDO MUCHO TENER
 Hay pocas personas	PERSONA POCO HABER
 Todos los alumnos aprueban	ALUMNO TODO APROBAR
 Bebo dos vasos de agua	YO AGUA VASO DOS BEBER
-Mi hija come mucha fruta	MI HIJA FRUTA MUCHO COMER
+Mi hija come mucha fruta	MI HIJO MUJER FRUTA MUCHO COMER
 Leo un libro cada semana	SEMANA TODO YO LIBRO LEER
 Juego con mi hijo	YO MI HIJO JUGAR
 Mi padre conduce muy rápido	MI PADRE CONDUCIR RÁPIDO MUCHO
 Corro por la mañana	MAÑANA YO CORRER
-Mi hermana canta muy bien	MI HERMANA CANTAR BIEN MUCHO
-Escribo una carta a mi abuela	YO MI ABUELA CARTA ESCRIBIR
+Mi hermana canta muy bien	MI HERMANO MUJER CANTAR BIEN MUCHO
+Escribo una carta a mi abuela	YO MI ABUELO MUJER CARTA ESCRIBIR
 Pienso en ti	YO TÚ PENSAR
 Creo que tienes razón	YO CREER TÚ RAZÓN TENER
 Sé que es difícil	YO SABER DIFÍCIL
@@ -86,5 +86,5 @@ Mírame cuando signo	YO SIGNAR, TÚ YO MIRAR
 Llámame mañana	MAÑANA TÚ YO LLAMAR
 Me llamo por teléfono con mi madre	YO MI MADRE TELÉFONO LLAMAR
 El niño llama a su perro	NIÑO SU PERRO LLAMAR
-Mi abuela vive en un pueblo pequeño	MI ABUELA PUEBLO PEQUEÑO VIVIR
+Mi abuela vive en un pueblo pequeño	MI ABUELO MUJER PUEBLO PEQUEÑO VIVIR
 El pueblo tiene mucha gente	PUEBLO PERSONA MUCHO HABER

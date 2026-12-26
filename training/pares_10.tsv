@@ -1,7 +1,7 @@
 # Verbos de varias palabras (2026-12-25): el signo va por el sentido, con signos del DILSE
 Echo de menos a mi madre	YO MI MADRE AÑORAR
 Te echo mucho de menos	YO TÚ AÑORAR MUCHO
-Mi hermana echa de menos Sevilla	MI HERMANA SEVILLA AÑORAR
+Mi hermana echa de menos Sevilla	MI HERMANO MUJER SEVILLA AÑORAR
 ¿Me echas de menos?	TÚ YO AÑORAR
 Me di cuenta del error	YO ERROR DARSE-CUENTA
 ¿Te has dado cuenta?	TÚ DARSE-CUENTA
@@ -22,9 +22,9 @@ Mi padre dejó de trabajar	MI PADRE TRABAJAR DEJAR
 Empiezo a trabajar mañana	MAÑANA YO TRABAJAR EMPEZAR
 El niño se puso a llorar	NIÑO LLORAR EMPEZAR
 Sigo estudiando lengua de signos	YO LENGUA-DE-SIGNOS ESTUDIAR SEGUIR
-Mi hermana sigue viviendo en Madrid	MI HERMANA MADRID VIVIR SEGUIR
+Mi hermana sigue viviendo en Madrid	MI HERMANO MUJER MADRID VIVIR SEGUIR
 Suelo cenar en casa	YO CASA CENAR SOLER
-Mi abuela suele leer por la noche	NOCHE MI ABUELA LEER SOLER
+Mi abuela suele leer por la noche	NOCHE MI ABUELO MUJER LEER SOLER
 Terminé de leer el libro	YO LIBRO LEER TERMINAR
 No puedo más	YO NO-PODER-MÁS
 ¿Qué quiere decir esta palabra?	PALABRA QUERER-DECIR QUÉ
@@ -55,9 +55,9 @@ Hace falta dinero	DINERO FALTAR
 Tengo ganas de comer	YO COMER APETECER
 Tengo ganas de verte	YO TÚ VER APETECER
 Mi jefe me cae mal	MI JEFE YO NO-GUSTAR
-Tu hermana me cae bien	TU HERMANA YO GUSTAR
+Tu hermana me cae bien	TU HERMANO MUJER YO GUSTAR
 Me llevo bien con mi hermano	YO MI HERMANO BIEN
-Mi hermana y yo nos llevamos mal	MI HERMANA YO MAL
+Mi hermana y yo nos llevamos mal	MI HERMANO MUJER YO MAL
 # «hacer» + sustantivo (2026-12-25): HACER (fabricar) solo cuando se fabrica algo
 Mi padre hizo una mesa de madera	MI PADRE MESA MADERA HACER
 Mi madre hace la comida	MI MADRE COCINAR

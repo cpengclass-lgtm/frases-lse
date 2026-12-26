@@ -3,17 +3,17 @@ Hay un vestido en la estación	ESTACIÓN VESTIDO HABER
 ¿Dónde está mi regalo?	MI REGALO DÓNDE
 Mañana tu tío empieza a cantar	MAÑANA TU TÍO CANTAR EMPEZAR
 ¿Quieres descansar?	TÚ DESCANSAR QUERER
-Su tía da clase en el colegio	SU TÍA COLEGIO ENSEÑAR
+Su tía da clase en el colegio	SU TÍO MUJER COLEGIO ENSEÑAR
 Mi profesor tiene ganas de beber	MI PROFESOR BEBER APETECER
 Tengo un perro	YO PERRO TENER
-Mi tía da clase en el colegio	MI TÍA COLEGIO ENSEÑAR
+Mi tía da clase en el colegio	MI TÍO MUJER COLEGIO ENSEÑAR
 Por la noche das clase en la estación	NOCHE TÚ ESTACIÓN ENSEÑAR
 Por la tarde necesito una carne	TARDE YO CARNE NECESITAR
 Tenemos ganas de viajar	NOSOTROS VIAJAR APETECER
 Por la tarde tu madre hace deporte	TARDE TU MADRE DEPORTE
 Tu vecino vive en Inglaterra	TU VECINO INGLATERRA VIVIR
 Visito a su hermano	YO SU HERMANO VISITAR
-A mi novia le gusta salir	MI NOVIA SALIR GUSTAR
+A mi novia le gusta salir	MI NOVIO MUJER SALIR GUSTAR
 El miércoles su vecino no sabe viajar	MIÉRCOLES SU VECINO VIAJAR NO-SABER
 Hoy tu compañero da clase en el cine	HOY TU COMPAÑERO CINE ENSEÑAR
 Hay que correr	CORRER NECESITAR
@@ -22,7 +22,7 @@ Por la noche hacemos los deberes	NOCHE NOSOTROS DEBERES
 ¿Dónde está la universidad?	UNIVERSIDAD DÓNDE
 Si mañana hace sol, no comemos	SI MAÑANA SOL, NOSOTROS COMER NO
 Tengo ganas de conducir	YO CONDUCIR APETECER
-Tu novia va a madrugar	TU NOVIA MADRUGAR
+Tu novia va a madrugar	TU NOVIO MUJER MADRUGAR
 Por la tarde estás en el cine	TARDE TÚ CINE
 Por la tarde doy clase en el ayuntamiento	TARDE YO AYUNTAMIENTO ENSEÑAR
 Vives en Italia	TÚ ITALIA VIVIR
@@ -36,20 +36,20 @@ Tengo ganas de jugar	YO JUGAR APETECER
 Hay que leer	LEER NECESITAR
 Hay un mensaje en la universidad	UNIVERSIDAD MENSAJE HABER
 Tenemos un cerdo	NOSOTROS CERDO TENER
-Su tía no está orgullosa	SU TÍA ORGULLOSO NO
+Su tía no está orgullosa	SU TÍO MUJER ORGULLOSO NO
 Mi vecino vive en Portugal	MI VECINO PORTUGAL VIVIR
 No me gusta leer	YO LEER NO-GUSTAR
 Hoy hay que dormir	HOY DORMIR NECESITAR
 Tu compañero me cae mal	TU COMPAÑERO YO NO-GUSTAR
 El lunes compras zumo	LUNES TÚ ZUMO COMPRAR
-Entiendo a su abuela	YO SU ABUELA ENTENDER
+Entiendo a su abuela	YO SU ABUELO MUJER ENTENDER
 Vivimos en Inglaterra	NOSOTROS INGLATERRA VIVIR
 No puedes madrugar	TÚ MADRUGAR NO-PODER
 Tu profesor da clase en el banco	TU PROFESOR BANCO ENSEÑAR
 El domingo mi profesor está en la cocina	DOMINGO MI PROFESOR COCINA
 Tengo ganas de beber	YO BEBER APETECER
 Hoy no puedo estudiar	HOY YO ESTUDIAR NO-PODER
-Su novia vive en Portugal	SU NOVIA PORTUGAL VIVIR
+Su novia vive en Portugal	SU NOVIO MUJER PORTUGAL VIVIR
 Busco mi cámara	YO MI CÁMARA BUSCAR
 Compramos fruta	NOSOTROS FRUTA COMPRAR
 No me gusta la sopa	YO SOPA NO-GUSTAR
@@ -64,16 +64,16 @@ Por la tarde estás decepcionado	TARDE TÚ DECEPCIONADO
 Tu amigo va a la farmacia	TU AMIGO FARMACIA IR
 Hay que cocinar	COCINAR NECESITAR
 Tu hijo vive en Francia	TU HIJO FRANCIA VIVIR
-Ayer tu hija fue a la playa	AYER TU HIJA PLAYA IR
+Ayer tu hija fue a la playa	AYER TU HIJO MUJER PLAYA IR
 ¿Por qué quieres estudiar?	TÚ ESTUDIAR QUERER POR-QUÉ
-Su novia me cae mal	SU NOVIA YO NO-GUSTAR
+Su novia me cae mal	SU NOVIO MUJER YO NO-GUSTAR
 Hoy das clase en la estación	HOY TÚ ESTACIÓN ENSEÑAR
 Hay un juguete en el hotel	HOTEL JUGUETE HABER
-Tu abuela tiene ganas de madrugar	TU ABUELA MADRUGAR APETECER
+Tu abuela tiene ganas de madrugar	TU ABUELO MUJER MADRUGAR APETECER
 Hago cola	YO COLA
-Ayer tu tía compró cerveza	AYER TU TÍA CERVEZA COMPRAR
+Ayer tu tía compró cerveza	AYER TU TÍO MUJER CERVEZA COMPRAR
 No nos gusta la verdura	NOSOTROS VERDURA NO-GUSTAR
-Su tía vive en Portugal	SU TÍA PORTUGAL VIVIR
+Su tía vive en Portugal	SU TÍO MUJER PORTUGAL VIVIR
 Mañana no quieres salir	MAÑANA TÚ SALIR NO-QUERER
 Estoy sorprendido	YO SORPRENDIDO
 Hay que caminar	CAMINAR NECESITAR
@@ -94,7 +94,7 @@ Acabas de votar	TÚ VOTAR YA
 Mi primo me cae bien	MI PRIMO YO GUSTAR
 Mi hermano es muy alto	MI HERMANO ALTO MUCHO
 Su madre va a la oficina	SU MADRE OFICINA IR
-Por la noche visito a tu hermana	NOCHE YO TU HERMANA VISITAR
+Por la noche visito a tu hermana	NOCHE YO TU HERMANO MUJER VISITAR
 Su cámara es marrón	SU CÁMARA MARRÓN
 Su abuelo está en el colegio	SU ABUELO COLEGIO
 Mañana estás en la asociación	MAÑANA TÚ ASOCIACIÓN
@@ -111,28 +111,28 @@ Mañana su amigo da clase en el colegio	MAÑANA SU AMIGO COLEGIO ENSEÑAR
 Tu tío vive en España	TU TÍO ESPAÑA VIVIR
 Mi abuelo me cae mal	MI ABUELO YO NO-GUSTAR
 Vendo un mensaje	YO MENSAJE VENDER
-Su tía acaba de descansar	SU TÍA DESCANSAR YA
+Su tía acaba de descansar	SU TÍO MUJER DESCANSAR YA
 Por la noche hay que comer	NOCHE COMER NECESITAR
 Por la noche compras una cámara	NOCHE TÚ CÁMARA COMPRAR
-Buscamos a su novia	NOSOTROS SU NOVIA BUSCAR
+Buscamos a su novia	NOSOTROS SU NOVIO MUJER BUSCAR
 El lunes hay que esperar	LUNES ESPERAR NECESITAR
 Mañana vas a nadar	MAÑANA TÚ NADAR
 Su tío me cae bien	SU TÍO YO GUSTAR
 No nos gusta escribir	NOSOTROS ESCRIBIR NO-GUSTAR
-Su hija me cae bien	SU HIJA YO GUSTAR
+Su hija me cae bien	SU HIJO MUJER YO GUSTAR
 Ayer quise café	AYER YO CAFÉ QUERER
 Por la tarde su hermano tiene un paraguas	TARDE SU HERMANO PARAGUAS TENER
 Su vecino no quiere signar	SU VECINO SIGNAR NO-QUERER
-Tu tía tiene un pez	TU TÍA PEZ TENER
+Tu tía tiene un pez	TU TÍO MUJER PEZ TENER
 Mi formulario es gris	MI FORMULARIO GRIS
-Su tía suele estudiar	SU TÍA ESTUDIAR SOLER
+Su tía suele estudiar	SU TÍO MUJER ESTUDIAR SOLER
 Vivimos en Italia	NOSOTROS ITALIA VIVIR
 Ayer compré queso	AYER YO QUESO COMPRAR
-Tu tía me cae bien	TU TÍA YO GUSTAR
+Tu tía me cae bien	TU TÍO MUJER YO GUSTAR
 Voy a viajar	YO VIAJAR
 Vas a aprender	TÚ APRENDER
 Por la noche haces una foto	NOCHE TÚ FOTO
-Mi novia no sabe dormir	MI NOVIA DORMIR NO-SABER
+Mi novia no sabe dormir	MI NOVIO MUJER DORMIR NO-SABER
 ¿Hoy quieres estudiar?	HOY TÚ ESTUDIAR QUERER
 El sábado hay que estudiar	SÁBADO ESTUDIAR NECESITAR
 Tienes una vaca	TÚ VACA TENER
@@ -142,14 +142,14 @@ Su amigo acaba de conducir	SU AMIGO CONDUCIR YA
 ¿Dónde está tu farmacia?	TU FARMACIA DÓNDE
 Mi hijo no quiere descansar	MI HIJO DESCANSAR NO-QUERER
 Su madre acaba de cantar	SU MADRE CANTAR YA
-Tu hermana tiene un gato	TU HERMANA GATO TENER
+Tu hermana tiene un gato	TU HERMANO MUJER GATO TENER
 Acabamos de caminar	NOSOTROS CAMINAR YA
 El sábado tu tío no puede viajar	SÁBADO TU TÍO VIAJAR NO-PODER
 Tu novio tiene un perro	TU NOVIO PERRO TENER
 No nos gusta comer	NOSOTROS COMER NO-GUSTAR
-Mi novia deja de comer	MI NOVIA COMER DEJAR
+Mi novia deja de comer	MI NOVIO MUJER COMER DEJAR
 Hay que estudiar	ESTUDIAR NECESITAR
-Mi novia tiene ganas de trabajar	MI NOVIA TRABAJAR APETECER
+Mi novia tiene ganas de trabajar	MI NOVIO MUJER TRABAJAR APETECER
 ¿Qué quieres leer?	TÚ LEER QUERER QUÉ
 Tu bolso es viejo	TU BOLSO VIEJO
 Su primo tiene un pájaro	SU PRIMO PÁJARO TENER
@@ -157,8 +157,8 @@ Mi primo vive en España	MI PRIMO ESPAÑA VIVIR
 Mi tío tiene un perro	MI TÍO PERRO TENER
 A tu hermano le gusta el arroz	TU HERMANO ARROZ GUSTAR
 Mi vecino me cae bien	MI VECINO YO GUSTAR
-Ayer tu novia quiso galleta	AYER TU NOVIA GALLETA QUERER
-Mañana tu abuela no quiere dormir	MAÑANA TU ABUELA DORMIR NO-QUERER
+Ayer tu novia quiso galleta	AYER TU NOVIO MUJER GALLETA QUERER
+Mañana tu abuela no quiere dormir	MAÑANA TU ABUELO MUJER DORMIR NO-QUERER
 Por la noche su padre no está nervioso	NOCHE SU PADRE NERVIOSO NO
 ¿Hoy quieres caminar?	HOY TÚ CAMINAR QUERER
 Mañana puedo cocinar	MAÑANA YO COCINAR PODER
@@ -167,7 +167,7 @@ Su primo tiene un gato	SU PRIMO GATO TENER
 Vivimos en España	NOSOTROS ESPAÑA VIVIR
 Su vecino da clase en el colegio	SU VECINO COLEGIO ENSEÑAR
 Tu abuelo es muy humilde	TU ABUELO HUMILDE MUCHO
-El lunes tu abuela busca su cámara	LUNES TU ABUELA SU CÁMARA BUSCAR
+El lunes tu abuela busca su cámara	LUNES TU ABUELO MUJER SU CÁMARA BUSCAR
 Tu jefe va a la farmacia	TU JEFE FARMACIA IR
 Tu novio tiene un caballo	TU NOVIO CABALLO TENER
 Su jefe está en la clase	SU JEFE CLASE
@@ -175,7 +175,7 @@ Por la noche tienes un juguete	NOCHE TÚ JUGUETE TENER
 ¿Quieres cantar?	TÚ CANTAR QUERER
 Hoy no estás preocupado	HOY TÚ PREOCUPADO NO
 Tu nevera es vieja	TU NEVERA VIEJO
-Tu tía vive en España	TU TÍA ESPAÑA VIVIR
+Tu tía vive en España	TU TÍO MUJER ESPAÑA VIVIR
 Su compañero no quiere descansar	SU COMPAÑERO DESCANSAR NO-QUERER
 Su amigo está ocupado	SU AMIGO OCUPADO
 Su hermano acaba de caminar	SU HERMANO CAMINAR YA
@@ -185,10 +185,10 @@ Por la tarde tu novio quiere un plato	TARDE TU NOVIO PLATO QUERER
 Su hermano está en el restaurante	SU HERMANO RESTAURANTE
 Hoy estás triste	HOY TÚ TRISTE
 Voy al hotel	YO HOTEL IR
-Mi hija es muy egoísta	MI HIJA EGOÍSTA MUCHO
+Mi hija es muy egoísta	MI HIJO MUJER EGOÍSTA MUCHO
 ¿Mañana quieres escribir?	MAÑANA TÚ ESCRIBIR QUERER
 Nos gusta el agua	NOSOTROS AGUA GUSTAR
-Mi abuela me cae mal	MI ABUELA YO NO-GUSTAR
+Mi abuela me cae mal	MI ABUELO MUJER YO NO-GUSTAR
 Por la tarde hay que llegar	TARDE LLEGAR NECESITAR
 Hay una cuchara en la estación	ESTACIÓN CUCHARA HABER
 Por la noche su abuelo puede descansar	NOCHE SU ABUELO DESCANSAR PODER
@@ -200,8 +200,8 @@ Mi compañero es muy generoso	MI COMPAÑERO GENEROSO MUCHO
 Hoy compramos café	HOY NOSOTROS CAFÉ COMPRAR
 Hoy su hermano tiene un ordenador	HOY SU HERMANO ORDENADOR TENER
 Tienes ganas de llegar	TÚ LLEGAR APETECER
-El miércoles mi novia da clase en el colegio	MIÉRCOLES MI NOVIA COLEGIO ENSEÑAR
-Mañana tu novia va a escribir	MAÑANA TU NOVIA ESCRIBIR
+El miércoles mi novia da clase en el colegio	MIÉRCOLES MI NOVIO MUJER COLEGIO ENSEÑAR
+Mañana tu novia va a escribir	MAÑANA TU NOVIO MUJER ESCRIBIR
 No hay vaca en la reunión	REUNIÓN VACA NO-HABER
 Vivimos en Portugal	NOSOTROS PORTUGAL VIVIR
 Mañana empezamos a esperar	MAÑANA NOSOTROS ESPERAR EMPEZAR
@@ -216,12 +216,12 @@ Me gusta llegar	YO LLEGAR GUSTAR
 Su televisión es barata	SU TELEVISIÓN BARATO
 Compro pescado	YO PESCADO COMPRAR
 El viernes mi padre vuelve a jugar	VIERNES MI PADRE JUGAR VOLVER
-Mi abuela quiere cocinar	MI ABUELA COCINAR QUERER
+Mi abuela quiere cocinar	MI ABUELO MUJER COCINAR QUERER
 ¿Dónde está tu ayuntamiento?	TU AYUNTAMIENTO DÓNDE
 Su hermano empieza a cocinar	SU HERMANO COCINAR EMPEZAR
 ¿Dónde está tu mensaje?	TU MENSAJE DÓNDE
 Vivo en Francia	YO FRANCIA VIVIR
-Tu hermana me cae mal	TU HERMANA YO NO-GUSTAR
+Tu hermana me cae mal	TU HERMANO MUJER YO NO-GUSTAR
 Vas a la cocina	TÚ COCINA IR
 ¿Por la tarde quieres descansar?	TARDE TÚ DESCANSAR QUERER
 Por la tarde no quieres esperar	TARDE TÚ ESPERAR NO-QUERER
@@ -246,21 +246,21 @@ Mi compañero busca tu cama	MI COMPAÑERO TU CAMA BUSCAR
 Por la noche compramos un pantalón	NOCHE NOSOTROS PANTALÓN COMPRAR
 Tu hijo me cae bien	TU HIJO YO GUSTAR
 ¿Dónde está el mensaje?	MENSAJE DÓNDE
-Mi abuela da clase en el colegio	MI ABUELA COLEGIO ENSEÑAR
+Mi abuela da clase en el colegio	MI ABUELO MUJER COLEGIO ENSEÑAR
 Tu abuelo no puede trabajar	TU ABUELO TRABAJAR NO-PODER
 Tienes un ratón	TÚ RATÓN TENER
-Hoy su tía da clase en el colegio	HOY SU TÍA COLEGIO ENSEÑAR
+Hoy su tía da clase en el colegio	HOY SU TÍO MUJER COLEGIO ENSEÑAR
 Comemos pescado	NOSOTROS PESCADO COMER
 Puedes bailar	TÚ BAILAR PODER
 Mi novio está decepcionado	MI NOVIO DECEPCIONADO
 ¿Por la noche quieres dormir?	NOCHE TÚ DORMIR QUERER
-Tu tía pierde su abrigo	TU TÍA SU ABRIGO PERDER
+Tu tía pierde su abrigo	TU TÍO MUJER SU ABRIGO PERDER
 Tu primo no vende una cuchara	TU PRIMO CUCHARA VENDER NO
 Su primo come una manzana	SU PRIMO MANZANA COMER
 ¿Qué quieres comprar?	TÚ COMPRAR QUERER QUÉ
 Hoy estás nervioso	HOY TÚ NERVIOSO
 Tu novio me cae bien	TU NOVIO YO GUSTAR
-Por la noche su abuela da clase en el colegio	NOCHE SU ABUELA COLEGIO ENSEÑAR
+Por la noche su abuela da clase en el colegio	NOCHE SU ABUELO MUJER COLEGIO ENSEÑAR
 Hoy su amigo hace una foto	HOY SU AMIGO FOTO
 ¿Cuándo vas a cantar?	TÚ CANTAR CUÁNDO
 Hoy estoy aburrido	HOY YO ABURRIDO
@@ -268,13 +268,13 @@ Haces la comida	TÚ COCINAR
 El martes tienes que descansar	MARTES TÚ DESCANSAR DEBER
 ¿Por qué quieres llegar?	TÚ LLEGAR QUERER POR-QUÉ
 Por la noche compras un billete	NOCHE TÚ BILLETE COMPRAR
-Su tía suele llorar	SU TÍA LLORAR SOLER
+Su tía suele llorar	SU TÍO MUJER LLORAR SOLER
 Acabas de jugar	TÚ JUGAR YA
-Su tía acaba de cocinar	SU TÍA COCINAR YA
-Mi tía tiene ganas de cocinar	MI TÍA COCINAR APETECER
+Su tía acaba de cocinar	SU TÍO MUJER COCINAR YA
+Mi tía tiene ganas de cocinar	MI TÍO MUJER COCINAR APETECER
 Tienes ganas de cantar	TÚ CANTAR APETECER
 Tu cama es roja	TU CAMA ROJO
-Su hermana vive en España	SU HERMANA ESPAÑA VIVIR
+Su hermana vive en España	SU HERMANO MUJER ESPAÑA VIVIR
 Llamo a tu padre	YO TU PADRE LLAMAR
 Tu hijo acaba de signar	TU HIJO SIGNAR YA
 Por la tarde tu profesor va al ayuntamiento	TARDE TU PROFESOR AYUNTAMIENTO IR
@@ -282,7 +282,7 @@ Por la tarde no estoy enfermo	TARDE YO ENFERMO NO
 ¿Dónde está tu teléfono?	TU TELÉFONO DÓNDE
 Si mañana hace frío, no conducimos	SI MAÑANA FRÍO, NOSOTROS CONDUCIR NO
 Su cama es roja	SU CAMA ROJO
-A su tía le gusta la cerveza	SU TÍA CERVEZA GUSTAR
+A su tía le gusta la cerveza	SU TÍO MUJER CERVEZA GUSTAR
 Mi hijo me cae bien	MI HIJO YO GUSTAR
 Hay una camisa en la montaña	MONTAÑA CAMISA HABER
 Usamos un juguete	NOSOTROS JUGUETE USAR
@@ -301,7 +301,7 @@ Si mañana hace calor, no nadamos	SI MAÑANA CALOR, NOSOTROS NADAR NO
 Su madre da clase en el colegio	SU MADRE COLEGIO ENSEÑAR
 No me gusta el zumo	YO ZUMO NO-GUSTAR
 Tienes un conejo	TÚ CONEJO TENER
-El jueves visitas a tu abuela	JUEVES TÚ TU ABUELA VISITAR
+El jueves visitas a tu abuela	JUEVES TÚ TU ABUELO MUJER VISITAR
 ¿Quién va a beber?	BEBER QUIÉN
 Tu vecino tiene ganas de trabajar	TU VECINO TRABAJAR APETECER
 No te gusta el plátano	TÚ PLÁTANO NO-GUSTAR
@@ -315,21 +315,21 @@ Hoy tu vecino da clase en el restaurante	HOY TU VECINO RESTAURANTE ENSEÑAR
 Mi tío vive en Portugal	MI TÍO PORTUGAL VIVIR
 ¿Cuándo vas a llegar?	TÚ LLEGAR CUÁNDO
 Su primo está sorprendido	SU PRIMO SORPRENDIDO
-Mi hermana me cae mal	MI HERMANA YO NO-GUSTAR
+Mi hermana me cae mal	MI HERMANO MUJER YO NO-GUSTAR
 Hoy tu tío va a la estación	HOY TU TÍO ESTACIÓN IR
 Hoy compro café	HOY YO CAFÉ COMPRAR
 Damos clase en el banco	NOSOTROS BANCO ENSEÑAR
 Tenemos un caballo	NOSOTROS CABALLO TENER
 Tienes un gato	TÚ GATO TENER
 ¿Quieres escribir?	TÚ ESCRIBIR QUERER
-Ayer tu abuela fue al colegio	AYER TU ABUELA COLEGIO IR
+Ayer tu abuela fue al colegio	AYER TU ABUELO MUJER COLEGIO IR
 El lunes vas a madrugar	LUNES TÚ MADRUGAR
 Por la tarde mi profesor no sabe cantar	TARDE MI PROFESOR CANTAR NO-SABER
 Mañana mi hijo no usa una llave	MAÑANA MI HIJO LLAVE USAR NO
-Mañana mi hermana está en el ayuntamiento	MAÑANA MI HERMANA AYUNTAMIENTO
-Por la noche buscas a tu hermana	NOCHE TÚ TU HERMANA BUSCAR
+Mañana mi hermana está en el ayuntamiento	MAÑANA MI HERMANO MUJER AYUNTAMIENTO
+Por la noche buscas a tu hermana	NOCHE TÚ TU HERMANO MUJER BUSCAR
 Acabo de comer	YO COMER YA
-Invito a tu tía	YO TU TÍA INVITAR
+Invito a tu tía	YO TU TÍO MUJER INVITAR
 Por la noche hay que viajar	NOCHE VIAJAR NECESITAR
 No hay contrato en la asociación	ASOCIACIÓN CONTRATO NO-HABER
 ¿Quieres nadar?	TÚ NADAR QUERER
@@ -361,13 +361,13 @@ No hay mesa en el trabajo	TRABAJO MESA NO-HABER
 Tu libro es verde	TU LIBRO VERDE
 Si mañana llueve, no bebemos	SI MAÑANA LLOVER, NOSOTROS BEBER NO
 Tu padre es muy oyente	TU PADRE OYENTE MUCHO
-Mañana mi hija da clase en el colegio	MAÑANA MI HIJA COLEGIO ENSEÑAR
-Esta noche tu abuela va a aprender	NOCHE TU ABUELA APRENDER
+Mañana mi hija da clase en el colegio	MAÑANA MI HIJO MUJER COLEGIO ENSEÑAR
+Esta noche tu abuela va a aprender	NOCHE TU ABUELO MUJER APRENDER
 Tu jefe es muy generoso	TU JEFE GENEROSO MUCHO
 Tu primo no quiere correr	TU PRIMO CORRER NO-QUERER
 No te gusta el helado	TÚ HELADO NO-GUSTAR
 ¿Dónde está tu paraguas?	TU PARAGUAS DÓNDE
-Mi novia va al trabajo	MI NOVIA TRABAJO IR
+Mi novia va al trabajo	MI NOVIO MUJER TRABAJO IR
 Hay un gorro en el hospital	HOSPITAL GORRO HABER
 ¿Dónde vas a madrugar?	TÚ MADRUGAR DÓNDE
 El lunes mi compañero está en el hospital	LUNES MI COMPAÑERO HOSPITAL
@@ -385,7 +385,7 @@ Su padre sigue descansando	SU PADRE DESCANSAR SEGUIR
 Tu teléfono es marrón	TU TELÉFONO MARRÓN
 Por la tarde mi tío vuelve a aprender	TARDE MI TÍO APRENDER VOLVER
 Si mañana hace frío, no jugamos	SI MAÑANA FRÍO, NOSOTROS JUGAR NO
-Invitas a su tía	TÚ SU TÍA INVITAR
+Invitas a su tía	TÚ SU TÍO MUJER INVITAR
 ¿El sábado quieres aprender?	SÁBADO TÚ APRENDER QUERER
 Su hermano necesita una carne	SU HERMANO CARNE NECESITAR
 Mi vecino me cae mal	MI VECINO YO NO-GUSTAR
@@ -395,7 +395,7 @@ Estás en el trabajo	TÚ TRABAJO
 Su hermano tiene un caballo	SU HERMANO CABALLO TENER
 ¿Dónde está mi teléfono?	MI TELÉFONO DÓNDE
 Espero a tu hijo	YO TU HIJO ESPERAR
-Su hermana vive en Inglaterra	SU HERMANA INGLATERRA VIVIR
+Su hermana vive en Inglaterra	SU HERMANO MUJER INGLATERRA VIVIR
 Solemos caminar	NOSOTROS CAMINAR SOLER
 Mi novio es muy humilde	MI NOVIO HUMILDE MUCHO
 Por la tarde mi hijo tiene que aprender	TARDE MI HIJO APRENDER DEBER
@@ -407,7 +407,7 @@ Mañana su primo no quiere estudiar	MAÑANA SU PRIMO ESTUDIAR NO-QUERER
 Su primo me cae bien	SU PRIMO YO GUSTAR
 Mi amigo tiene que descansar	MI AMIGO DESCANSAR DEBER
 Hay una mesa en casa	CASA MESA HABER
-Su hermana da clase en el colegio	SU HERMANA COLEGIO ENSEÑAR
+Su hermana da clase en el colegio	SU HERMANO MUJER COLEGIO ENSEÑAR
 Tu primo necesita queso	TU PRIMO QUESO NECESITAR
 Mi llave es amarilla	MI LLAVE AMARILLO
 Su hijo tiene ganas de leer	SU HIJO LEER APETECER
@@ -426,12 +426,12 @@ No estás enfermo	TÚ ENFERMO NO
 Mi audífono es caro	MI AUDÍFONO CARO
 Hay un paraguas en el cine	CINE PARAGUAS HABER
 Nos gusta el queso	NOSOTROS QUESO GUSTAR
-Mi hija tiene ganas de llorar	MI HIJA LLORAR APETECER
-Mañana su tía está en la universidad	MAÑANA SU TÍA UNIVERSIDAD
+Mi hija tiene ganas de llorar	MI HIJO MUJER LLORAR APETECER
+Mañana su tía está en la universidad	MAÑANA SU TÍO MUJER UNIVERSIDAD
 Te gusta leer	TÚ LEER GUSTAR
 Mañana su compañero está nervioso	MAÑANA SU COMPAÑERO NERVIOSO
 Por la noche su profesor bebe zumo	NOCHE SU PROFESOR ZUMO BEBER
-Tu abuela bebe café	TU ABUELA CAFÉ BEBER
+Tu abuela bebe café	TU ABUELO MUJER CAFÉ BEBER
 Mañana su jefe va a salir	MAÑANA SU JEFE SALIR
 Mi padre suele leer	MI PADRE LEER SOLER
 Mi abuelo hace la cama	MI ABUELO CAMA PREPARAR
@@ -443,20 +443,20 @@ Mañana mi padre tiene que conducir	MAÑANA MI PADRE CONDUCIR DEBER
 Por la noche doy clase en el hotel	NOCHE YO HOTEL ENSEÑAR
 ¿Quieres signar?	TÚ SIGNAR QUERER
 Por la noche su jefe está triste	NOCHE SU JEFE TRISTE
-Tu novia me cae mal	TU NOVIA YO NO-GUSTAR
+Tu novia me cae mal	TU NOVIO MUJER YO NO-GUSTAR
 Esta noche voy a bailar	NOCHE YO BAILAR
 ¿Dónde está la televisión?	TELEVISIÓN DÓNDE
 Vas a trabajar	TÚ TRABAJAR
 El lunes vamos a conducir	LUNES NOSOTROS CONDUCIR
 Mi madre me cae bien	MI MADRE YO GUSTAR
-Mi novia necesita plátano	MI NOVIA PLÁTANO NECESITAR
+Mi novia necesita plátano	MI NOVIO MUJER PLÁTANO NECESITAR
 A mi abuelo le gusta el huevo	MI ABUELO HUEVO GUSTAR
 Hay un abrigo en la reunión	REUNIÓN ABRIGO HABER
-Mi hija no sabe trabajar	MI HIJA TRABAJAR NO-SABER
-El viernes su hija no quiere trabajar	VIERNES SU HIJA TRABAJAR NO-QUERER
+Mi hija no sabe trabajar	MI HIJO MUJER TRABAJAR NO-SABER
+El viernes su hija no quiere trabajar	VIERNES SU HIJO MUJER TRABAJAR NO-QUERER
 Mi madre da clase en la farmacia	MI MADRE FARMACIA ENSEÑAR
 Tu primo acaba de votar	TU PRIMO VOTAR YA
-Su hermana es muy generosa	SU HERMANA GENEROSO MUCHO
+Su hermana es muy generosa	SU HERMANO MUJER GENEROSO MUCHO
 Podemos cocinar	NOSOTROS COCINAR PODER
 Mi amigo está en casa	MI AMIGO CASA
 Hoy mi primo puede leer	HOY MI PRIMO LEER PODER
@@ -470,7 +470,7 @@ Por la noche tenemos que esperar	NOCHE NOSOTROS ESPERAR DEBER
 No nos gusta el té	NOSOTROS TÉ NO-GUSTAR
 ¿Quieres bailar?	TÚ BAILAR QUERER
 Haces los deberes	TÚ DEBERES
-El lunes entiendo a mi hija	LUNES YO MI HIJA ENTENDER
+El lunes entiendo a mi hija	LUNES YO MI HIJO MUJER ENTENDER
 Su tío quiere plátano	SU TÍO PLÁTANO QUERER
 ¿Por la tarde quieres leer?	TARDE TÚ LEER QUERER
 Mi tío me cae bien	MI TÍO YO GUSTAR
@@ -490,12 +490,12 @@ Tu primo está en el trabajo	TU PRIMO TRABAJO
 Vives en Portugal	TÚ PORTUGAL VIVIR
 Mi jefe no sabe cocinar	MI JEFE COCINAR NO-SABER
 Por la tarde mi padre hace la cama	TARDE MI PADRE CAMA PREPARAR
-El sábado su abuela hace deporte	SÁBADO SU ABUELA DEPORTE
+El sábado su abuela hace deporte	SÁBADO SU ABUELO MUJER DEPORTE
 Compras una televisión	TÚ TELEVISIÓN COMPRAR
 Si mañana hace calor, no escribimos	SI MAÑANA CALOR, NOSOTROS ESCRIBIR NO
 Su compañero me cae mal	SU COMPAÑERO YO NO-GUSTAR
 Por la tarde su jefe compra un ordenador	TARDE SU JEFE ORDENADOR COMPRAR
-Hoy tu hija está enfadada	HOY TU HIJA ENFADADO
+Hoy tu hija está enfadada	HOY TU HIJO MUJER ENFADADO
 Estamos preocupados	NOSOTROS PREOCUPADO
 Mañana esperamos a tu hermano	MAÑANA NOSOTROS TU HERMANO ESPERAR
 No te gusta la galleta	TÚ GALLETA NO-GUSTAR
@@ -514,10 +514,10 @@ No buscas su cuchara	TÚ SU CUCHARA BUSCAR NO
 Hay un pantalón en el hospital	HOSPITAL PANTALÓN HABER
 Seguimos cocinando	NOSOTROS COCINAR SEGUIR
 Mañana su madre hace deporte	MAÑANA SU MADRE DEPORTE
-Conozco a mi novia	YO MI NOVIA CONOCER
+Conozco a mi novia	YO MI NOVIO MUJER CONOCER
 Mañana vamos a votar	MAÑANA NOSOTROS VOTAR
 Vivo en España	YO ESPAÑA VIVIR
-El miércoles su abuela da clase en el colegio	MIÉRCOLES SU ABUELA COLEGIO ENSEÑAR
+El miércoles su abuela da clase en el colegio	MIÉRCOLES SU ABUELO MUJER COLEGIO ENSEÑAR
 Damos clase en el colegio	NOSOTROS COLEGIO ENSEÑAR
 ¿Por la noche quieres cantar?	NOCHE TÚ CANTAR QUERER
 El miércoles hay que leer	MIÉRCOLES LEER NECESITAR
@@ -537,27 +537,27 @@ Tu madre tiene que comer	TU MADRE COMER DEBER
 Mañana mi compañero está en el hospital	MAÑANA MI COMPAÑERO HOSPITAL
 Mi padre tiene un caballo	MI PADRE CABALLO TENER
 Mi jefe es muy tímido	MI JEFE TÍMIDO MUCHO
-Tu hija tiene ganas de nadar	TU HIJA NADAR APETECER
+Tu hija tiene ganas de nadar	TU HIJO MUJER NADAR APETECER
 Hoy su hermano compra verdura	HOY SU HERMANO VERDURA COMPRAR
 Su profesor acaba de escribir	SU PROFESOR ESCRIBIR YA
 Si mañana llueve, no aprendemos	SI MAÑANA LLOVER, NOSOTROS APRENDER NO
 No puedo caminar	YO CAMINAR NO-PODER
 Mi amigo acaba de descansar	MI AMIGO DESCANSAR YA
 Su padre no pierde su billete	SU PADRE SU BILLETE PERDER NO
-Tu hermana me cae bien	TU HERMANA YO GUSTAR
+Tu hermana me cae bien	TU HERMANO MUJER YO GUSTAR
 ¿Quieres votar?	TÚ VOTAR QUERER
-Por la noche su hija quiere salir	NOCHE SU HIJA SALIR QUERER
+Por la noche su hija quiere salir	NOCHE SU HIJO MUJER SALIR QUERER
 ¿Quieres caminar?	TÚ CAMINAR QUERER
 Mi compañero es muy oyente	MI COMPAÑERO OYENTE MUCHO
-El lunes buscas a su tía	LUNES TÚ SU TÍA BUSCAR
+El lunes buscas a su tía	LUNES TÚ SU TÍO MUJER BUSCAR
 Su jefe bebe vino	SU JEFE VINO BEBER
-Su hermana me cae bien	SU HERMANA YO GUSTAR
+Su hermana me cae bien	SU HERMANO MUJER YO GUSTAR
 Su vecino acaba de esperar	SU VECINO ESPERAR YA
-Tu hija acaba de esperar	TU HIJA ESPERAR YA
+Tu hija acaba de esperar	TU HIJO MUJER ESPERAR YA
 Como fruta	YO FRUTA COMER
 Mi jefe compra vino	MI JEFE VINO COMPRAR
 Tu novio no sabe aprender	TU NOVIO APRENDER NO-SABER
-Mi abuela es muy sensible	MI ABUELA SENSIBLE MUCHO
+Mi abuela es muy sensible	MI ABUELO MUJER SENSIBLE MUCHO
 Bebemos té	NOSOTROS TÉ BEBER
 Esta noche su amigo va a bailar	NOCHE SU AMIGO BAILAR
 Ayer fuimos al restaurante	AYER NOSOTROS RESTAURANTE IR
@@ -568,18 +568,18 @@ Si mañana hace sol, no estudiamos	SI MAÑANA SOL, NOSOTROS ESTUDIAR NO
 ¿Dónde está tu trabajo?	TU TRABAJO DÓNDE
 Su novio tiene un pájaro	SU NOVIO PÁJARO TENER
 Hoy hay que comprar pan	HOY PAN COMPRAR NECESITAR
-El miércoles tu tía está cansada	MIÉRCOLES TU TÍA CANSADO
+El miércoles tu tía está cansada	MIÉRCOLES TU TÍO MUJER CANSADO
 Por la tarde no puedes correr	TARDE TÚ CORRER NO-PODER
 El jueves no vendemos un juguete	JUEVES NOSOTROS JUGUETE VENDER NO
 El martes tu madre da clase en el colegio	MARTES TU MADRE COLEGIO ENSEÑAR
-Tu tía está en la fiesta	TU TÍA FIESTA
+Tu tía está en la fiesta	TU TÍO MUJER FIESTA
 Empiezas a madrugar	TÚ MADRUGAR EMPEZAR
 Ayer fuiste al hotel	AYER TÚ HOTEL IR
 A su profesor le gusta leer	SU PROFESOR LEER GUSTAR
 Por la noche busco a su vecino	NOCHE YO SU VECINO BUSCAR
 ¿Dónde está mi cámara?	MI CÁMARA DÓNDE
 Por la noche estás en la clase	NOCHE TÚ CLASE
-Su abuela es muy humilde	SU ABUELA HUMILDE MUCHO
+Su abuela es muy humilde	SU ABUELO MUJER HUMILDE MUCHO
 El lunes hacemos una foto	LUNES NOSOTROS FOTO
 Su vecino da clase en el cine	SU VECINO CINE ENSEÑAR
 Mi bolso es viejo	MI BOLSO VIEJO
@@ -590,22 +590,22 @@ Tu profesor tiene una oveja	TU PROFESOR OVEJA TENER
 Su amigo suele salir	SU AMIGO SALIR SOLER
 Vamos a estudiar	NOSOTROS ESTUDIAR
 Mi abuelo vuelve a beber	MI ABUELO BEBER VOLVER
-Tu abuela da clase en el hotel	TU ABUELA HOTEL ENSEÑAR
+Tu abuela da clase en el hotel	TU ABUELO MUJER HOTEL ENSEÑAR
 No pierdes tu pantalón	TÚ TU PANTALÓN PERDER NO
 Su hermano necesita galleta	SU HERMANO GALLETA NECESITAR
 ¿Dónde está mi universidad?	MI UNIVERSIDAD DÓNDE
 Acabas de nadar	TÚ NADAR YA
-A mi tía no le gusta trabajar	MI TÍA TRABAJAR NO-GUSTAR
+A mi tía no le gusta trabajar	MI TÍO MUJER TRABAJAR NO-GUSTAR
 Mi compañero no está orgulloso	MI COMPAÑERO ORGULLOSO NO
 Si mañana hace sol, no esperamos	SI MAÑANA SOL, NOSOTROS ESPERAR NO
 A tu profesor le gusta correr	TU PROFESOR CORRER GUSTAR
 Llamo a tu madre	YO TU MADRE LLAMAR
 Hay una mesa en la cocina	COCINA MESA HABER
-Su abuela está en la clase	SU ABUELA CLASE
+Su abuela está en la clase	SU ABUELO MUJER CLASE
 Su billete es marrón	SU BILLETE MARRÓN
 Por la tarde su abuelo quiere caminar	TARDE SU ABUELO CAMINAR QUERER
-A tu tía le gusta el pan	TU TÍA PAN GUSTAR
-Su hija está en la reunión	SU HIJA REUNIÓN
+A tu tía le gusta el pan	TU TÍO MUJER PAN GUSTAR
+Su hija está en la reunión	SU HIJO MUJER REUNIÓN
 El viernes das clase en la tienda	VIERNES TÚ TIENDA ENSEÑAR
 Acabo de llorar	YO LLORAR YA
 Su profesor está en el hotel	SU PROFESOR HOTEL
@@ -617,12 +617,12 @@ No hay silla en la oficina	OFICINA SILLA NO-HABER
 Hoy damos clase en el colegio	HOY NOSOTROS COLEGIO ENSEÑAR
 Mi cama es cara	MI CAMA CARO
 Su primo no está preocupado	SU PRIMO PREOCUPADO NO
-A su abuela no le gusta el queso	SU ABUELA QUESO NO-GUSTAR
+A su abuela no le gusta el queso	SU ABUELO MUJER QUESO NO-GUSTAR
 Hay una cuchara en la reunión	REUNIÓN CUCHARA HABER
 ¿Dónde vas a escribir?	TÚ ESCRIBIR DÓNDE
 Su tío me cae mal	SU TÍO YO NO-GUSTAR
 Hoy mi profesor empieza a madrugar	HOY MI PROFESOR MADRUGAR EMPEZAR
-Su hermana va al ayuntamiento	SU HERMANA AYUNTAMIENTO IR
+Su hermana va al ayuntamiento	SU HERMANO MUJER AYUNTAMIENTO IR
 Por la noche visito a tu profesor	NOCHE YO TU PROFESOR VISITAR
 ¿Dónde está tu nevera?	TU NEVERA DÓNDE
 Mi abrigo es rosa	MI ABRIGO ROSA
@@ -656,7 +656,7 @@ Tu reloj es gris	TU RELOJ GRIS
 Mañana puedes esperar	MAÑANA TÚ ESPERAR PODER
 Tu vecino está en el ayuntamiento	TU VECINO AYUNTAMIENTO
 Si mañana llueve, no jugamos	SI MAÑANA LLOVER, NOSOTROS JUGAR NO
-Mañana su hermana hace la cama	MAÑANA SU HERMANA CAMA PREPARAR
+Mañana su hermana hace la cama	MAÑANA SU HERMANO MUJER CAMA PREPARAR
 Ayer tu primo fue a la universidad	AYER TU PRIMO UNIVERSIDAD IR
 Vivo en Portugal	YO PORTUGAL VIVIR
 ¿Quieres trabajar?	TÚ TRABAJAR QUERER
@@ -665,10 +665,10 @@ Mañana conozco a su abuelo	MAÑANA YO SU ABUELO CONOCER
 Voy a la tienda	YO TIENDA IR
 ¿Dónde está la cámara?	CÁMARA DÓNDE
 Su hermano es muy alto	SU HERMANO ALTO MUCHO
-Tu novia hace cola	TU NOVIA COLA
+Tu novia hace cola	TU NOVIO MUJER COLA
 Tu abuelo es muy sordo	TU ABUELO SORDO MUCHO
 Tu hermano da clase en la oficina	TU HERMANO OFICINA ENSEÑAR
-Mi tía usa una cuchara	MI TÍA CUCHARA USAR
+Mi tía usa una cuchara	MI TÍO MUJER CUCHARA USAR
 Tengo que descansar	YO DESCANSAR DEBER
 Estoy decepcionado	YO DECEPCIONADO
 El martes mi primo da clase en el colegio	MARTES MI PRIMO COLEGIO ENSEÑAR
@@ -678,33 +678,33 @@ Ayudas a su padre	TÚ SU PADRE AYUDAR
 Mi tío vive en Francia	MI TÍO FRANCIA VIVIR
 Hago una foto	YO FOTO
 Si mañana hace sol, no signamos	SI MAÑANA SOL, NOSOTROS SIGNAR NO
-A tu novia no le gusta comer	TU NOVIA COMER NO-GUSTAR
+A tu novia no le gusta comer	TU NOVIO MUJER COMER NO-GUSTAR
 ¿Dónde está el trabajo?	TRABAJO DÓNDE
-Tu abuela tiene ganas de nadar	TU ABUELA NADAR APETECER
+Tu abuela tiene ganas de nadar	TU ABUELO MUJER NADAR APETECER
 Su abuelo vive en Italia	SU ABUELO ITALIA VIVIR
 ¿Dónde vas a votar?	TÚ VOTAR DÓNDE
 Hay que salir	SALIR NECESITAR
 Tu hijo quiere comer	TU HIJO COMER QUERER
 Mi hermano tiene que caminar	MI HERMANO CAMINAR DEBER
-Por la tarde mi hija hace la comida	TARDE MI HIJA COCINAR
+Por la tarde mi hija hace la comida	TARDE MI HIJO MUJER COCINAR
 No hay perro en la universidad	UNIVERSIDAD PERRO NO-HABER
 Mañana su padre está en el restaurante	MAÑANA SU PADRE RESTAURANTE
 Por la noche tu primo hace la cama	NOCHE TU PRIMO CAMA PREPARAR
 ¿Dónde está el audífono?	AUDÍFONO DÓNDE
 Mi compañero tiene un gato	MI COMPAÑERO GATO TENER
-Tu novia no pierde su silla	TU NOVIA SU SILLA PERDER NO
+Tu novia no pierde su silla	TU NOVIO MUJER SU SILLA PERDER NO
 Su hermano vive en Inglaterra	SU HERMANO INGLATERRA VIVIR
 Si mañana llueve, no viajamos	SI MAÑANA LLOVER, NOSOTROS VIAJAR NO
-Su novia acaba de bailar	SU NOVIA BAILAR YA
+Su novia acaba de bailar	SU NOVIO MUJER BAILAR YA
 No vendes un bolso	TÚ BOLSO VENDER NO
 Por la tarde das clase en el banco	TARDE TÚ BANCO ENSEÑAR
 Mi amigo me cae bien	MI AMIGO YO GUSTAR
-Por la noche mi tía da clase en el banco	NOCHE MI TÍA BANCO ENSEÑAR
+Por la noche mi tía da clase en el banco	NOCHE MI TÍO MUJER BANCO ENSEÑAR
 Tu abuelo vive en España	TU ABUELO ESPAÑA VIVIR
 Mi padre tiene una vaca	MI PADRE VACA TENER
 Su compañero da clase en el hospital	SU COMPAÑERO HOSPITAL ENSEÑAR
 A mi hijo no le gusta la pizza	MI HIJO PIZZA NO-GUSTAR
-Por la noche mi hermana no está cansada	NOCHE MI HERMANA CANSADO NO
+Por la noche mi hermana no está cansada	NOCHE MI HERMANO MUJER CANSADO NO
 Me gusta aprender	YO APRENDER GUSTAR
 Ayer fuimos al trabajo	AYER NOSOTROS TRABAJO IR
 Mi hermano es muy oyente	MI HERMANO OYENTE MUCHO
@@ -735,15 +735,15 @@ Mi madre vive en Francia	MI MADRE FRANCIA VIVIR
 Tu novio me cae mal	TU NOVIO YO NO-GUSTAR
 Tu vecino no está decepcionado	TU VECINO DECEPCIONADO NO
 Uso un coche	YO COCHE USAR
-El jueves mi tía da clase en el colegio	JUEVES MI TÍA COLEGIO ENSEÑAR
+El jueves mi tía da clase en el colegio	JUEVES MI TÍO MUJER COLEGIO ENSEÑAR
 Mañana su jefe va a descansar	MAÑANA SU JEFE DESCANSAR
 Estoy cansado	YO CANSADO
 Por la noche su jefe tiene que conducir	NOCHE SU JEFE CONDUCIR DEBER
 Su madre no quiere signar	SU MADRE SIGNAR NO-QUERER
 ¿Hoy quieres dormir?	HOY TÚ DORMIR QUERER
-Tu tía tiene ganas de estudiar	TU TÍA ESTUDIAR APETECER
+Tu tía tiene ganas de estudiar	TU TÍO MUJER ESTUDIAR APETECER
 El lunes voy al hospital	LUNES YO HOSPITAL IR
-A tu hija no le gusta leer	TU HIJA LEER NO-GUSTAR
+A tu hija no le gusta leer	TU HIJO MUJER LEER NO-GUSTAR
 Mañana quiero llorar	MAÑANA YO LLORAR QUERER
 Mañana empezamos a llegar	MAÑANA NOSOTROS LLEGAR EMPEZAR
 Tu padre es muy sordo	TU PADRE SORDO MUCHO
@@ -752,10 +752,10 @@ Tenemos un conejo	NOSOTROS CONEJO TENER
 Por la tarde hay que votar	TARDE VOTAR NECESITAR
 Hoy hay que trabajar	HOY TRABAJAR NECESITAR
 Hoy tu tío da clase en la asociación	HOY TU TÍO ASOCIACIÓN ENSEÑAR
-Su abuela me cae bien	SU ABUELA YO GUSTAR
+Su abuela me cae bien	SU ABUELO MUJER YO GUSTAR
 Mañana hago la cama	MAÑANA YO CAMA PREPARAR
 Ayer mi vecino compró una fruta	AYER MI VECINO FRUTA COMPRAR
-Ayer mi hermana bebió zumo	AYER MI HERMANA ZUMO BEBER
+Ayer mi hermana bebió zumo	AYER MI HERMANO MUJER ZUMO BEBER
 Tu padre me cae bien	TU PADRE YO GUSTAR
 ¿Hoy quieres llorar?	HOY TÚ LLORAR QUERER
 Sueles votar	TÚ VOTAR SOLER
@@ -766,9 +766,9 @@ Tu amigo da clase en el colegio	TU AMIGO COLEGIO ENSEÑAR
 ¿Dónde está mi banco?	MI BANCO DÓNDE
 Acabo de escribir	YO ESCRIBIR YA
 Vamos a caminar	NOSOTROS CAMINAR
-Tu novia tiene un caballo	TU NOVIA CABALLO TENER
+Tu novia tiene un caballo	TU NOVIO MUJER CABALLO TENER
 Tu jefe tiene un cerdo	TU JEFE CERDO TENER
-Tu hija es muy tímida	TU HIJA TÍMIDO MUCHO
+Tu hija es muy tímida	TU HIJO MUJER TÍMIDO MUCHO
 Mi amigo vive en Portugal	MI AMIGO PORTUGAL VIVIR
 Hay que signar	SIGNAR NECESITAR
 Estamos en el ayuntamiento	NOSOTROS AYUNTAMIENTO
@@ -776,27 +776,27 @@ El jueves su padre empieza a conducir	JUEVES SU PADRE CONDUCIR EMPEZAR
 El lunes tu novio quiere llegar	LUNES TU NOVIO LLEGAR QUERER
 Tu hermano tiene una cámara	TU HERMANO CÁMARA TENER
 A su hermano no le gusta comer	SU HERMANO COMER NO-GUSTAR
-Tu tía tiene un conejo	TU TÍA CONEJO TENER
-Mi abuela puede beber	MI ABUELA BEBER PODER
+Tu tía tiene un conejo	TU TÍO MUJER CONEJO TENER
+Mi abuela puede beber	MI ABUELO MUJER BEBER PODER
 Hoy no perdemos mi billete	HOY NOSOTROS MI BILLETE PERDER NO
-Mañana tu tía hace la comida	MAÑANA TU TÍA COCINAR
+Mañana tu tía hace la comida	MAÑANA TU TÍO MUJER COCINAR
 Por la tarde tu vecino hace los deberes	TARDE TU VECINO DEBERES
 Tu amigo es muy sensible	TU AMIGO SENSIBLE MUCHO
 Si mañana hace calor, no cocinamos	SI MAÑANA CALOR, NOSOTROS COCINAR NO
 ¿Dónde vas a leer?	TÚ LEER DÓNDE
-El miércoles ayudo a su hija	MIÉRCOLES YO SU HIJA AYUDAR
+El miércoles ayudo a su hija	MIÉRCOLES YO SU HIJO MUJER AYUDAR
 Su primo es muy generoso	SU PRIMO GENEROSO MUCHO
 Queremos madrugar	NOSOTROS MADRUGAR QUERER
 Por la noche su jefe está en la asociación	NOCHE SU JEFE ASOCIACIÓN
 Mañana mi novio hace una foto	MAÑANA MI NOVIO FOTO
 Mi libro es importante	MI LIBRO IMPORTANTE
 ¿Dónde está la asociación?	ASOCIACIÓN DÓNDE
-Visitamos a tu abuela	NOSOTROS TU ABUELA VISITAR
+Visitamos a tu abuela	NOSOTROS TU ABUELO MUJER VISITAR
 Doy clase en el colegio	YO COLEGIO ENSEÑAR
 Su compañero tiene un perro	SU COMPAÑERO PERRO TENER
 Tienes un pez	TÚ PEZ TENER
 El lunes mi vecino va a conducir	LUNES MI VECINO CONDUCIR
-Por la noche tu novia quiere dormir	NOCHE TU NOVIA DORMIR QUERER
+Por la noche tu novia quiere dormir	NOCHE TU NOVIO MUJER DORMIR QUERER
 Mi novio tiene que estudiar	MI NOVIO ESTUDIAR DEBER
 Su novio está contento	SU NOVIO CONTENTO
 Hoy invitas a tu hermano	HOY TÚ TU HERMANO INVITAR
@@ -805,11 +805,11 @@ Por la tarde hacemos la compra	TARDE NOSOTROS COMPRAR
 ¿El domingo quieres aprender?	DOMINGO TÚ APRENDER QUERER
 Tu amigo me cae mal	TU AMIGO YO NO-GUSTAR
 ¿Dónde está el coche?	COCHE DÓNDE
-El sábado su novia está preocupada	SÁBADO SU NOVIA PREOCUPADO
+El sábado su novia está preocupada	SÁBADO SU NOVIO MUJER PREOCUPADO
 Espero a su hijo	YO SU HIJO ESPERAR
 Su hermano me cae bien	SU HERMANO YO GUSTAR
-Por la tarde mi hermana pierde tu televisión	TARDE MI HERMANA TU TELEVISIÓN PERDER
-Tu novia vive en Inglaterra	TU NOVIA INGLATERRA VIVIR
+Por la tarde mi hermana pierde tu televisión	TARDE MI HERMANO MUJER TU TELEVISIÓN PERDER
+Tu novia vive en Inglaterra	TU NOVIO MUJER INGLATERRA VIVIR
 Mañana dejamos de descansar	MAÑANA NOSOTROS DESCANSAR DEJAR
 Espero a mi jefe	YO MI JEFE ESPERAR
 Mi abuelo es muy sensible	MI ABUELO SENSIBLE MUCHO
@@ -819,23 +819,23 @@ Por la tarde visito a tu compañero	TARDE YO TU COMPAÑERO VISITAR
 Puedo madrugar	YO MADRUGAR PODER
 Mi profesor da clase en el cine	MI PROFESOR CINE ENSEÑAR
 Hoy su amigo vende una nevera	HOY SU AMIGO NEVERA VENDER
-Visitamos a su tía	NOSOTROS SU TÍA VISITAR
+Visitamos a su tía	NOSOTROS SU TÍO MUJER VISITAR
 Por la tarde su tío puede escribir	TARDE SU TÍO ESCRIBIR PODER
 Su abuelo tiene ganas de viajar	SU ABUELO VIAJAR APETECER
 Hay una llave en el banco	BANCO LLAVE HABER
 ¿Dónde está mi pasaporte?	MI PASAPORTE DÓNDE
 Mañana mi hijo necesita un reloj	MAÑANA MI HIJO RELOJ NECESITAR
-Su tía está decepcionada	SU TÍA DECEPCIONADO
+Su tía está decepcionada	SU TÍO MUJER DECEPCIONADO
 Estás en el ayuntamiento	TÚ AYUNTAMIENTO
 Vendemos un regalo	NOSOTROS REGALO VENDER
 Su mesa es rosa	SU MESA ROSA
-Tu abuela tiene ganas de bailar	TU ABUELA BAILAR APETECER
+Tu abuela tiene ganas de bailar	TU ABUELO MUJER BAILAR APETECER
 Mañana quieres plátano	MAÑANA TÚ PLÁTANO QUERER
 Hoy das clase en el colegio	HOY TÚ COLEGIO ENSEÑAR
 Volvemos a cantar	NOSOTROS CANTAR VOLVER
 Tu padre está ocupado	TU PADRE OCUPADO
 Su hijo tiene una vaca	SU HIJO VACA TENER
-Tu abuela acaba de llorar	TU ABUELA LLORAR YA
+Tu abuela acaba de llorar	TU ABUELO MUJER LLORAR YA
 Su vaso es diferente	SU VASO DIFERENTE
 ¿El lunes quieres aprender?	LUNES TÚ APRENDER QUERER
 Hay un papel en el trabajo	TRABAJO PAPEL HABER
@@ -845,7 +845,7 @@ Mi profesor acaba de beber	MI PROFESOR BEBER YA
 Tu padre me cae mal	TU PADRE YO NO-GUSTAR
 ¿Por la noche quieres bailar?	NOCHE TÚ BAILAR QUERER
 No puedes conducir	TÚ CONDUCIR NO-PODER
-Su novia es muy egoísta	SU NOVIA EGOÍSTA MUCHO
+Su novia es muy egoísta	SU NOVIO MUJER EGOÍSTA MUCHO
 Mi juguete es barato	MI JUGUETE BARATO
 Hay un pasaporte en el cine	CINE PASAPORTE HABER
 Esta noche mi abuelo va a jugar	NOCHE MI ABUELO JUGAR
@@ -880,15 +880,15 @@ Ayer compré plátano	AYER YO PLÁTANO COMPRAR
 Por la noche tengo que beber	NOCHE YO BEBER DEBER
 Mi vecino es muy alto	MI VECINO ALTO MUCHO
 ¿Quieres jugar?	TÚ JUGAR QUERER
-Mi hermana es muy generosa	MI HERMANA GENEROSO MUCHO
+Mi hermana es muy generosa	MI HERMANO MUJER GENEROSO MUCHO
 Hay un ordenador en el restaurante	RESTAURANTE ORDENADOR HABER
 Por la noche no quieres jugar	NOCHE TÚ JUGAR NO-QUERER
 Mañana hay que votar	MAÑANA VOTAR NECESITAR
-Ayudas a mi abuela	TÚ MI ABUELA AYUDAR
+Ayudas a mi abuela	TÚ MI ABUELO MUJER AYUDAR
 Mañana tienes que correr	MAÑANA TÚ CORRER DEBER
 Acabas de cocinar	TÚ COCINAR YA
 Mi mensaje es pequeño	MI MENSAJE PEQUEÑO
-Su abuela acaba de conducir	SU ABUELA CONDUCIR YA
+Su abuela acaba de conducir	SU ABUELO MUJER CONDUCIR YA
 Esta noche vas a salir	NOCHE TÚ SALIR
 Esta noche su novio va a madrugar	NOCHE SU NOVIO MADRUGAR
 Hoy comes una galleta	HOY TÚ GALLETA COMER
@@ -909,7 +909,7 @@ Mañana estamos en la oficina	MAÑANA NOSOTROS OFICINA
 ¿Por la tarde quieres nadar?	TARDE TÚ NADAR QUERER
 ¿Cuándo vas a escribir?	TÚ ESCRIBIR CUÁNDO
 Su hermano no sabe viajar	SU HERMANO VIAJAR NO-SABER
-El viernes su hija está aliviada	VIERNES SU HIJA ALIVIADO
+El viernes su hija está aliviada	VIERNES SU HIJO MUJER ALIVIADO
 Mañana mi padre da clase en la farmacia	MAÑANA MI PADRE FARMACIA ENSEÑAR
 Hoy vuelves a conducir	HOY TÚ CONDUCIR VOLVER
 Si mañana hace calor, no esperamos	SI MAÑANA CALOR, NOSOTROS ESPERAR NO
@@ -932,15 +932,15 @@ Tu abuelo está aburrido	TU ABUELO ABURRIDO
 No puedes beber	TÚ BEBER NO-PODER
 Mi jefe es muy simpático	MI JEFE SIMPÁTICO MUCHO
 Su primo busca mi cama	SU PRIMO MI CAMA BUSCAR
-Su hermana no encuentra mi bolso	SU HERMANA MI BOLSO ENCONTRAR NO
+Su hermana no encuentra mi bolso	SU HERMANO MUJER MI BOLSO ENCONTRAR NO
 Nos gusta el café	NOSOTROS CAFÉ GUSTAR
 El jueves visito a mi abuelo	JUEVES YO MI ABUELO VISITAR
 Acabo de viajar	YO VIAJAR YA
 Tu padre acaba de escribir	TU PADRE ESCRIBIR YA
 ¿Dónde vas a caminar?	TÚ CAMINAR DÓNDE
-Por la tarde entiendo a mi hermana	TARDE YO MI HERMANA ENTENDER
+Por la tarde entiendo a mi hermana	TARDE YO MI HERMANO MUJER ENTENDER
 Si mañana llueve, no cantamos	SI MAÑANA LLOVER, NOSOTROS CANTAR NO
-Mi hija da clase en el ayuntamiento	MI HIJA AYUNTAMIENTO ENSEÑAR
+Mi hija da clase en el ayuntamiento	MI HIJO MUJER AYUNTAMIENTO ENSEÑAR
 Mi compañero tiene un conejo	MI COMPAÑERO CONEJO TENER
 ¿Dónde está tu llave?	TU LLAVE DÓNDE
 Por la tarde no podemos correr	TARDE NOSOTROS CORRER NO-PODER
@@ -965,7 +965,7 @@ Por la noche das clase en el ayuntamiento	NOCHE TÚ AYUNTAMIENTO ENSEÑAR
 El domingo estás cansado	DOMINGO TÚ CANSADO
 Sueles beber	TÚ BEBER SOLER
 Estamos en el trabajo	NOSOTROS TRABAJO
-Tu tía es muy alta	TU TÍA ALTO MUCHO
+Tu tía es muy alta	TU TÍO MUJER ALTO MUCHO
 Mañana tu amigo va a bailar	MAÑANA TU AMIGO BAILAR
 Hay un coche en la cocina	COCINA COCHE HABER
 Hoy hay que estudiar	HOY ESTUDIAR NECESITAR
@@ -983,10 +983,10 @@ El lunes su hijo va a conducir	LUNES SU HIJO CONDUCIR
 Si mañana hace calor, no conducimos	SI MAÑANA CALOR, NOSOTROS CONDUCIR NO
 Su hijo me cae bien	SU HIJO YO GUSTAR
 Su profesor acaba de esperar	SU PROFESOR ESPERAR YA
-Mi abuela vive en Portugal	MI ABUELA PORTUGAL VIVIR
+Mi abuela vive en Portugal	MI ABUELO MUJER PORTUGAL VIVIR
 Hay una oveja en el colegio	COLEGIO OVEJA HABER
 Mi hijo está aliviado	MI HIJO ALIVIADO
-Su novia acaba de jugar	SU NOVIA JUGAR YA
+Su novia acaba de jugar	SU NOVIO MUJER JUGAR YA
 El lunes no sé cantar	LUNES YO CANTAR NO-SABER
 ¿Hoy quieres nadar?	HOY TÚ NADAR QUERER
 Su padre quiere comer	SU PADRE COMER QUERER
@@ -994,18 +994,18 @@ Hay una cámara en la playa	PLAYA CÁMARA HABER
 Su abuelo hace la comida	SU ABUELO COCINAR
 ¿Dónde está mi paraguas?	MI PARAGUAS DÓNDE
 Hay una camisa en casa	CASA CAMISA HABER
-Mi hermana me cae bien	MI HERMANA YO GUSTAR
+Mi hermana me cae bien	MI HERMANO MUJER YO GUSTAR
 Tu hermano quiere un ordenador	TU HERMANO ORDENADOR QUERER
-Su hija tiene ganas de llegar	SU HIJA LLEGAR APETECER
+Su hija tiene ganas de llegar	SU HIJO MUJER LLEGAR APETECER
 Entiendo a mi jefe	YO MI JEFE ENTENDER
 Tu novio acaba de leer	TU NOVIO LEER YA
 El jueves no sabes cocinar	JUEVES TÚ COCINAR NO-SABER
 Mañana haces la comida	MAÑANA TÚ COCINAR
 Mi hijo está decepcionado	MI HIJO DECEPCIONADO
-Su hija sigue corriendo	SU HIJA CORRER SEGUIR
+Su hija sigue corriendo	SU HIJO MUJER CORRER SEGUIR
 Tengo ganas de leer	YO LEER APETECER
 ¿El jueves quieres bailar?	JUEVES TÚ BAILAR QUERER
-Por la noche tu hija tiene que llorar	NOCHE TU HIJA LLORAR DEBER
+Por la noche tu hija tiene que llorar	NOCHE TU HIJO MUJER LLORAR DEBER
 Tu novio tiene ganas de viajar	TU NOVIO VIAJAR APETECER
 ¿Por la tarde quieres aprender?	TARDE TÚ APRENDER QUERER
 Por la tarde tu compañero hace cola	TARDE TU COMPAÑERO COLA
@@ -1027,7 +1027,7 @@ Mi vecino acaba de bailar	MI VECINO BAILAR YA
 Vas a dormir	TÚ DORMIR
 ¿Por la tarde quieres viajar?	TARDE TÚ VIAJAR QUERER
 Su madre es muy egoísta	SU MADRE EGOÍSTA MUCHO
-Mañana tu hija está orgullosa	MAÑANA TU HIJA ORGULLOSO
+Mañana tu hija está orgullosa	MAÑANA TU HIJO MUJER ORGULLOSO
 Hoy hay que beber	HOY BEBER NECESITAR
 Tenemos ganas de dormir	NOSOTROS DORMIR APETECER
 Visito a mi jefe	YO MI JEFE VISITAR
@@ -1045,7 +1045,7 @@ Mi madre es muy sorda	MI MADRE SORDO MUCHO
 Tu abuelo compra un pan	TU ABUELO PAN COMPRAR
 Vendemos un libro	NOSOTROS LIBRO VENDER
 Acabas de llorar	TÚ LLORAR YA
-Su novia vive en España	SU NOVIA ESPAÑA VIVIR
+Su novia vive en España	SU NOVIO MUJER ESPAÑA VIVIR
 Hoy comes una fruta	HOY TÚ FRUTA COMER
 ¿Mañana quieres madrugar?	MAÑANA TÚ MADRUGAR QUERER
 Hoy tu vecino usa una cámara	HOY TU VECINO CÁMARA USAR
@@ -1053,9 +1053,9 @@ Mi profesor vive en Francia	MI PROFESOR FRANCIA VIVIR
 ¿Mañana quieres viajar?	MAÑANA TÚ VIAJAR QUERER
 ¿Qué quieres comer?	TÚ COMER QUERER QUÉ
 Mi amigo no está aburrido	MI AMIGO ABURRIDO NO
-Su abuela va a comer	SU ABUELA COMER
-El lunes su abuela va a cocinar	LUNES SU ABUELA COCINAR
-Mi hermana está en el restaurante	MI HERMANA RESTAURANTE
+Su abuela va a comer	SU ABUELO MUJER COMER
+El lunes su abuela va a cocinar	LUNES SU ABUELO MUJER COCINAR
+Mi hermana está en el restaurante	MI HERMANO MUJER RESTAURANTE
 Su madre es muy humilde	SU MADRE HUMILDE MUCHO
 Hay que dormir	DORMIR NECESITAR
 A tu novio no le gusta estudiar	TU NOVIO ESTUDIAR NO-GUSTAR
@@ -1066,11 +1066,11 @@ Estamos en la farmacia	NOSOTROS FARMACIA
 Mañana mi primo va a jugar	MAÑANA MI PRIMO JUGAR
 Ayer tu compañero quiso agua	AYER TU COMPAÑERO AGUA QUERER
 Mañana conocemos a su tío	MAÑANA NOSOTROS SU TÍO CONOCER
-Mi abuela tiene una vaca	MI ABUELA VACA TENER
+Mi abuela tiene una vaca	MI ABUELO MUJER VACA TENER
 Te gusta el café	TÚ CAFÉ GUSTAR
 Tu gorro es blanco	TU GORRO BLANCO
 ¿Por qué quieres caminar?	TÚ CAMINAR QUERER POR-QUÉ
-Su abuela vive en Francia	SU ABUELA FRANCIA VIVIR
+Su abuela vive en Francia	SU ABUELO MUJER FRANCIA VIVIR
 Por la noche su primo no puede trabajar	NOCHE SU PRIMO TRABAJAR NO-PODER
 Tenemos que conducir	NOSOTROS CONDUCIR DEBER
 ¿Dónde está mi bolígrafo?	MI BOLÍGRAFO DÓNDE
@@ -1089,7 +1089,7 @@ Si mañana hace sol, no conducimos	SI MAÑANA SOL, NOSOTROS CONDUCIR NO
 Tu hermano quiere un vestido	TU HERMANO VESTIDO QUERER
 Tenemos ganas de cantar	NOSOTROS CANTAR APETECER
 Ayer quise zumo	AYER YO ZUMO QUERER
-Tu novia es muy tímida	TU NOVIA TÍMIDO MUCHO
+Tu novia es muy tímida	TU NOVIO MUJER TÍMIDO MUCHO
 Vuelvo a beber	YO BEBER VOLVER
 Compramos una nevera	NOSOTROS NEVERA COMPRAR
 Si mañana hace frío, no cocinamos	SI MAÑANA FRÍO, NOSOTROS COCINAR NO
@@ -1098,7 +1098,7 @@ Tu tío tiene una cuchara	TU TÍO CUCHARA TENER
 Por la tarde estamos sorprendidos	TARDE NOSOTROS SORPRENDIDO
 Tu hijo está en la montaña	TU HIJO MONTAÑA
 Esta noche vamos a leer	NOCHE NOSOTROS LEER
-Tu tía tiene un ratón	TU TÍA RATÓN TENER
+Tu tía tiene un ratón	TU TÍO MUJER RATÓN TENER
 Mañana estamos en el hotel	MAÑANA NOSOTROS HOTEL
 Mi tío tiene ganas de comer	MI TÍO COMER APETECER
 Mañana mi madre va a estudiar	MAÑANA MI MADRE ESTUDIAR
@@ -1120,12 +1120,12 @@ Mi compañero no quiere llegar	MI COMPAÑERO LLEGAR NO-QUERER
 Mi vecino no sabe dormir	MI VECINO DORMIR NO-SABER
 Estoy aburrido	YO ABURRIDO
 Por la tarde hay que bailar	TARDE BAILAR NECESITAR
-Mi novia cocina huevo	MI NOVIA HUEVO COCINAR
+Mi novia cocina huevo	MI NOVIO MUJER HUEVO COCINAR
 Tienes ganas de trabajar	TÚ TRABAJAR APETECER
 Tienes ganas de viajar	TÚ VIAJAR APETECER
 Por la noche estamos en la oficina	NOCHE NOSOTROS OFICINA
 Su cama es naranja	SU CAMA NARANJA
-Tu hermana vive en Inglaterra	TU HERMANA INGLATERRA VIVIR
+Tu hermana vive en Inglaterra	TU HERMANO MUJER INGLATERRA VIVIR
 Ayer su hijo quiso zumo	AYER SU HIJO ZUMO QUERER
 Tu jefe vive en Francia	TU JEFE FRANCIA VIVIR
 Por la tarde seguimos jugando	TARDE NOSOTROS JUGAR SEGUIR
@@ -1145,16 +1145,16 @@ Tu camisa es nueva	TU CAMISA NUEVO
 Acabas de caminar	TÚ CAMINAR YA
 Por la tarde su hijo da clase en la farmacia	TARDE SU HIJO FARMACIA ENSEÑAR
 No hay coche en el banco	BANCO COCHE NO-HABER
-Mi hija compra queso	MI HIJA QUESO COMPRAR
-A tu hija le gusta el helado	TU HIJA HELADO GUSTAR
-Mi hermana es muy alta	MI HERMANA ALTO MUCHO
+Mi hija compra queso	MI HIJO MUJER QUESO COMPRAR
+A tu hija le gusta el helado	TU HIJO MUJER HELADO GUSTAR
+Mi hermana es muy alta	MI HERMANO MUJER ALTO MUCHO
 Hay un contrato en el ayuntamiento	AYUNTAMIENTO CONTRATO HABER
 Por la tarde hay que comer	TARDE COMER NECESITAR
 ¿Dónde está mi ayuntamiento?	MI AYUNTAMIENTO DÓNDE
 ¿Dónde vas a llegar?	TÚ LLEGAR DÓNDE
 Por la noche compro café	NOCHE YO CAFÉ COMPRAR
 Por la noche mi amigo no puede correr	NOCHE MI AMIGO CORRER NO-PODER
-Por la tarde tu hermana hace los deberes	TARDE TU HERMANA DEBERES
+Por la tarde tu hermana hace los deberes	TARDE TU HERMANO MUJER DEBERES
 No hay oveja en el restaurante	RESTAURANTE OVEJA NO-HABER
 Su tío es muy simpático	SU TÍO SIMPÁTICO MUCHO
 El jueves estás en la tienda	JUEVES TÚ TIENDA
@@ -1164,9 +1164,9 @@ Invitas a su hijo	TÚ SU HIJO INVITAR
 El lunes tu madre no quiere conducir	LUNES TU MADRE CONDUCIR NO-QUERER
 El sábado mi padre da clase en la universidad	SÁBADO MI PADRE UNIVERSIDAD ENSEÑAR
 Por la noche damos clase en el colegio	NOCHE NOSOTROS COLEGIO ENSEÑAR
-Mi abuela es muy tímida	MI ABUELA TÍMIDO MUCHO
+Mi abuela es muy tímida	MI ABUELO MUJER TÍMIDO MUCHO
 El lunes mi amigo va a salir	LUNES MI AMIGO SALIR
-Tu abuela usa un ordenador	TU ABUELA ORDENADOR USAR
+Tu abuela usa un ordenador	TU ABUELO MUJER ORDENADOR USAR
 Por la tarde quiero esperar	TARDE YO ESPERAR QUERER
 Hay que esperar	ESPERAR NECESITAR
 Hay un gorro en casa	CASA GORRO HABER
@@ -1174,17 +1174,17 @@ Vuelves a beber	TÚ BEBER VOLVER
 Tu tío tiene un cerdo	TU TÍO CERDO TENER
 Tu tío tiene que cantar	TU TÍO CANTAR DEBER
 Mi primo hace deporte	MI PRIMO DEPORTE
-Mi hija tiene ganas de esperar	MI HIJA ESPERAR APETECER
+Mi hija tiene ganas de esperar	MI HIJO MUJER ESPERAR APETECER
 No hay papel en el restaurante	RESTAURANTE PAPEL NO-HABER
 ¿El martes quieres esperar?	MARTES TÚ ESPERAR QUERER
 Estamos enfermos	NOSOTROS ENFERMO
 Por la tarde mi hijo está en el banco	TARDE MI HIJO BANCO
 Por la tarde estamos en la cocina	TARDE NOSOTROS COCINA
 El jueves haces deporte	JUEVES TÚ DEPORTE
-Por la tarde ayudas a su hermana	TARDE TÚ SU HERMANA AYUDAR
+Por la tarde ayudas a su hermana	TARDE TÚ SU HERMANO MUJER AYUDAR
 Tu abuelo puede trabajar	TU ABUELO TRABAJAR PODER
 A tu profesor le gusta descansar	TU PROFESOR DESCANSAR GUSTAR
-Por la noche su hermana sigue corriendo	NOCHE SU HERMANA CORRER SEGUIR
+Por la noche su hermana sigue corriendo	NOCHE SU HERMANO MUJER CORRER SEGUIR
 Acabo de trabajar	YO TRABAJAR YA
 Mi padre hace la cama	MI PADRE CAMA PREPARAR
 Mañana mi amigo está orgulloso	MAÑANA MI AMIGO ORGULLOSO
@@ -1200,12 +1200,12 @@ Hoy haces la comida	HOY TÚ COCINAR
 Quieres conducir	TÚ CONDUCIR QUERER
 El domingo no queremos jugar	DOMINGO NOSOTROS JUGAR NO-QUERER
 No estamos sorprendidos	NOSOTROS SORPRENDIDO NO
-Por la noche su hermana da clase en el colegio	NOCHE SU HERMANA COLEGIO ENSEÑAR
+Por la noche su hermana da clase en el colegio	NOCHE SU HERMANO MUJER COLEGIO ENSEÑAR
 Ayer bebí agua	AYER YO AGUA BEBER
 Mañana su compañero sigue comiendo	MAÑANA SU COMPAÑERO COMER SEGUIR
 No puedo aprender	YO APRENDER NO-PODER
 Te gusta llegar	TÚ LLEGAR GUSTAR
-Su abuela tiene un pez	SU ABUELA PEZ TENER
+Su abuela tiene un pez	SU ABUELO MUJER PEZ TENER
 A mi novio le gusta el pan	MI NOVIO PAN GUSTAR
 Acabas de trabajar	TÚ TRABAJAR YA
 ¿Mañana quieres votar?	MAÑANA TÚ VOTAR QUERER
@@ -1214,19 +1214,19 @@ Por la tarde vuelvo a caminar	TARDE YO CAMINAR VOLVER
 Tu padre tiene ganas de comer	TU PADRE COMER APETECER
 Su llave es cara	SU LLAVE CARO
 ¿Dónde está tu regalo?	TU REGALO DÓNDE
-Por la noche tu novia quiere aprender	NOCHE TU NOVIA APRENDER QUERER
+Por la noche tu novia quiere aprender	NOCHE TU NOVIO MUJER APRENDER QUERER
 Por la tarde estoy decepcionado	TARDE YO DECEPCIONADO
 Hay un ratón en la cocina	COCINA RATÓN HABER
-Tu hermana acaba de dormir	TU HERMANA DORMIR YA
+Tu hermana acaba de dormir	TU HERMANO MUJER DORMIR YA
 Tu hermano tiene ganas de cantar	TU HERMANO CANTAR APETECER
 Tu teléfono es pequeño	TU TELÉFONO PEQUEÑO
 Tu tío es muy humilde	TU TÍO HUMILDE MUCHO
 Ayer fuiste a la fiesta	AYER TÚ FIESTA IR
 Esta noche mi abuelo va a leer	NOCHE MI ABUELO LEER
-Su hermana no busca mi silla	SU HERMANA MI SILLA BUSCAR NO
+Su hermana no busca mi silla	SU HERMANO MUJER MI SILLA BUSCAR NO
 Ayer tu compañero compró zumo	AYER TU COMPAÑERO ZUMO COMPRAR
 ¿Por la noche quieres conducir?	NOCHE TÚ CONDUCIR QUERER
-Tu tía acaba de descansar	TU TÍA DESCANSAR YA
+Tu tía acaba de descansar	TU TÍO MUJER DESCANSAR YA
 Hay que llegar	LLEGAR NECESITAR
 Su padre vive en Portugal	SU PADRE PORTUGAL VIVIR
 Esta noche vamos a signar	NOCHE NOSOTROS SIGNAR
@@ -1234,14 +1234,14 @@ Hoy no quieres estudiar	HOY TÚ ESTUDIAR NO-QUERER
 Si mañana llueve, no llegamos	SI MAÑANA LLOVER, NOSOTROS LLEGAR NO
 Tu vecino es muy oyente	TU VECINO OYENTE MUCHO
 El sábado invito a tu compañero	SÁBADO YO TU COMPAÑERO INVITAR
-Mi hermana empieza a votar	MI HERMANA VOTAR EMPEZAR
+Mi hermana empieza a votar	MI HERMANO MUJER VOTAR EMPEZAR
 Voy a la clase	YO CLASE IR
 Si mañana llueve, no salimos	SI MAÑANA LLOVER, NOSOTROS SALIR NO
 Hay un móvil en el banco	BANCO MÓVIL HABER
 Por la tarde mi compañero va al ayuntamiento	TARDE MI COMPAÑERO AYUNTAMIENTO IR
 A tu tío le gusta beber	TU TÍO BEBER GUSTAR
 Acabamos de beber	NOSOTROS BEBER YA
-Mi abuela hace deporte	MI ABUELA DEPORTE
+Mi abuela hace deporte	MI ABUELO MUJER DEPORTE
 ¿Dónde está mi móvil?	MI MÓVIL DÓNDE
 ¿Dónde está tu móvil?	TU MÓVIL DÓNDE
 Su tío tiene ganas de estudiar	SU TÍO ESTUDIAR APETECER
@@ -1255,7 +1255,7 @@ Por la tarde no queremos dormir	TARDE NOSOTROS DORMIR NO-QUERER
 Hoy no podemos dormir	HOY NOSOTROS DORMIR NO-PODER
 Cocinas huevo	TÚ HUEVO COCINAR
 Hay un contrato en el hotel	HOTEL CONTRATO HABER
-Tu novia acaba de aprender	TU NOVIA APRENDER YA
+Tu novia acaba de aprender	TU NOVIO MUJER APRENDER YA
 Mañana estás en casa	MAÑANA TÚ CASA
 Hay un audífono en el ayuntamiento	AYUNTAMIENTO AUDÍFONO HABER
 Tu cuchara es gris	TU CUCHARA GRIS
@@ -1277,7 +1277,7 @@ Tu abuelo me cae mal	TU ABUELO YO NO-GUSTAR
 El lunes hago la compra	LUNES YO COMPRAR
 Si mañana hace calor, no caminamos	SI MAÑANA CALOR, NOSOTROS CAMINAR NO
 Su padre tiene ganas de votar	SU PADRE VOTAR APETECER
-Tu novia está en la cocina	TU NOVIA COCINA
+Tu novia está en la cocina	TU NOVIO MUJER COCINA
 Su novio está enfermo	SU NOVIO ENFERMO
 ¿Dónde está el gorro?	GORRO DÓNDE
 Hay un juguete en el cine	CINE JUGUETE HABER
@@ -1290,7 +1290,7 @@ Tu jefe acaba de votar	TU JEFE VOTAR YA
 Hoy quieres un queso	HOY TÚ QUESO QUERER
 Tienes que jugar	TÚ JUGAR DEBER
 Ayudo a mi jefe	YO MI JEFE AYUDAR
-Mi tía me cae bien	MI TÍA YO GUSTAR
+Mi tía me cae bien	MI TÍO MUJER YO GUSTAR
 Mañana empiezo a llorar	MAÑANA YO LLORAR EMPEZAR
 Mi abuelo da clase en la oficina	MI ABUELO OFICINA ENSEÑAR
 El miércoles queremos salir	MIÉRCOLES NOSOTROS SALIR QUERER
@@ -1299,7 +1299,7 @@ Por la noche mi profesor hace una foto	NOCHE MI PROFESOR FOTO
 Hoy hay que esperar	HOY ESPERAR NECESITAR
 Mi compañero es muy sordo	MI COMPAÑERO SORDO MUCHO
 ¿Dónde está tu gorro?	TU GORRO DÓNDE
-El domingo mi abuela está cansada	DOMINGO MI ABUELA CANSADO
+El domingo mi abuela está cansada	DOMINGO MI ABUELO MUJER CANSADO
 Por la tarde su amigo no puede signar	TARDE SU AMIGO SIGNAR NO-PODER
 El lunes queremos café	LUNES NOSOTROS CAFÉ QUERER
 Pierdes tu vaso	TÚ TU VASO PERDER
@@ -1332,17 +1332,17 @@ No estamos contentos	NOSOTROS CONTENTO NO
 Esperamos a tu primo	NOSOTROS TU PRIMO ESPERAR
 Hoy podemos estudiar	HOY NOSOTROS ESTUDIAR PODER
 Mi novio vive en Italia	MI NOVIO ITALIA VIVIR
-Mi hermana está en la universidad	MI HERMANA UNIVERSIDAD
+Mi hermana está en la universidad	MI HERMANO MUJER UNIVERSIDAD
 Mañana tu padre va a salir	MAÑANA TU PADRE SALIR
 Por la noche mi madre quiere café	NOCHE MI MADRE CAFÉ QUERER
-Su abuela hace la cama	SU ABUELA CAMA PREPARAR
+Su abuela hace la cama	SU ABUELO MUJER CAMA PREPARAR
 El martes mi abuelo no pierde mi pasaporte	MARTES MI ABUELO MI PASAPORTE PERDER NO
 El jueves tengo que escribir	JUEVES YO ESCRIBIR DEBER
 Su amigo no quiere votar	SU AMIGO VOTAR NO-QUERER
 Si mañana hace calor, no dormimos	SI MAÑANA CALOR, NOSOTROS DORMIR NO
 Su cuchara es diferente	SU CUCHARA DIFERENTE
 Mi profesor me cae mal	MI PROFESOR YO NO-GUSTAR
-Mi hermana quiere una verdura	MI HERMANA VERDURA QUERER
+Mi hermana quiere una verdura	MI HERMANO MUJER VERDURA QUERER
 Mi hijo busca su vaso	MI HIJO SU VASO BUSCAR
 Por la tarde haces la compra	TARDE TÚ COMPRAR
 Su hijo da clase en la farmacia	SU HIJO FARMACIA ENSEÑAR
@@ -1360,12 +1360,12 @@ Si mañana hace frío, no comemos	SI MAÑANA FRÍO, NOSOTROS COMER NO
 Tu primo tiene un perro	TU PRIMO PERRO TENER
 Por la tarde mi padre está en la fiesta	TARDE MI PADRE FIESTA
 ¿Mañana quieres bailar?	MAÑANA TÚ BAILAR QUERER
-Mi hermana es muy egoísta	MI HERMANA EGOÍSTA MUCHO
+Mi hermana es muy egoísta	MI HERMANO MUJER EGOÍSTA MUCHO
 A su jefe le gusta la cerveza	SU JEFE CERVEZA GUSTAR
 Mi novio es muy tímido	MI NOVIO TÍMIDO MUCHO
 No quiero trabajar	YO TRABAJAR NO-QUERER
 No hay televisión en la cocina	COCINA TELEVISIÓN NO-HABER
-Su hermana es muy sensible	SU HERMANA SENSIBLE MUCHO
+Su hermana es muy sensible	SU HERMANO MUJER SENSIBLE MUCHO
 ¿Hoy quieres beber?	HOY TÚ BEBER QUERER
 ¿Dónde está tu televisión?	TU TELEVISIÓN DÓNDE
 ¿Por la tarde quieres cantar?	TARDE TÚ CANTAR QUERER
@@ -1384,12 +1384,12 @@ Hay un pasaporte en el colegio	COLEGIO PASAPORTE HABER
 No hay formulario en la montaña	MONTAÑA FORMULARIO NO-HABER
 Si mañana llueve, no descansamos	SI MAÑANA LLOVER, NOSOTROS DESCANSAR NO
 Mañana voy a estudiar	MAÑANA YO ESTUDIAR
-Tu abuela no está sorprendida	TU ABUELA SORPRENDIDO NO
-A tu tía le gusta el plátano	TU TÍA PLÁTANO GUSTAR
-Su hija me cae mal	SU HIJA YO NO-GUSTAR
+Tu abuela no está sorprendida	TU ABUELO MUJER SORPRENDIDO NO
+A tu tía le gusta el plátano	TU TÍO MUJER PLÁTANO GUSTAR
+Su hija me cae mal	SU HIJO MUJER YO NO-GUSTAR
 Si mañana hace frío, no nadamos	SI MAÑANA FRÍO, NOSOTROS NADAR NO
-Su tía acaba de jugar	SU TÍA JUGAR YA
-Tu hermana tiene ganas de trabajar	TU HERMANA TRABAJAR APETECER
+Su tía acaba de jugar	SU TÍO MUJER JUGAR YA
+Tu hermana tiene ganas de trabajar	TU HERMANO MUJER TRABAJAR APETECER
 Mañana hay que madrugar	MAÑANA MADRUGAR NECESITAR
 Su profesor vive en Inglaterra	SU PROFESOR INGLATERRA VIVIR
 Mi libro es pequeño	MI LIBRO PEQUEÑO
@@ -1398,7 +1398,7 @@ Tu tío es muy egoísta	TU TÍO EGOÍSTA MUCHO
 Por la tarde vamos a la universidad	TARDE NOSOTROS UNIVERSIDAD IR
 Das clase en el cine	TÚ CINE ENSEÑAR
 No nos gusta leer	NOSOTROS LEER NO-GUSTAR
-Por la noche mi hija no quiere jugar	NOCHE MI HIJA JUGAR NO-QUERER
+Por la noche mi hija no quiere jugar	NOCHE MI HIJO MUJER JUGAR NO-QUERER
 No estás triste	TÚ TRISTE NO
 Su hijo está en la asociación	SU HIJO ASOCIACIÓN
 Tu tío necesita un helado	TU TÍO HELADO NECESITAR
@@ -1409,7 +1409,7 @@ Acabas de esperar	TÚ ESPERAR YA
 Tengo que dormir	YO DORMIR DEBER
 Su primo quiere descansar	SU PRIMO DESCANSAR QUERER
 Hay un gorro en la tienda	TIENDA GORRO HABER
-Su tía vive en España	SU TÍA ESPAÑA VIVIR
+Su tía vive en España	SU TÍO MUJER ESPAÑA VIVIR
 ¿Por la tarde quieres escribir?	TARDE TÚ ESCRIBIR QUERER
 ¿Quieres viajar?	TÚ VIAJAR QUERER
 Hay un plato en el hospital	HOSPITAL PLATO HABER
@@ -1417,19 +1417,19 @@ Esta noche vas a leer	NOCHE TÚ LEER
 Tu hermano no está decepcionado	TU HERMANO DECEPCIONADO NO
 ¿Dónde está la clase?	CLASE DÓNDE
 Tu compañero tiene ganas de escribir	TU COMPAÑERO ESCRIBIR APETECER
-Llamo a su novia	YO SU NOVIA LLAMAR
+Llamo a su novia	YO SU NOVIO MUJER LLAMAR
 Queremos descansar	NOSOTROS DESCANSAR QUERER
 Hay que nadar	NADAR NECESITAR
-Invito a mi novia	YO MI NOVIA INVITAR
+Invito a mi novia	YO MI NOVIO MUJER INVITAR
 Mi jefe está aliviado	MI JEFE ALIVIADO
 Mi vestido es amarillo	MI VESTIDO AMARILLO
 Tienes ganas de nadar	TÚ NADAR APETECER
-El lunes tu tía vende un audífono	LUNES TU TÍA AUDÍFONO VENDER
+El lunes tu tía vende un audífono	LUNES TU TÍO MUJER AUDÍFONO VENDER
 Por la tarde tu padre usa una televisión	TARDE TU PADRE TELEVISIÓN USAR
 Hay un bolso en casa	CASA BOLSO HABER
 Si mañana hace frío, no madrugamos	SI MAÑANA FRÍO, NOSOTROS MADRUGAR NO
 ¿Dónde está tu cine?	TU CINE DÓNDE
-Su novia puede comer	SU NOVIA COMER PODER
+Su novia puede comer	SU NOVIO MUJER COMER PODER
 A mi tío le gusta votar	MI TÍO VOTAR GUSTAR
 Ayer tu hijo fue a la playa	AYER TU HIJO PLAYA IR
 Su nevera es rosa	SU NEVERA ROSA
@@ -1454,21 +1454,21 @@ Mañana mi madre está en casa	MAÑANA MI MADRE CASA
 Por la noche haces la cama	NOCHE TÚ CAMA PREPARAR
 Si mañana hace frío, no descansamos	SI MAÑANA FRÍO, NOSOTROS DESCANSAR NO
 Su hijo deja de comer	SU HIJO COMER DEJAR
-Mi hermana tiene ganas de jugar	MI HERMANA JUGAR APETECER
+Mi hermana tiene ganas de jugar	MI HERMANO MUJER JUGAR APETECER
 Me gusta la pizza	YO PIZZA GUSTAR
 Por la tarde tu compañero hace los deberes	TARDE TU COMPAÑERO DEBERES
 Por la noche hay que dormir	NOCHE DORMIR NECESITAR
 Tu madre me cae mal	TU MADRE YO NO-GUSTAR
 Visito a tu profesor	YO TU PROFESOR VISITAR
-Tu tía empieza a viajar	TU TÍA VIAJAR EMPEZAR
+Tu tía empieza a viajar	TU TÍO MUJER VIAJAR EMPEZAR
 Mañana tu novio no quiere comer	MAÑANA TU NOVIO COMER NO-QUERER
 Quieres correr	TÚ CORRER QUERER
 ¿El jueves quieres leer?	JUEVES TÚ LEER QUERER
-Mi novia está aburrida	MI NOVIA ABURRIDO
-Su tía es muy egoísta	SU TÍA EGOÍSTA MUCHO
+Mi novia está aburrida	MI NOVIO MUJER ABURRIDO
+Su tía es muy egoísta	SU TÍO MUJER EGOÍSTA MUCHO
 Su hermano vive en Francia	SU HERMANO FRANCIA VIVIR
 Mi amigo hace la comida	MI AMIGO COCINAR
-Hoy mi novia puede comer	HOY MI NOVIA COMER PODER
+Hoy mi novia puede comer	HOY MI NOVIO MUJER COMER PODER
 Hay que aprender	APRENDER NECESITAR
 Tu hijo tiene ganas de caminar	TU HIJO CAMINAR APETECER
 Si mañana llueve, no estudiamos	SI MAÑANA LLOVER, NOSOTROS ESTUDIAR NO
@@ -1482,24 +1482,24 @@ Mi primo acaba de conducir	MI PRIMO CONDUCIR YA
 No hay perro en la clase	CLASE PERRO NO-HABER
 Tu camisa es amarilla	TU CAMISA AMARILLO
 Estás decepcionado	TÚ DECEPCIONADO
-Su hermana hace los deberes	SU HERMANA DEBERES
-El domingo mi hermana está en la cocina	DOMINGO MI HERMANA COCINA
+Su hermana hace los deberes	SU HERMANO MUJER DEBERES
+El domingo mi hermana está en la cocina	DOMINGO MI HERMANO MUJER COCINA
 El lunes su compañero quiere salir	LUNES SU COMPAÑERO SALIR QUERER
 Mi jefe va a escribir	MI JEFE ESCRIBIR
-Hoy su tía compra un billete	HOY SU TÍA BILLETE COMPRAR
+Hoy su tía compra un billete	HOY SU TÍO MUJER BILLETE COMPRAR
 Hay un plato en la reunión	REUNIÓN PLATO HABER
 No queremos salir	NOSOTROS SALIR NO-QUERER
 Tu silla es amarilla	TU SILLA AMARILLO
 Tu hijo va a la tienda	TU HIJO TIENDA IR
 Hoy tu madre sigue madrugando	HOY TU MADRE MADRUGAR SEGUIR
-Mi hermana tiene una oveja	MI HERMANA OVEJA TENER
+Mi hermana tiene una oveja	MI HERMANO MUJER OVEJA TENER
 ¿Dónde está tu reloj?	TU RELOJ DÓNDE
 Si mañana llueve, no caminamos	SI MAÑANA LLOVER, NOSOTROS CAMINAR NO
 Acabamos de viajar	NOSOTROS VIAJAR YA
 ¿Quién va a conducir?	CONDUCIR QUIÉN
 Hoy su padre está en la fiesta	HOY SU PADRE FIESTA
 Ayer fuiste al ayuntamiento	AYER TÚ AYUNTAMIENTO IR
-Mi tía bebe vino	MI TÍA VINO BEBER
+Mi tía bebe vino	MI TÍO MUJER VINO BEBER
 Necesitas una sopa	TÚ SOPA NECESITAR
 El sábado ayudo a mi padre	SÁBADO YO MI PADRE AYUDAR
 Hoy tu amigo tiene un bolso	HOY TU AMIGO BOLSO TENER
@@ -1507,14 +1507,14 @@ Empezamos a beber	NOSOTROS BEBER EMPEZAR
 El martes mi hijo puede caminar	MARTES MI HIJO CAMINAR PODER
 ¿Dónde está la farmacia?	FARMACIA DÓNDE
 Hoy doy clase en el colegio	HOY YO COLEGIO ENSEÑAR
-Invito a su abuela	YO SU ABUELA INVITAR
+Invito a su abuela	YO SU ABUELO MUJER INVITAR
 Su primo acaba de leer	SU PRIMO LEER YA
 Su primo vuelve a signar	SU PRIMO SIGNAR VOLVER
-Mi novia vive en Francia	MI NOVIA FRANCIA VIVIR
-Mi abuela no puede nadar	MI ABUELA NADAR NO-PODER
+Mi novia vive en Francia	MI NOVIO MUJER FRANCIA VIVIR
+Mi abuela no puede nadar	MI ABUELO MUJER NADAR NO-PODER
 Por la tarde estamos en la estación	TARDE NOSOTROS ESTACIÓN
 ¿Cuándo vas a estudiar?	TÚ ESTUDIAR CUÁNDO
-El lunes mi abuela va a signar	LUNES MI ABUELA SIGNAR
+El lunes mi abuela va a signar	LUNES MI ABUELO MUJER SIGNAR
 ¿Dónde vas a dormir?	TÚ DORMIR DÓNDE
 Haces cola	TÚ COLA
 Me gusta el arroz	YO ARROZ GUSTAR
@@ -1522,14 +1522,14 @@ Hoy empezamos a llegar	HOY NOSOTROS LLEGAR EMPEZAR
 Su vestido es marrón	SU VESTIDO MARRÓN
 Por la tarde tu madre quiere un regalo	TARDE TU MADRE REGALO QUERER
 ¿Dónde está mi playa?	MI PLAYA DÓNDE
-Por la noche tu hermana compra un abrigo	NOCHE TU HERMANA ABRIGO COMPRAR
+Por la noche tu hermana compra un abrigo	NOCHE TU HERMANO MUJER ABRIGO COMPRAR
 El jueves das clase en el colegio	JUEVES TÚ COLEGIO ENSEÑAR
 ¿Dónde está mi asociación?	MI ASOCIACIÓN DÓNDE
 ¿Quién va a caminar?	CAMINAR QUIÉN
 Acabo de madrugar	YO MADRUGAR YA
 Mañana vas a viajar	MAÑANA TÚ VIAJAR
 Su novio tiene un ratón	SU NOVIO RATÓN TENER
-Su novia no está contenta	SU NOVIA CONTENTO NO
+Su novia no está contenta	SU NOVIO MUJER CONTENTO NO
 Tu novio tiene ganas de descansar	TU NOVIO DESCANSAR APETECER
 No hay vaca en la montaña	MONTAÑA VACA NO-HABER
 Mi hijo acaba de cocinar	MI HIJO COCINAR YA
@@ -1549,23 +1549,23 @@ Mi amigo va al hospital	MI AMIGO HOSPITAL IR
 Mañana estamos en la montaña	MAÑANA NOSOTROS MONTAÑA
 Tenemos ganas de esperar	NOSOTROS ESPERAR APETECER
 Ayer fuiste a la estación	AYER TÚ ESTACIÓN IR
-Por la noche su tía tiene que leer	NOCHE SU TÍA LEER DEBER
+Por la noche su tía tiene que leer	NOCHE SU TÍO MUJER LEER DEBER
 Podemos salir	NOSOTROS SALIR PODER
 Tengo un gato	YO GATO TENER
-Mi hija hace deporte	MI HIJA DEPORTE
-Su abuela está en la estación	SU ABUELA ESTACIÓN
+Mi hija hace deporte	MI HIJO MUJER DEPORTE
+Su abuela está en la estación	SU ABUELO MUJER ESTACIÓN
 ¿Dónde está mi mensaje?	MI MENSAJE DÓNDE
 Acabas de dormir	TÚ DORMIR YA
 ¿Dónde está la playa?	PLAYA DÓNDE
 Mi contrato es importante	MI CONTRATO IMPORTANTE
 Su padre va a descansar	SU PADRE DESCANSAR
 Si mañana hace frío, no salimos	SI MAÑANA FRÍO, NOSOTROS SALIR NO
-Tu hija me cae bien	TU HIJA YO GUSTAR
+Tu hija me cae bien	TU HIJO MUJER YO GUSTAR
 Tenemos un gato	NOSOTROS GATO TENER
 Mañana su primo está decepcionado	MAÑANA SU PRIMO DECEPCIONADO
 Mi primo es muy egoísta	MI PRIMO EGOÍSTA MUCHO
 Estamos en el banco	NOSOTROS BANCO
-Mi tía está en la oficina	MI TÍA OFICINA
+Mi tía está en la oficina	MI TÍO MUJER OFICINA
 Bebes zumo	TÚ ZUMO BEBER
 Hay una cámara en la reunión	REUNIÓN CÁMARA HABER
 ¿Mañana quieres beber?	MAÑANA TÚ BEBER QUERER
@@ -1579,16 +1579,16 @@ No hay cuchara en la clase	CLASE CUCHARA NO-HABER
 Su hermano me cae mal	SU HERMANO YO NO-GUSTAR
 Por la tarde seguimos llorando	TARDE NOSOTROS LLORAR SEGUIR
 Hay un libro en la estación	ESTACIÓN LIBRO HABER
-Esta noche su tía va a nadar	NOCHE SU TÍA NADAR
+Esta noche su tía va a nadar	NOCHE SU TÍO MUJER NADAR
 Tu hijo me cae mal	TU HIJO YO NO-GUSTAR
-Su abuela compra una nevera	SU ABUELA NEVERA COMPRAR
+Su abuela compra una nevera	SU ABUELO MUJER NEVERA COMPRAR
 ¿El jueves quieres conducir?	JUEVES TÚ CONDUCIR QUERER
 Mañana tu primo sigue llegando	MAÑANA TU PRIMO LLEGAR SEGUIR
 Tu vaso es diferente	TU VASO DIFERENTE
 No nos gusta signar	NOSOTROS SIGNAR NO-GUSTAR
 A mi profesor le gusta comer	MI PROFESOR COMER GUSTAR
 ¿Dónde vas a signar?	TÚ SIGNAR DÓNDE
-Ayer su abuela fue a la universidad	AYER SU ABUELA UNIVERSIDAD IR
+Ayer su abuela fue a la universidad	AYER SU ABUELO MUJER UNIVERSIDAD IR
 No hay vestido en casa	CASA VESTIDO NO-HABER
 Necesitas galleta	TÚ GALLETA NECESITAR
 Estamos en el cine	NOSOTROS CINE
@@ -1610,8 +1610,8 @@ Me gusta beber	YO BEBER GUSTAR
 Tu madre tiene ganas de dormir	TU MADRE DORMIR APETECER
 Hay un vestido en la playa	PLAYA VESTIDO HABER
 Mi tío vive en España	MI TÍO ESPAÑA VIVIR
-Por la tarde su novia da clase en la universidad	TARDE SU NOVIA UNIVERSIDAD ENSEÑAR
-Tu hija es muy alta	TU HIJA ALTO MUCHO
+Por la tarde su novia da clase en la universidad	TARDE SU NOVIO MUJER UNIVERSIDAD ENSEÑAR
+Tu hija es muy alta	TU HIJO MUJER ALTO MUCHO
 El domingo empiezas a aprender	DOMINGO TÚ APRENDER EMPEZAR
 Su vecino me cae mal	SU VECINO YO NO-GUSTAR
 Te gusta el pescado	TÚ PESCADO GUSTAR
@@ -1620,7 +1620,7 @@ Tu hijo tiene ganas de beber	TU HIJO BEBER APETECER
 Su jefe tiene que dormir	SU JEFE DORMIR DEBER
 ¿El lunes quieres leer?	LUNES TÚ LEER QUERER
 Su madre está en la clase	SU MADRE CLASE
-Mañana mi abuela no tiene bolígrafo	MAÑANA MI ABUELA BOLÍGRAFO NO-TENER
+Mañana mi abuela no tiene bolígrafo	MAÑANA MI ABUELO MUJER BOLÍGRAFO NO-TENER
 Seguimos aprendiendo	NOSOTROS APRENDER SEGUIR
 Acabamos de estudiar	NOSOTROS ESTUDIAR YA
 Mi compañero es muy sensible	MI COMPAÑERO SENSIBLE MUCHO
@@ -1628,23 +1628,23 @@ Su silla es marrón	SU SILLA MARRÓN
 Estoy nervioso	YO NERVIOSO
 Quieres viajar	TÚ VIAJAR QUERER
 Por la noche hacemos una foto	NOCHE NOSOTROS FOTO
-Su novia acaba de nadar	SU NOVIA NADAR YA
+Su novia acaba de nadar	SU NOVIO MUJER NADAR YA
 Tienes un cerdo	TÚ CERDO TENER
 Tienes ganas de beber	TÚ BEBER APETECER
 El lunes vamos a beber	LUNES NOSOTROS BEBER
-Mi hija me cae bien	MI HIJA YO GUSTAR
+Mi hija me cae bien	MI HIJO MUJER YO GUSTAR
 Por la noche tu tío está en la montaña	NOCHE TU TÍO MONTAÑA
 El domingo hago la cama	DOMINGO YO CAMA PREPARAR
 Tu abuelo está en el ayuntamiento	TU ABUELO AYUNTAMIENTO
 Su compañero me cae bien	SU COMPAÑERO YO GUSTAR
 Tu madre no está aburrida	TU MADRE ABURRIDO NO
 ¿Cuándo vas a correr?	TÚ CORRER CUÁNDO
-Hoy espero a su hija	HOY YO SU HIJA ESPERAR
+Hoy espero a su hija	HOY YO SU HIJO MUJER ESPERAR
 Conozco a su abuelo	YO SU ABUELO CONOCER
 No hay vaca en el ayuntamiento	AYUNTAMIENTO VACA NO-HABER
 Su tío es muy tímido	SU TÍO TÍMIDO MUCHO
 No te gusta la verdura	TÚ VERDURA NO-GUSTAR
-Su novia me cae bien	SU NOVIA YO GUSTAR
+Su novia me cae bien	SU NOVIO MUJER YO GUSTAR
 Por la tarde estamos enfadados	TARDE NOSOTROS ENFADADO
 Ayer fuiste a la montaña	AYER TÚ MONTAÑA IR
 El miércoles hago deporte	MIÉRCOLES YO DEPORTE
@@ -1659,13 +1659,13 @@ Hoy necesitamos queso	HOY NOSOTROS QUESO NECESITAR
 Comemos helado	NOSOTROS HELADO COMER
 Su profesor acaba de nadar	SU PROFESOR NADAR YA
 Voy a dormir	YO DORMIR
-Tu novia vive en Italia	TU NOVIA ITALIA VIVIR
+Tu novia vive en Italia	TU NOVIO MUJER ITALIA VIVIR
 Su jefe tiene ganas de signar	SU JEFE SIGNAR APETECER
 Hoy tu hijo da clase en el ayuntamiento	HOY TU HIJO AYUNTAMIENTO ENSEÑAR
 Por la tarde no estoy contento	TARDE YO CONTENTO NO
 Su primo es muy sordo	SU PRIMO SORDO MUCHO
 Tu amigo está orgulloso	TU AMIGO ORGULLOSO
-Ayer tu tía fue al hotel	AYER TU TÍA HOTEL IR
+Ayer tu tía fue al hotel	AYER TU TÍO MUJER HOTEL IR
 Por la tarde das clase en el colegio	TARDE TÚ COLEGIO ENSEÑAR
 Hay un pasaporte en la clase	CLASE PASAPORTE HABER
 Invito a mi compañero	YO MI COMPAÑERO INVITAR
@@ -1674,22 +1674,22 @@ Hoy mi hermano hace deporte	HOY MI HERMANO DEPORTE
 ¿Dónde está la mesa?	MESA DÓNDE
 Tengo ganas de escribir	YO ESCRIBIR APETECER
 Hoy mi amigo no puede caminar	HOY MI AMIGO CAMINAR NO-PODER
-Su tía tiene un caballo	SU TÍA CABALLO TENER
+Su tía tiene un caballo	SU TÍO MUJER CABALLO TENER
 Hay una vaca en la montaña	MONTAÑA VACA HABER
 Encuentras tu vestido	TÚ TU VESTIDO ENCONTRAR
-Por la noche tu hermana puede madrugar	NOCHE TU HERMANA MADRUGAR PODER
+Por la noche tu hermana puede madrugar	NOCHE TU HERMANO MUJER MADRUGAR PODER
 Por la tarde vuelvo a escribir	TARDE YO ESCRIBIR VOLVER
 No pierdo su móvil	YO SU MÓVIL PERDER NO
 Su novio es muy simpático	SU NOVIO SIMPÁTICO MUCHO
-Por la tarde su hija no sabe llorar	TARDE SU HIJA LLORAR NO-SABER
+Por la tarde su hija no sabe llorar	TARDE SU HIJO MUJER LLORAR NO-SABER
 Hay un paraguas en la cocina	COCINA PARAGUAS HABER
 Mi vestido es bonito	MI VESTIDO BONITO
 Tenemos que leer	NOSOTROS LEER DEBER
 Estás en la farmacia	TÚ FARMACIA
 Tu compañero me cae bien	TU COMPAÑERO YO GUSTAR
 Por la noche estoy en la reunión	NOCHE YO REUNIÓN
-Tu tía vive en Francia	TU TÍA FRANCIA VIVIR
-El lunes su tía va a nadar	LUNES SU TÍA NADAR
+Tu tía vive en Francia	TU TÍO MUJER FRANCIA VIVIR
+El lunes su tía va a nadar	LUNES SU TÍO MUJER NADAR
 No estoy decepcionado	YO DECEPCIONADO NO
 Mañana tu primo va a correr	MAÑANA TU PRIMO CORRER
 Necesito manzana	YO MANZANA NECESITAR
@@ -1704,20 +1704,20 @@ Vuelves a votar	TÚ VOTAR VOLVER
 Mañana hay que correr	MAÑANA CORRER NECESITAR
 Tengo que nadar	YO NADAR DEBER
 Necesitamos un pan	NOSOTROS PAN NECESITAR
-Mi hermana está en la tienda	MI HERMANA TIENDA
+Mi hermana está en la tienda	MI HERMANO MUJER TIENDA
 Acabo de leer	YO LEER YA
 Mi profesor está en la reunión	MI PROFESOR REUNIÓN
 ¿Quién va a llorar?	LLORAR QUIÉN
 Su vecino vive en Italia	SU VECINO ITALIA VIVIR
 Tu tío vive en Francia	TU TÍO FRANCIA VIVIR
-Tu hija me cae mal	TU HIJA YO NO-GUSTAR
+Tu hija me cae mal	TU HIJO MUJER YO NO-GUSTAR
 Por la tarde su abuelo hace los deberes	TARDE SU ABUELO DEBERES
-Tu abuela está en el banco	TU ABUELA BANCO
+Tu abuela está en el banco	TU ABUELO MUJER BANCO
 Por la tarde tengo un regalo	TARDE YO REGALO TENER
-Tu tía sigue cantando	TU TÍA CANTAR SEGUIR
-Hoy su abuela sigue jugando	HOY SU ABUELA JUGAR SEGUIR
+Tu tía sigue cantando	TU TÍO MUJER CANTAR SEGUIR
+Hoy su abuela sigue jugando	HOY SU ABUELO MUJER JUGAR SEGUIR
 Hay un bolígrafo en el hospital	HOSPITAL BOLÍGRAFO HABER
-Tu tía quiere esperar	TU TÍA ESPERAR QUERER
+Tu tía quiere esperar	TU TÍO MUJER ESPERAR QUERER
 Acabas de correr	TÚ CORRER YA
 Mi compañero tiene una vaca	MI COMPAÑERO VACA TENER
 Mi padre quiere leche	MI PADRE LECHE QUERER
@@ -1732,8 +1732,8 @@ Su vaso es marrón	SU VASO MARRÓN
 Por la tarde das clase en el hotel	TARDE TÚ HOTEL ENSEÑAR
 Por la tarde su compañero sigue llegando	TARDE SU COMPAÑERO LLEGAR SEGUIR
 El sábado vamos al banco	SÁBADO NOSOTROS BANCO IR
-Hoy busco a mi hija	HOY YO MI HIJA BUSCAR
-Esta noche su hija va a estudiar	NOCHE SU HIJA ESTUDIAR
+Hoy busco a mi hija	HOY YO MI HIJO MUJER BUSCAR
+Esta noche su hija va a estudiar	NOCHE SU HIJO MUJER ESTUDIAR
 Mañana estoy en la fiesta	MAÑANA YO FIESTA
 Tienes que conducir	TÚ CONDUCIR DEBER
 ¿Dónde está mi oficina?	MI OFICINA DÓNDE
@@ -1741,17 +1741,17 @@ Si mañana hace frío, no bailamos	SI MAÑANA FRÍO, NOSOTROS BAILAR NO
 Tu padre está nervioso	TU PADRE NERVIOSO
 Sueles nadar	TÚ NADAR SOLER
 Si mañana hace calor, no comemos	SI MAÑANA CALOR, NOSOTROS COMER NO
-Tu abuela es muy alta	TU ABUELA ALTO MUCHO
+Tu abuela es muy alta	TU ABUELO MUJER ALTO MUCHO
 Tu nevera es verde	TU NEVERA VERDE
 Su abuelo está en el restaurante	SU ABUELO RESTAURANTE
 Tu padre va al restaurante	TU PADRE RESTAURANTE IR
 Por la tarde tienes un billete	TARDE TÚ BILLETE TENER
 Mi novio hace la compra	MI NOVIO COMPRAR
-Mañana su novia vuelve a cocinar	MAÑANA SU NOVIA COCINAR VOLVER
+Mañana su novia vuelve a cocinar	MAÑANA SU NOVIO MUJER COCINAR VOLVER
 Mi abuelo me cae bien	MI ABUELO YO GUSTAR
 A su profesor le gusta el helado	SU PROFESOR HELADO GUSTAR
 No te gusta conducir	TÚ CONDUCIR NO-GUSTAR
-Hoy su tía no usa una llave	HOY SU TÍA LLAVE USAR NO
+Hoy su tía no usa una llave	HOY SU TÍO MUJER LLAVE USAR NO
 Tu regalo es bonito	TU REGALO BONITO
 Tenemos ganas de salir	NOSOTROS SALIR APETECER
 Tu tío me cae bien	TU TÍO YO GUSTAR
@@ -1775,37 +1775,37 @@ Mi padre es muy humilde	MI PADRE HUMILDE MUCHO
 Estás nervioso	TÚ NERVIOSO
 Su bolígrafo es amarillo	SU BOLÍGRAFO AMARILLO
 Por la tarde conozco a mi padre	TARDE YO MI PADRE CONOCER
-El lunes tu tía va a aprender	LUNES TU TÍA APRENDER
-Espero a tu hija	YO TU HIJA ESPERAR
+El lunes tu tía va a aprender	LUNES TU TÍO MUJER APRENDER
+Espero a tu hija	YO TU HIJO MUJER ESPERAR
 Su profesor tiene un pez	SU PROFESOR PEZ TENER
 Mañana mi tío hace la cama	MAÑANA MI TÍO CAMA PREPARAR
 Por la noche no sabes estudiar	NOCHE TÚ ESTUDIAR NO-SABER
 Mi hijo tiene ganas de esperar	MI HIJO ESPERAR APETECER
 Vuelves a salir	TÚ SALIR VOLVER
 Ayer su jefe fue a la playa	AYER SU JEFE PLAYA IR
-Por la tarde tu hija quiere descansar	TARDE TU HIJA DESCANSAR QUERER
-Su novia no está enferma	SU NOVIA ENFERMO NO
+Por la tarde tu hija quiere descansar	TARDE TU HIJO MUJER DESCANSAR QUERER
+Su novia no está enferma	SU NOVIO MUJER ENFERMO NO
 Su vecino está en la farmacia	SU VECINO FARMACIA
-Mañana invito a su hija	MAÑANA YO SU HIJA INVITAR
+Mañana invito a su hija	MAÑANA YO SU HIJO MUJER INVITAR
 Vamos a la clase	NOSOTROS CLASE IR
 Tenemos ganas de conducir	NOSOTROS CONDUCIR APETECER
 Mi novio vive en España	MI NOVIO ESPAÑA VIVIR
 Voy a comer	YO COMER
-Mañana mi tía está en la clase	MAÑANA MI TÍA CLASE
+Mañana mi tía está en la clase	MAÑANA MI TÍO MUJER CLASE
 Mi novio quiere descansar	MI NOVIO DESCANSAR QUERER
 Su hermano hace la cama	SU HERMANO CAMA PREPARAR
 Su abuelo suele jugar	SU ABUELO JUGAR SOLER
 Mañana su abuelo quiere un gorro	MAÑANA SU ABUELO GORRO QUERER
 Vivimos en Francia	NOSOTROS FRANCIA VIVIR
-Por la noche mi hermana hace cola	NOCHE MI HERMANA COLA
+Por la noche mi hermana hace cola	NOCHE MI HERMANO MUJER COLA
 ¿Mañana quieres estudiar?	MAÑANA TÚ ESTUDIAR QUERER
 Hoy hay que signar	HOY SIGNAR NECESITAR
-El lunes entiendo a su hermana	LUNES YO SU HERMANA ENTENDER
-Mi abuela está en la playa	MI ABUELA PLAYA
+El lunes entiendo a su hermana	LUNES YO SU HERMANO MUJER ENTENDER
+Mi abuela está en la playa	MI ABUELO MUJER PLAYA
 Por la noche su profesor está en el colegio	NOCHE SU PROFESOR COLEGIO
 Estamos sorprendidos	NOSOTROS SORPRENDIDO
 Hay una llave en la montaña	MONTAÑA LLAVE HABER
-Mi abuela tiene un perro	MI ABUELA PERRO TENER
+Mi abuela tiene un perro	MI ABUELO MUJER PERRO TENER
 Ayer mi profesor compró leche	AYER MI PROFESOR LECHE COMPRAR
 Tu hermano me cae bien	TU HERMANO YO GUSTAR
 Mi primo acaba de beber	MI PRIMO BEBER YA
@@ -1826,7 +1826,7 @@ No me gusta el café	YO CAFÉ NO-GUSTAR
 A mi primo le gusta el queso	MI PRIMO QUESO GUSTAR
 Damos clase en la tienda	NOSOTROS TIENDA ENSEÑAR
 Por la tarde su hijo no sabe escribir	TARDE SU HIJO ESCRIBIR NO-SABER
-Tu novia no puede nadar	TU NOVIA NADAR NO-PODER
+Tu novia no puede nadar	TU NOVIO MUJER NADAR NO-PODER
 Mi madre me cae mal	MI MADRE YO NO-GUSTAR
 Si mañana hace frío, no escribimos	SI MAÑANA FRÍO, NOSOTROS ESCRIBIR NO
 Tengo ganas de descansar	YO DESCANSAR APETECER
@@ -1837,7 +1837,7 @@ Hay un regalo en la universidad	UNIVERSIDAD REGALO HABER
 Tu novio sigue llorando	TU NOVIO LLORAR SEGUIR
 Mañana vas a cantar	MAÑANA TÚ CANTAR
 Tenemos una oveja	NOSOTROS OVEJA TENER
-Mi tía tiene una vaca	MI TÍA VACA TENER
+Mi tía tiene una vaca	MI TÍO MUJER VACA TENER
 Mi compañero va a la clase	MI COMPAÑERO CLASE IR
 Mi amigo da clase en la farmacia	MI AMIGO FARMACIA ENSEÑAR
 Su primo vive en Italia	SU PRIMO ITALIA VIVIR
@@ -1856,18 +1856,18 @@ Mi móvil es gris	MI MÓVIL GRIS
 Mañana tu primo da clase en el colegio	MAÑANA TU PRIMO COLEGIO ENSEÑAR
 El miércoles estás enfermo	MIÉRCOLES TÚ ENFERMO
 El sábado estás en la playa	SÁBADO TÚ PLAYA
-Tu novia hace una foto	TU NOVIA FOTO
-Mi novia puede esperar	MI NOVIA ESPERAR PODER
-Su hermana vuelve a jugar	SU HERMANA JUGAR VOLVER
+Tu novia hace una foto	TU NOVIO MUJER FOTO
+Mi novia puede esperar	MI NOVIO MUJER ESPERAR PODER
+Su hermana vuelve a jugar	SU HERMANO MUJER JUGAR VOLVER
 Mi profesor hace los deberes	MI PROFESOR DEBERES
 Mañana su hijo deja de aprender	MAÑANA SU HIJO APRENDER DEJAR
 Su tío suele llorar	SU TÍO LLORAR SOLER
-Tu tía vive en Italia	TU TÍA ITALIA VIVIR
+Tu tía vive en Italia	TU TÍO MUJER ITALIA VIVIR
 Mi cuchara es rosa	MI CUCHARA ROSA
 Mi abuelo es muy oyente	MI ABUELO OYENTE MUCHO
 Quieres aprender	TÚ APRENDER QUERER
 Mi coche es importante	MI COCHE IMPORTANTE
-Su novia es muy tímida	SU NOVIA TÍMIDO MUCHO
+Su novia es muy tímida	SU NOVIO MUJER TÍMIDO MUCHO
 Hoy mi hermano está contento	HOY MI HERMANO CONTENTO
 Mi abuelo vive en España	MI ABUELO ESPAÑA VIVIR
 ¿Por la tarde quieres esperar?	TARDE TÚ ESPERAR QUERER
@@ -1881,11 +1881,11 @@ Hay un billete en la reunión	REUNIÓN BILLETE HABER
 ¿Por qué quieres escribir?	TÚ ESCRIBIR QUERER POR-QUÉ
 Vuelvo a jugar	YO JUGAR VOLVER
 Hay un billete en el hotel	HOTEL BILLETE HABER
-Mi novia me cae mal	MI NOVIA YO NO-GUSTAR
+Mi novia me cae mal	MI NOVIO MUJER YO NO-GUSTAR
 No necesitamos un formulario	NOSOTROS FORMULARIO NO-NECESITAR
 Hoy mi novio no quiere un bolso	HOY MI NOVIO BOLSO QUERER NO
 Acabo de cantar	YO CANTAR YA
-Su tía acaba de correr	SU TÍA CORRER YA
+Su tía acaba de correr	SU TÍO MUJER CORRER YA
 Tu amigo no sabe llegar	TU AMIGO LLEGAR NO-SABER
 ¿Dónde está mi abrigo?	MI ABRIGO DÓNDE
 Mañana espero a su hermano	MAÑANA YO SU HERMANO ESPERAR
@@ -1901,7 +1901,7 @@ Su ordenador es negro	SU ORDENADOR NEGRO
 Quieres bailar	TÚ BAILAR QUERER
 Ayer tu tío fue al restaurante	AYER TU TÍO RESTAURANTE IR
 ¿Dónde está tu casa?	TU CASA DÓNDE
-Mi novia pierde su llave	MI NOVIA SU LLAVE PERDER
+Mi novia pierde su llave	MI NOVIO MUJER SU LLAVE PERDER
 Si mañana hace sol, no lloramos	SI MAÑANA SOL, NOSOTROS LLORAR NO
 Por la noche su novio da clase en el banco	NOCHE SU NOVIO BANCO ENSEÑAR
 Mi jefe tiene ganas de descansar	MI JEFE DESCANSAR APETECER
@@ -1910,14 +1910,14 @@ Por la noche estás preocupado	NOCHE TÚ PREOCUPADO
 Ayer su amigo fue al colegio	AYER SU AMIGO COLEGIO IR
 El domingo su madre no usa un contrato	DOMINGO SU MADRE CONTRATO USAR NO
 Tu amigo compra una carne	TU AMIGO CARNE COMPRAR
-Mi abuela hace la cama	MI ABUELA CAMA PREPARAR
+Mi abuela hace la cama	MI ABUELO MUJER CAMA PREPARAR
 Necesitas pan	TÚ PAN NECESITAR
 Hoy no estamos aliviados	HOY NOSOTROS ALIVIADO NO
 El lunes no quiero llegar	LUNES YO LLEGAR NO-QUERER
-Su tía hace la compra	SU TÍA COMPRAR
+Su tía hace la compra	SU TÍO MUJER COMPRAR
 Entiendo a su profesor	YO SU PROFESOR ENTENDER
 Tu novio usa un abrigo	TU NOVIO ABRIGO USAR
-Su novia tiene un ratón	SU NOVIA RATÓN TENER
+Su novia tiene un ratón	SU NOVIO MUJER RATÓN TENER
 Hay una camisa en la asociación	ASOCIACIÓN CAMISA HABER
 Tu abuelo tiene un conejo	TU ABUELO CONEJO TENER
 Ayer compré vino	AYER YO VINO COMPRAR
@@ -1927,7 +1927,7 @@ Mi hijo puede escribir	MI HIJO ESCRIBIR PODER
 Bebo café	YO CAFÉ BEBER
 Mi primo necesita galleta	MI PRIMO GALLETA NECESITAR
 Hoy estoy sorprendido	HOY YO SORPRENDIDO
-Tu hermana cocina una pizza	TU HERMANA PIZZA COCINAR
+Tu hermana cocina una pizza	TU HERMANO MUJER PIZZA COCINAR
 Si mañana hace sol, no bailamos	SI MAÑANA SOL, NOSOTROS BAILAR NO
 Su mensaje es cómodo	SU MENSAJE CÓMODO
 Si mañana hace calor, no bebemos	SI MAÑANA CALOR, NOSOTROS BEBER NO
@@ -1950,11 +1950,11 @@ Su hijo vive en Inglaterra	SU HIJO INGLATERRA VIVIR
 Estás en el hospital	TÚ HOSPITAL
 Tu compañero tiene ganas de nadar	TU COMPAÑERO NADAR APETECER
 Su padre tiene que cantar	SU PADRE CANTAR DEBER
-Visito a tu hermana	YO TU HERMANA VISITAR
-El miércoles mi abuela está en el hospital	MIÉRCOLES MI ABUELA HOSPITAL
+Visito a tu hermana	YO TU HERMANO MUJER VISITAR
+El miércoles mi abuela está en el hospital	MIÉRCOLES MI ABUELO MUJER HOSPITAL
 Su libro es viejo	SU LIBRO VIEJO
 Necesitas un paraguas	TÚ PARAGUAS NECESITAR
-Mañana llamo a tu hermana	MAÑANA YO TU HERMANA LLAMAR
+Mañana llamo a tu hermana	MAÑANA YO TU HERMANO MUJER LLAMAR
 No sé correr	YO CORRER NO-SABER
 Tengo una cama	YO CAMA TENER
 Ayer su profesor quiso leche	AYER SU PROFESOR LECHE QUERER
@@ -1966,7 +1966,7 @@ Mi coche es blanco	MI COCHE BLANCO
 Mi novio va a trabajar	MI NOVIO TRABAJAR
 El lunes su novio va a jugar	LUNES SU NOVIO JUGAR
 Hoy sigues estudiando	HOY TÚ ESTUDIAR SEGUIR
-Ayer su abuela fue a casa	AYER SU ABUELA CASA IR
+Ayer su abuela fue a casa	AYER SU ABUELO MUJER CASA IR
 Hay un ratón en la asociación	ASOCIACIÓN RATÓN HABER
 No hay abrigo en el colegio	COLEGIO ABRIGO NO-HABER
 Mañana mi jefe está en la playa	MAÑANA MI JEFE PLAYA
@@ -1974,27 +1974,27 @@ Compramos un audífono	NOSOTROS AUDÍFONO COMPRAR
 Pierdo tu billete	YO TU BILLETE PERDER
 Por la tarde mi novio no sabe aprender	TARDE MI NOVIO APRENDER NO-SABER
 Tenemos que viajar	NOSOTROS VIAJAR DEBER
-Su abuela es muy oyente	SU ABUELA OYENTE MUCHO
+Su abuela es muy oyente	SU ABUELO MUJER OYENTE MUCHO
 Tu billete es amarillo	TU BILLETE AMARILLO
 El miércoles quieres llorar	MIÉRCOLES TÚ LLORAR QUERER
 Mi madre es muy tímida	MI MADRE TÍMIDO MUCHO
 Vamos a la oficina	NOSOTROS OFICINA IR
 Quiero leer	YO LEER QUERER
 Por la noche no puedo beber	NOCHE YO BEBER NO-PODER
-Espero a mi hija	YO MI HIJA ESPERAR
+Espero a mi hija	YO MI HIJO MUJER ESPERAR
 Si mañana hace sol, no escribimos	SI MAÑANA SOL, NOSOTROS ESCRIBIR NO
 Por la tarde hay que caminar	TARDE CAMINAR NECESITAR
 Por la tarde su hijo no puede escribir	TARDE SU HIJO ESCRIBIR NO-PODER
 Su hijo está en el hospital	SU HIJO HOSPITAL
 Tu amigo puede leer	TU AMIGO LEER PODER
-Mi abuela hace los deberes	MI ABUELA DEBERES
+Mi abuela hace los deberes	MI ABUELO MUJER DEBERES
 ¿Dónde está tu restaurante?	TU RESTAURANTE DÓNDE
 No estás aliviado	TÚ ALIVIADO NO
 Esta noche su hijo va a llegar	NOCHE SU HIJO LLEGAR
-Mañana su abuela compra una mesa	MAÑANA SU ABUELA MESA COMPRAR
+Mañana su abuela compra una mesa	MAÑANA SU ABUELO MUJER MESA COMPRAR
 Hay un pantalón en la tienda	TIENDA PANTALÓN HABER
 A mi madre le gusta la fruta	MI MADRE FRUTA GUSTAR
-Hoy tu novia deja de estudiar	HOY TU NOVIA ESTUDIAR DEJAR
+Hoy tu novia deja de estudiar	HOY TU NOVIO MUJER ESTUDIAR DEJAR
 Mañana tu tío va a viajar	MAÑANA TU TÍO VIAJAR
 Estoy en el colegio	YO COLEGIO
 Mañana tu padre está decepcionado	MAÑANA TU PADRE DECEPCIONADO
@@ -2002,11 +2002,11 @@ Tu compañero hace deporte	TU COMPAÑERO DEPORTE
 Estoy en el cine	YO CINE
 Si mañana hace frío, no votamos	SI MAÑANA FRÍO, NOSOTROS VOTAR NO
 Nos gusta caminar	NOSOTROS CAMINAR GUSTAR
-Mañana mi hija está en el banco	MAÑANA MI HIJA BANCO
+Mañana mi hija está en el banco	MAÑANA MI HIJO MUJER BANCO
 ¿Cuándo vas a leer?	TÚ LEER CUÁNDO
 Si mañana hace frío, no estudiamos	SI MAÑANA FRÍO, NOSOTROS ESTUDIAR NO
 ¿Dónde está mi vaso?	MI VASO DÓNDE
-Mi hija es muy oyente	MI HIJA OYENTE MUCHO
+Mi hija es muy oyente	MI HIJO MUJER OYENTE MUCHO
 Por la noche su tío puede salir	NOCHE SU TÍO SALIR PODER
 Hay una nevera en el banco	BANCO NEVERA HABER
 Tu profesor tiene un pájaro	TU PROFESOR PÁJARO TENER
@@ -2014,22 +2014,22 @@ Tu cama es rosa	TU CAMA ROSA
 Ayer fui a la estación	AYER YO ESTACIÓN IR
 Por la noche tu primo está enfermo	NOCHE TU PRIMO ENFERMO
 Estoy en casa	YO CASA
-Su hermana me cae mal	SU HERMANA YO NO-GUSTAR
+Su hermana me cae mal	SU HERMANO MUJER YO NO-GUSTAR
 Tu primo tiene una oveja	TU PRIMO OVEJA TENER
 ¿Quieres leer?	TÚ LEER QUERER
-Su tía está enferma	SU TÍA ENFERMO
-Su hija va a madrugar	SU HIJA MADRUGAR
+Su tía está enferma	SU TÍO MUJER ENFERMO
+Su hija va a madrugar	SU HIJO MUJER MADRUGAR
 Por la noche estoy enfermo	NOCHE YO ENFERMO
 Su profesor está en la farmacia	SU PROFESOR FARMACIA
 Hoy su amigo está en la tienda	HOY SU AMIGO TIENDA
 Acabo de llegar	YO LLEGAR YA
 Invito a tu amigo	YO TU AMIGO INVITAR
-Ayer tu novia compró manzana	AYER TU NOVIA MANZANA COMPRAR
+Ayer tu novia compró manzana	AYER TU NOVIO MUJER MANZANA COMPRAR
 Hay un caballo en la fiesta	FIESTA CABALLO HABER
 Tu vaso es amarillo	TU VASO AMARILLO
 El sábado su profesor deja de jugar	SÁBADO SU PROFESOR JUGAR DEJAR
 El miércoles queremos caminar	MIÉRCOLES NOSOTROS CAMINAR QUERER
-Su hermana va al restaurante	SU HERMANA RESTAURANTE IR
+Su hermana va al restaurante	SU HERMANO MUJER RESTAURANTE IR
 Acabo de nadar	YO NADAR YA
 Tu compañero está orgulloso	TU COMPAÑERO ORGULLOSO
 Hacemos la cama	NOSOTROS CAMA PREPARAR
@@ -2044,19 +2044,19 @@ Tu tío tiene una oveja	TU TÍO OVEJA TENER
 Hoy damos clase en la universidad	HOY NOSOTROS UNIVERSIDAD ENSEÑAR
 No hay televisión en el ayuntamiento	AYUNTAMIENTO TELEVISIÓN NO-HABER
 Invito a mi profesor	YO MI PROFESOR INVITAR
-A su tía le gusta el café	SU TÍA CAFÉ GUSTAR
+A su tía le gusta el café	SU TÍO MUJER CAFÉ GUSTAR
 A mi compañero no le gusta nadar	MI COMPAÑERO NADAR NO-GUSTAR
 El sábado hay que beber	SÁBADO BEBER NECESITAR
 Sueles esperar	TÚ ESPERAR SOLER
 ¿Dónde está tu cuchara?	TU CUCHARA DÓNDE
-Tu tía hace los deberes	TU TÍA DEBERES
+Tu tía hace los deberes	TU TÍO MUJER DEBERES
 Por la noche visito a su amigo	NOCHE YO SU AMIGO VISITAR
-Mi abuela acaba de descansar	MI ABUELA DESCANSAR YA
+Mi abuela acaba de descansar	MI ABUELO MUJER DESCANSAR YA
 Mañana tu novio está en la asociación	MAÑANA TU NOVIO ASOCIACIÓN
 Por la noche cocinamos un pescado	NOCHE NOSOTROS PESCADO COCINAR
 El lunes su novio va a leer	LUNES SU NOVIO LEER
 Tu profesor quiere beber	TU PROFESOR BEBER QUERER
-Mi tía me cae mal	MI TÍA YO NO-GUSTAR
+Mi tía me cae mal	MI TÍO MUJER YO NO-GUSTAR
 Hoy su jefe vuelve a beber	HOY SU JEFE BEBER VOLVER
 Mi padre tiene ganas de jugar	MI PADRE JUGAR APETECER
 ¿Por la noche quieres descansar?	NOCHE TÚ DESCANSAR QUERER
@@ -2090,7 +2090,7 @@ Tu hijo quiere salir	TU HIJO SALIR QUERER
 Hay que beber	BEBER NECESITAR
 Hoy no encontramos su gorro	HOY NOSOTROS SU GORRO ENCONTRAR NO
 Esta noche mi hermano va a dormir	NOCHE MI HERMANO DORMIR
-Mi tía vive en Francia	MI TÍA FRANCIA VIVIR
+Mi tía vive en Francia	MI TÍO MUJER FRANCIA VIVIR
 Hoy tu primo no quiere una cama	HOY TU PRIMO CAMA QUERER NO
 Puedes descansar	TÚ DESCANSAR PODER
 El lunes su padre hace la comida	LUNES SU PADRE COCINAR
@@ -2105,17 +2105,17 @@ Bebes cerveza	TÚ CERVEZA BEBER
 El domingo quieres caminar	DOMINGO TÚ CAMINAR QUERER
 Por la tarde no puedes jugar	TARDE TÚ JUGAR NO-PODER
 Si mañana hace frío, no esperamos	SI MAÑANA FRÍO, NOSOTROS ESPERAR NO
-Su hija tiene una vaca	SU HIJA VACA TENER
+Su hija tiene una vaca	SU HIJO MUJER VACA TENER
 ¿Quieres estudiar?	TÚ ESTUDIAR QUERER
-Hoy tu hija hace la compra	HOY TU HIJA COMPRAR
+Hoy tu hija hace la compra	HOY TU HIJO MUJER COMPRAR
 Mi padre tiene ganas de comer	MI PADRE COMER APETECER
 Mi padre está en la reunión	MI PADRE REUNIÓN
 Ayer mi novio bebió leche	AYER MI NOVIO LECHE BEBER
 Si mañana llueve, no escribimos	SI MAÑANA LLOVER, NOSOTROS ESCRIBIR NO
 Te gusta comer	TÚ COMER GUSTAR
-Su novia es muy sensible	SU NOVIA SENSIBLE MUCHO
+Su novia es muy sensible	SU NOVIO MUJER SENSIBLE MUCHO
 El lunes mi madre da clase en el colegio	LUNES MI MADRE COLEGIO ENSEÑAR
-Tu hermana empieza a escribir	TU HERMANA ESCRIBIR EMPEZAR
+Tu hermana empieza a escribir	TU HERMANO MUJER ESCRIBIR EMPEZAR
 Tu novio tiene un gato	TU NOVIO GATO TENER
 ¿Quieres cocinar?	TÚ COCINAR QUERER
 Tu jefe es muy tímido	TU JEFE TÍMIDO MUCHO
@@ -2140,7 +2140,7 @@ Por la tarde tu madre no busca mi pasaporte	TARDE TU MADRE MI PASAPORTE BUSCAR N
 Su vecino está sorprendido	SU VECINO SORPRENDIDO
 Tu hijo no quiere conducir	TU HIJO CONDUCIR NO-QUERER
 Hoy mi amigo está nervioso	HOY MI AMIGO NERVIOSO
-Mi novia me cae bien	MI NOVIA YO GUSTAR
+Mi novia me cae bien	MI NOVIO MUJER YO GUSTAR
 Su compañero es muy simpático	SU COMPAÑERO SIMPÁTICO MUCHO
 Puedo cantar	YO CANTAR PODER
 Su padre vive en Francia	SU PADRE FRANCIA VIVIR
@@ -2154,20 +2154,20 @@ Tu tío es muy simpático	TU TÍO SIMPÁTICO MUCHO
 Mañana tu hermano no sabe cantar	MAÑANA TU HERMANO CANTAR NO-SABER
 ¿Dónde está mi juguete?	MI JUGUETE DÓNDE
 Mi amigo da clase en el colegio	MI AMIGO COLEGIO ENSEÑAR
-Por la tarde su hermana deja de esperar	TARDE SU HERMANA ESPERAR DEJAR
-Hoy tu hija sigue conduciendo	HOY TU HIJA CONDUCIR SEGUIR
+Por la tarde su hermana deja de esperar	TARDE SU HERMANO MUJER ESPERAR DEJAR
+Hoy tu hija sigue conduciendo	HOY TU HIJO MUJER CONDUCIR SEGUIR
 Hay un gato en la playa	PLAYA GATO HABER
 Esta noche mi vecino va a estudiar	NOCHE MI VECINO ESTUDIAR
-Mi tía vive en Portugal	MI TÍA PORTUGAL VIVIR
+Mi tía vive en Portugal	MI TÍO MUJER PORTUGAL VIVIR
 Hoy haces una foto	HOY TÚ FOTO
-Por la tarde mi novia sigue signando	TARDE MI NOVIA SIGNAR SEGUIR
+Por la tarde mi novia sigue signando	TARDE MI NOVIO MUJER SIGNAR SEGUIR
 Tengo ganas de votar	YO VOTAR APETECER
 Tu abuelo deja de llorar	TU ABUELO LLORAR DEJAR
 Su hijo me cae mal	SU HIJO YO NO-GUSTAR
 Mi abuelo vive en Portugal	MI ABUELO PORTUGAL VIVIR
 Mi pasaporte es negro	MI PASAPORTE NEGRO
 Tenemos un pájaro	NOSOTROS PÁJARO TENER
-Mi hija es muy humilde	MI HIJA HUMILDE MUCHO
+Mi hija es muy humilde	MI HIJO MUJER HUMILDE MUCHO
 Mi amigo puede salir	MI AMIGO SALIR PODER
 Hoy su hermano está nervioso	HOY SU HERMANO NERVIOSO
 Empezamos a comer	NOSOTROS COMER EMPEZAR
@@ -2188,13 +2188,13 @@ Por la noche hay que nadar	NOCHE NADAR NECESITAR
 Mi hijo vive en Francia	MI HIJO FRANCIA VIVIR
 Por la noche mi primo está enfadado	NOCHE MI PRIMO ENFADADO
 Si mañana hace sol, no viajamos	SI MAÑANA SOL, NOSOTROS VIAJAR NO
-Mi novia hace deporte	MI NOVIA DEPORTE
+Mi novia hace deporte	MI NOVIO MUJER DEPORTE
 Hacemos la compra	NOSOTROS COMPRAR
 ¿Por la noche quieres votar?	NOCHE TÚ VOTAR QUERER
 Mi padre tiene una oveja	MI PADRE OVEJA TENER
 A mi hermano le gusta conducir	MI HERMANO CONDUCIR GUSTAR
 Ayer fuiste a casa	AYER TÚ CASA IR
-Hoy mi tía busca su reloj	HOY MI TÍA SU RELOJ BUSCAR
+Hoy mi tía busca su reloj	HOY MI TÍO MUJER SU RELOJ BUSCAR
 Mi amigo tiene ganas de nadar	MI AMIGO NADAR APETECER
 Mi hermano tiene una vaca	MI HERMANO VACA TENER
 Espero a su abuelo	YO SU ABUELO ESPERAR
@@ -2216,7 +2216,7 @@ Acabo de caminar	YO CAMINAR YA
 Tu novio tiene una vaca	TU NOVIO VACA TENER
 Tu padre está aburrido	TU PADRE ABURRIDO
 No me gusta el queso	YO QUESO NO-GUSTAR
-Tu abuela está orgullosa	TU ABUELA ORGULLOSO
+Tu abuela está orgullosa	TU ABUELO MUJER ORGULLOSO
 Su regalo es diferente	SU REGALO DIFERENTE
 Por la tarde necesito una cámara	TARDE YO CÁMARA NECESITAR
 Hoy su vecino va al banco	HOY SU VECINO BANCO IR
@@ -2242,15 +2242,15 @@ Tu hermano necesita huevo	TU HERMANO HUEVO NECESITAR
 Tu novio vive en Italia	TU NOVIO ITALIA VIVIR
 Tu compañero acaba de votar	TU COMPAÑERO VOTAR YA
 El lunes mi madre hace la compra	LUNES MI MADRE COMPRAR
-Su abuela vive en Italia	SU ABUELA ITALIA VIVIR
+Su abuela vive en Italia	SU ABUELO MUJER ITALIA VIVIR
 Su compañero no está aburrido	SU COMPAÑERO ABURRIDO NO
 Quiero agua	YO AGUA QUERER
-Tu hermana tiene ganas de cantar	TU HERMANA CANTAR APETECER
+Tu hermana tiene ganas de cantar	TU HERMANO MUJER CANTAR APETECER
 Sigo votando	YO VOTAR SEGUIR
 El sábado no sabes cantar	SÁBADO TÚ CANTAR NO-SABER
 Hoy hay que leer	HOY LEER NECESITAR
 No puedo votar	YO VOTAR NO-PODER
-Tu tía acaba de votar	TU TÍA VOTAR YA
+Tu tía acaba de votar	TU TÍO MUJER VOTAR YA
 Puedo nadar	YO NADAR PODER
 El lunes hay que comer	LUNES COMER NECESITAR
 Quiero votar	YO VOTAR QUERER
@@ -2258,7 +2258,7 @@ Mi vaso es negro	MI VASO NEGRO
 Mañana su novio está en el cine	MAÑANA SU NOVIO CINE
 Tu primo está en el hotel	TU PRIMO HOTEL
 Damos clase en la asociación	NOSOTROS ASOCIACIÓN ENSEÑAR
-A su novia no le gusta el arroz	SU NOVIA ARROZ NO-GUSTAR
+A su novia no le gusta el arroz	SU NOVIO MUJER ARROZ NO-GUSTAR
 ¿Dónde está el teléfono?	TELÉFONO DÓNDE
 Tu abuelo está nervioso	TU ABUELO NERVIOSO
 Esta noche mi amigo va a jugar	NOCHE MI AMIGO JUGAR
@@ -2266,18 +2266,18 @@ No me gusta cocinar	YO COCINAR NO-GUSTAR
 Por la noche no quieres caminar	NOCHE TÚ CAMINAR NO-QUERER
 Su hermano está nervioso	SU HERMANO NERVIOSO
 El jueves su abuelo está en el trabajo	JUEVES SU ABUELO TRABAJO
-Su tía deja de descansar	SU TÍA DESCANSAR DEJAR
+Su tía deja de descansar	SU TÍO MUJER DESCANSAR DEJAR
 Estoy en la oficina	YO OFICINA
 Mi padre tiene ganas de esperar	MI PADRE ESPERAR APETECER
 Nos gusta la carne	NOSOTROS CARNE GUSTAR
 Por la tarde hay que comprar pan	TARDE PAN COMPRAR NECESITAR
-Tu hermana tiene un perro	TU HERMANA PERRO TENER
+Tu hermana tiene un perro	TU HERMANO MUJER PERRO TENER
 Su primo está en el trabajo	SU PRIMO TRABAJO
 Ayer fuiste al hospital	AYER TÚ HOSPITAL IR
 Si mañana hace frío, no llegamos	SI MAÑANA FRÍO, NOSOTROS LLEGAR NO
 Mañana su padre tiene que madrugar	MAÑANA SU PADRE MADRUGAR DEBER
 Tenemos ganas de madrugar	NOSOTROS MADRUGAR APETECER
-Busco a tu tía	YO TU TÍA BUSCAR
+Busco a tu tía	YO TU TÍO MUJER BUSCAR
 Si mañana llueve, no comemos	SI MAÑANA LLOVER, NOSOTROS COMER NO
 Mañana vamos a estudiar	MAÑANA NOSOTROS ESTUDIAR
 Ayer cociné verdura	AYER YO VERDURA COCINAR
@@ -2289,15 +2289,15 @@ Tienes ganas de esperar	TÚ ESPERAR APETECER
 Hoy no quieres signar	HOY TÚ SIGNAR NO-QUERER
 Tu compañero es muy alto	TU COMPAÑERO ALTO MUCHO
 Su bolígrafo es importante	SU BOLÍGRAFO IMPORTANTE
-Mi hija está en la tienda	MI HIJA TIENDA
+Mi hija está en la tienda	MI HIJO MUJER TIENDA
 Esta noche mi primo va a leer	NOCHE MI PRIMO LEER
 Mi vaso es nuevo	MI VASO NUEVO
 Hay que trabajar	TRABAJAR NECESITAR
 Si mañana llueve, no bailamos	SI MAÑANA LLOVER, NOSOTROS BAILAR NO
-Ayer tu tía fue al trabajo	AYER TU TÍA TRABAJO IR
+Ayer tu tía fue al trabajo	AYER TU TÍO MUJER TRABAJO IR
 El martes conozco a su amigo	MARTES YO SU AMIGO CONOCER
 ¿Por qué quieres comer?	TÚ COMER QUERER POR-QUÉ
-Su tía me cae mal	SU TÍA YO NO-GUSTAR
+Su tía me cae mal	SU TÍO MUJER YO NO-GUSTAR
 El martes hay que dormir	MARTES DORMIR NECESITAR
 Tienes ganas de descansar	TÚ DESCANSAR APETECER
 Tu teléfono es blanco	TU TELÉFONO BLANCO
@@ -2306,7 +2306,7 @@ El lunes no quiero esperar	LUNES YO ESPERAR NO-QUERER
 Tengo ganas de viajar	YO VIAJAR APETECER
 Por la noche mi tío está en la reunión	NOCHE MI TÍO REUNIÓN
 Por la noche tu hijo está orgulloso	NOCHE TU HIJO ORGULLOSO
-Mi tía acaba de cocinar	MI TÍA COCINAR YA
+Mi tía acaba de cocinar	MI TÍO MUJER COCINAR YA
 Vas al hotel	TÚ HOTEL IR
 Tu hermano da clase en el colegio	TU HERMANO COLEGIO ENSEÑAR
 Por la noche cocinas una verdura	NOCHE TÚ VERDURA COCINAR
@@ -2321,7 +2321,7 @@ Si mañana hace sol, no dormimos	SI MAÑANA SOL, NOSOTROS DORMIR NO
 Tu tío quiere trabajar	TU TÍO TRABAJAR QUERER
 Mañana puedes bailar	MAÑANA TÚ BAILAR PODER
 Por la tarde su novio está enfermo	TARDE SU NOVIO ENFERMO
-Por la noche tu hija da clase en el cine	NOCHE TU HIJA CINE ENSEÑAR
+Por la noche tu hija da clase en el cine	NOCHE TU HIJO MUJER CINE ENSEÑAR
 Hay un cerdo en el banco	BANCO CERDO HABER
 Por la noche no busco su juguete	NOCHE YO SU JUGUETE BUSCAR NO
 Queremos arroz	NOSOTROS ARROZ QUERER
@@ -2330,14 +2330,14 @@ Mi jefe vuelve a escribir	MI JEFE ESCRIBIR VOLVER
 Llamo a tu primo	YO TU PRIMO LLAMAR
 Por la noche su jefe está en la montaña	NOCHE SU JEFE MONTAÑA
 Solemos nadar	NOSOTROS NADAR SOLER
-Hoy mi abuela deja de salir	HOY MI ABUELA SALIR DEJAR
+Hoy mi abuela deja de salir	HOY MI ABUELO MUJER SALIR DEJAR
 ¿El jueves quieres beber?	JUEVES TÚ BEBER QUERER
 Por la tarde estoy en el banco	TARDE YO BANCO
 Mi hermano está cansado	MI HERMANO CANSADO
-Su novia acaba de signar	SU NOVIA SIGNAR YA
+Su novia acaba de signar	SU NOVIO MUJER SIGNAR YA
 Mi hermano está nervioso	MI HERMANO NERVIOSO
 No vendes un contrato	TÚ CONTRATO VENDER NO
-Su hija empieza a estudiar	SU HIJA ESTUDIAR EMPEZAR
+Su hija empieza a estudiar	SU HIJO MUJER ESTUDIAR EMPEZAR
 Hoy perdemos mi mensaje	HOY NOSOTROS MI MENSAJE PERDER
 Hoy su jefe no puede signar	HOY SU JEFE SIGNAR NO-PODER
 Mi papel es verde	MI PAPEL VERDE
@@ -2348,12 +2348,12 @@ A su compañero no le gusta votar	SU COMPAÑERO VOTAR NO-GUSTAR
 Mañana invito a tu hermano	MAÑANA YO TU HERMANO INVITAR
 Mi tío no puede jugar	MI TÍO JUGAR NO-PODER
 Mañana doy clase en la estación	MAÑANA YO ESTACIÓN ENSEÑAR
-Mi abuela empieza a salir	MI ABUELA SALIR EMPEZAR
+Mi abuela empieza a salir	MI ABUELO MUJER SALIR EMPEZAR
 Mañana voy a descansar	MAÑANA YO DESCANSAR
 Si mañana llueve, no cocinamos	SI MAÑANA LLOVER, NOSOTROS COCINAR NO
 No hay papel en la estación	ESTACIÓN PAPEL NO-HABER
 Me gusta la fruta	YO FRUTA GUSTAR
-Por la tarde llamo a tu novia	TARDE YO TU NOVIA LLAMAR
+Por la tarde llamo a tu novia	TARDE YO TU NOVIO MUJER LLAMAR
 Me gusta dormir	YO DORMIR GUSTAR
 El martes no podemos salir	MARTES NOSOTROS SALIR NO-PODER
 ¿Dónde está la camisa?	CAMISA DÓNDE
@@ -2367,29 +2367,29 @@ El viernes estoy decepcionado	VIERNES YO DECEPCIONADO
 Estamos en el restaurante	NOSOTROS RESTAURANTE
 Queremos trabajar	NOSOTROS TRABAJAR QUERER
 Tu profesor vive en España	TU PROFESOR ESPAÑA VIVIR
-Su tía es muy alta	SU TÍA ALTO MUCHO
+Su tía es muy alta	SU TÍO MUJER ALTO MUCHO
 Mi abuelo no quiere llorar	MI ABUELO LLORAR NO-QUERER
 Mi amigo tiene ganas de escribir	MI AMIGO ESCRIBIR APETECER
-Mi abuela me cae bien	MI ABUELA YO GUSTAR
-Por la noche su hija va a casa	NOCHE SU HIJA CASA IR
+Mi abuela me cae bien	MI ABUELO MUJER YO GUSTAR
+Por la noche su hija va a casa	NOCHE SU HIJO MUJER CASA IR
 Llamo a mi compañero	YO MI COMPAÑERO LLAMAR
-Tu hija vive en Portugal	TU HIJA PORTUGAL VIVIR
+Tu hija vive en Portugal	TU HIJO MUJER PORTUGAL VIVIR
 Mi cámara es negra	MI CÁMARA NEGRO
-Tu novia da clase en la tienda	TU NOVIA TIENDA ENSEÑAR
+Tu novia da clase en la tienda	TU NOVIO MUJER TIENDA ENSEÑAR
 Tu amigo es muy alto	TU AMIGO ALTO MUCHO
 Por la tarde puedo comer	TARDE YO COMER PODER
 Tengo ganas de bailar	YO BAILAR APETECER
 Su tío va a votar	SU TÍO VOTAR
 Vas a leer	TÚ LEER
-Por la noche mi novia tiene que madrugar	NOCHE MI NOVIA MADRUGAR DEBER
+Por la noche mi novia tiene que madrugar	NOCHE MI NOVIO MUJER MADRUGAR DEBER
 Su padre me cae bien	SU PADRE YO GUSTAR
 No vendemos un bolso	NOSOTROS BOLSO VENDER NO
-Mi abuela está en la estación	MI ABUELA ESTACIÓN
+Mi abuela está en la estación	MI ABUELO MUJER ESTACIÓN
 Su amigo me cae mal	SU AMIGO YO NO-GUSTAR
 ¿Dónde está tu cocina?	TU COCINA DÓNDE
-Su abuela sigue llegando	SU ABUELA LLEGAR SEGUIR
+Su abuela sigue llegando	SU ABUELO MUJER LLEGAR SEGUIR
 Por la tarde su jefe puede cocinar	TARDE SU JEFE COCINAR PODER
-Mi abuela tiene un pez	MI ABUELA PEZ TENER
+Mi abuela tiene un pez	MI ABUELO MUJER PEZ TENER
 Ayudo a mi vecino	YO MI VECINO AYUDAR
 Tu camisa es verde	TU CAMISA VERDE
 Hay un billete en el colegio	COLEGIO BILLETE HABER
@@ -2402,13 +2402,13 @@ Tu compañero acaba de caminar	TU COMPAÑERO CAMINAR YA
 Su profesor me cae bien	SU PROFESOR YO GUSTAR
 Acabas de estudiar	TÚ ESTUDIAR YA
 Su pantalón es rojo	SU PANTALÓN ROJO
-Su novia está en la universidad	SU NOVIA UNIVERSIDAD
+Su novia está en la universidad	SU NOVIO MUJER UNIVERSIDAD
 No encuentro su pantalón	YO SU PANTALÓN ENCONTRAR NO
 Tu camisa es pequeña	TU CAMISA PEQUEÑO
 Mañana mi jefe va a leer	MAÑANA MI JEFE LEER
 Mi compañero vive en Italia	MI COMPAÑERO ITALIA VIVIR
 Mañana su abuelo va a jugar	MAÑANA SU ABUELO JUGAR
-Por la noche mi novia no puede estudiar	NOCHE MI NOVIA ESTUDIAR NO-PODER
+Por la noche mi novia no puede estudiar	NOCHE MI NOVIO MUJER ESTUDIAR NO-PODER
 Tu abuelo está triste	TU ABUELO TRISTE
 Mañana puedes signar	MAÑANA TÚ SIGNAR PODER
 Su reloj es naranja	SU RELOJ NARANJA
@@ -2426,12 +2426,12 @@ No puedo esperar	YO ESPERAR NO-PODER
 Su jefe no está enfadado	SU JEFE ENFADADO NO
 Mi jefe tiene ganas de salir	MI JEFE SALIR APETECER
 Estás en el cine	TÚ CINE
-Busco a su novia	YO SU NOVIA BUSCAR
+Busco a su novia	YO SU NOVIO MUJER BUSCAR
 ¿Quién va a madrugar?	MADRUGAR QUIÉN
 Ayer tu compañero compró pescado	AYER TU COMPAÑERO PESCADO COMPRAR
 Su novio tiene un cerdo	SU NOVIO CERDO TENER
-Ayer tu novia fue a la playa	AYER TU NOVIA PLAYA IR
-Su tía tiene un cerdo	SU TÍA CERDO TENER
+Ayer tu novia fue a la playa	AYER TU NOVIO MUJER PLAYA IR
+Su tía tiene un cerdo	SU TÍO MUJER CERDO TENER
 Tu padre da clase en el cine	TU PADRE CINE ENSEÑAR
 Su hermano está ocupado	SU HERMANO OCUPADO
 Cocinas una manzana	TÚ MANZANA COCINAR
@@ -2444,7 +2444,7 @@ El domingo tu jefe hace deporte	DOMINGO TU JEFE DEPORTE
 Tengo ganas de caminar	YO CAMINAR APETECER
 Ayer mi primo fue al ayuntamiento	AYER MI PRIMO AYUNTAMIENTO IR
 Su novio tiene un perro	SU NOVIO PERRO TENER
-Tu abuela quiere beber	TU ABUELA BEBER QUERER
+Tu abuela quiere beber	TU ABUELO MUJER BEBER QUERER
 Mi tío da clase en la estación	MI TÍO ESTACIÓN ENSEÑAR
 Por la tarde tu tío está en la tienda	TARDE TU TÍO TIENDA
 Mi compañero vive en Francia	MI COMPAÑERO FRANCIA VIVIR
@@ -2453,44 +2453,44 @@ Por la noche estoy en el cine	NOCHE YO CINE
 No hay paraguas en la estación	ESTACIÓN PARAGUAS NO-HABER
 Por la tarde estoy preocupado	TARDE YO PREOCUPADO
 Tenemos un ratón	NOSOTROS RATÓN TENER
-A su tía le gusta la sopa	SU TÍA SOPA GUSTAR
+A su tía le gusta la sopa	SU TÍO MUJER SOPA GUSTAR
 Mañana mi hermano necesita un libro	MAÑANA MI HERMANO LIBRO NECESITAR
 Vuelves a jugar	TÚ JUGAR VOLVER
-Esta noche tu hermana va a viajar	NOCHE TU HERMANA VIAJAR
+Esta noche tu hermana va a viajar	NOCHE TU HERMANO MUJER VIAJAR
 Das clase en el colegio	TÚ COLEGIO ENSEÑAR
 Por la noche mi hijo no quiere nadar	NOCHE MI HIJO NADAR NO-QUERER
 Tienes ganas de correr	TÚ CORRER APETECER
 A mi tío le gusta viajar	MI TÍO VIAJAR GUSTAR
 Su jefe está en la oficina	SU JEFE OFICINA
 El jueves su hermano da clase en el colegio	JUEVES SU HERMANO COLEGIO ENSEÑAR
-Tu novia es muy oyente	TU NOVIA OYENTE MUCHO
+Tu novia es muy oyente	TU NOVIO MUJER OYENTE MUCHO
 Acabas de signar	TÚ SIGNAR YA
-El jueves llamo a tu hija	JUEVES YO TU HIJA LLAMAR
+El jueves llamo a tu hija	JUEVES YO TU HIJO MUJER LLAMAR
 Por la tarde mi abuelo hace deporte	TARDE MI ABUELO DEPORTE
 Mi abuelo deja de conducir	MI ABUELO CONDUCIR DEJAR
 Su tío tiene ganas de esperar	SU TÍO ESPERAR APETECER
 Hoy invito a su abuelo	HOY YO SU ABUELO INVITAR
 El domingo tu jefe no quiere trabajar	DOMINGO TU JEFE TRABAJAR NO-QUERER
 Acabas de viajar	TÚ VIAJAR YA
-Tu novia no quiere cocinar	TU NOVIA COCINAR NO-QUERER
+Tu novia no quiere cocinar	TU NOVIO MUJER COCINAR NO-QUERER
 Tu plato es rojo	TU PLATO ROJO
 El lunes visito a su hermano	LUNES YO SU HERMANO VISITAR
 Tienes ganas de estudiar	TÚ ESTUDIAR APETECER
-Mi novia acaba de beber	MI NOVIA BEBER YA
+Mi novia acaba de beber	MI NOVIO MUJER BEBER YA
 Mi hermano vive en Portugal	MI HERMANO PORTUGAL VIVIR
 ¿Dónde está mi camisa?	MI CAMISA DÓNDE
 Estamos en el hotel	NOSOTROS HOTEL
 A su compañero le gusta llorar	SU COMPAÑERO LLORAR GUSTAR
 El sábado puedes leer	SÁBADO TÚ LEER PODER
 Tenemos ganas de cocinar	NOSOTROS COCINAR APETECER
-Tu novia acaba de caminar	TU NOVIA CAMINAR YA
+Tu novia acaba de caminar	TU NOVIO MUJER CAMINAR YA
 Hoy tu hermano hace la cama	HOY TU HERMANO CAMA PREPARAR
 ¿Dónde está la tienda?	TIENDA DÓNDE
 Por la tarde tu hijo va a la cocina	TARDE TU HIJO COCINA IR
 Por la tarde su tío está nervioso	TARDE SU TÍO NERVIOSO
 ¿Cuándo vas a salir?	TÚ SALIR CUÁNDO
 Mi jefe va a beber	MI JEFE BEBER
-Tu abuela vive en España	TU ABUELA ESPAÑA VIVIR
+Tu abuela vive en España	TU ABUELO MUJER ESPAÑA VIVIR
 Mañana estoy en la farmacia	MAÑANA YO FARMACIA
 Tu amigo come carne	TU AMIGO CARNE COMER
 Hoy cocinas una fruta	HOY TÚ FRUTA COCINAR
@@ -2517,19 +2517,19 @@ Hoy estamos en el cine	HOY NOSOTROS CINE
 Su novio va al banco	SU NOVIO BANCO IR
 Su hermano da clase en la tienda	SU HERMANO TIENDA ENSEÑAR
 Acabamos de conducir	NOSOTROS CONDUCIR YA
-Su novia da clase en el colegio	SU NOVIA COLEGIO ENSEÑAR
+Su novia da clase en el colegio	SU NOVIO MUJER COLEGIO ENSEÑAR
 Tu novio acaba de votar	TU NOVIO VOTAR YA
-Hoy tu abuela busca tu bolígrafo	HOY TU ABUELA TU BOLÍGRAFO BUSCAR
+Hoy tu abuela busca tu bolígrafo	HOY TU ABUELO MUJER TU BOLÍGRAFO BUSCAR
 Si mañana hace calor, no llegamos	SI MAÑANA CALOR, NOSOTROS LLEGAR NO
 Espero a su madre	YO SU MADRE ESPERAR
 Mi madre tiene ganas de estudiar	MI MADRE ESTUDIAR APETECER
 Tu primo compra pizza	TU PRIMO PIZZA COMPRAR
 Su compañero es muy tímido	SU COMPAÑERO TÍMIDO MUCHO
-Tu abuela hace la cama	TU ABUELA CAMA PREPARAR
+Tu abuela hace la cama	TU ABUELO MUJER CAMA PREPARAR
 No sé viajar	YO VIAJAR NO-SABER
 Hoy tu madre da clase en el colegio	HOY TU MADRE COLEGIO ENSEÑAR
 El sábado quiero correr	SÁBADO YO CORRER QUERER
-Mi novia no puede signar	MI NOVIA SIGNAR NO-PODER
+Mi novia no puede signar	MI NOVIO MUJER SIGNAR NO-PODER
 A mi amigo no le gusta la pizza	MI AMIGO PIZZA NO-GUSTAR
 Mi novio tiene ganas de viajar	MI NOVIO VIAJAR APETECER
 Hay un perro en la farmacia	FARMACIA PERRO HABER
@@ -2545,7 +2545,7 @@ Hay un audífono en la universidad	UNIVERSIDAD AUDÍFONO HABER
 Hay un vestido en la fiesta	FIESTA VESTIDO HABER
 Acabas de escribir	TÚ ESCRIBIR YA
 Ayer tu madre necesitó una manzana	AYER TU MADRE MANZANA NECESITAR
-Por la tarde mi hermana da clase en el colegio	TARDE MI HERMANA COLEGIO ENSEÑAR
+Por la tarde mi hermana da clase en el colegio	TARDE MI HERMANO MUJER COLEGIO ENSEÑAR
 ¿Hoy quieres conducir?	HOY TÚ CONDUCIR QUERER
 Por la tarde mi amigo quiere aprender	TARDE MI AMIGO APRENDER QUERER
 Esta noche tu vecino va a cantar	NOCHE TU VECINO CANTAR
@@ -2557,7 +2557,7 @@ No hay ratón en el hotel	HOTEL RATÓN NO-HABER
 ¿Por la noche quieres nadar?	NOCHE TÚ NADAR QUERER
 Tienes que trabajar	TÚ TRABAJAR DEBER
 Mi madre es muy simpática	MI MADRE SIMPÁTICO MUCHO
-Mañana tu tía va a cocinar	MAÑANA TU TÍA COCINAR
+Mañana tu tía va a cocinar	MAÑANA TU TÍO MUJER COCINAR
 Invitamos a tu jefe	NOSOTROS TU JEFE INVITAR
 Su novio da clase en el cine	SU NOVIO CINE ENSEÑAR
 ¿Por qué quieres madrugar?	TÚ MADRUGAR QUERER POR-QUÉ
@@ -2565,7 +2565,7 @@ Hago la compra	YO COMPRAR
 Mañana voy al hospital	MAÑANA YO HOSPITAL IR
 El jueves hay que leer	JUEVES LEER NECESITAR
 Por la tarde tu vecino hace la cama	TARDE TU VECINO CAMA PREPARAR
-El lunes tu hermana va a comer	LUNES TU HERMANA COMER
+El lunes tu hermana va a comer	LUNES TU HERMANO MUJER COMER
 Estamos en la cocina	NOSOTROS COCINA
 Mi cámara es verde	MI CÁMARA VERDE
 Mi tío es muy simpático	MI TÍO SIMPÁTICO MUCHO
@@ -2573,7 +2573,7 @@ Tu compañero acaba de conducir	TU COMPAÑERO CONDUCIR YA
 Mi novio deja de descansar	MI NOVIO DESCANSAR DEJAR
 Por la noche no queremos estudiar	NOCHE NOSOTROS ESTUDIAR NO-QUERER
 No hay oveja en la montaña	MONTAÑA OVEJA NO-HABER
-Mi novia tiene un pájaro	MI NOVIA PÁJARO TENER
+Mi novia tiene un pájaro	MI NOVIO MUJER PÁJARO TENER
 Por la tarde mi hermano no puede jugar	TARDE MI HERMANO JUGAR NO-PODER
 Puedes esperar	TÚ ESPERAR PODER
 Por la noche doy clase en el colegio	NOCHE YO COLEGIO ENSEÑAR
@@ -2582,12 +2582,12 @@ Por la tarde su compañero está en la asociación	TARDE SU COMPAÑERO ASOCIACI�
 Su vecino me cae bien	SU VECINO YO GUSTAR
 Mañana estamos en la cocina	MAÑANA NOSOTROS COCINA
 Si mañana hace frío, no leemos	SI MAÑANA FRÍO, NOSOTROS LEER NO
-Tu novia acaba de leer	TU NOVIA LEER YA
+Tu novia acaba de leer	TU NOVIO MUJER LEER YA
 El viernes su madre está preocupada	VIERNES SU MADRE PREOCUPADO
 El sábado vas al restaurante	SÁBADO TÚ RESTAURANTE IR
 El jueves su jefe puede trabajar	JUEVES SU JEFE TRABAJAR PODER
 ¿Por qué quieres dormir?	TÚ DORMIR QUERER POR-QUÉ
-Tu hermana es muy egoísta	TU HERMANA EGOÍSTA MUCHO
+Tu hermana es muy egoísta	TU HERMANO MUJER EGOÍSTA MUCHO
 Mi tío va al colegio	MI TÍO COLEGIO IR
 Su hijo es muy alto	SU HIJO ALTO MUCHO
 Empezamos a madrugar	NOSOTROS MADRUGAR EMPEZAR
@@ -2598,7 +2598,7 @@ Su padre es muy oyente	SU PADRE OYENTE MUCHO
 Mañana su novio necesita un helado	MAÑANA SU NOVIO HELADO NECESITAR
 No puedes comer	TÚ COMER NO-PODER
 Su profesor es muy tímido	SU PROFESOR TÍMIDO MUCHO
-Por la noche su hermana no puede viajar	NOCHE SU HERMANA VIAJAR NO-PODER
+Por la noche su hermana no puede viajar	NOCHE SU HERMANO MUJER VIAJAR NO-PODER
 No queremos signar	NOSOTROS SIGNAR NO-QUERER
 ¿Dónde está tu estación?	TU ESTACIÓN DÓNDE
 A tu abuelo no le gusta bailar	TU ABUELO BAILAR NO-GUSTAR
@@ -2609,7 +2609,7 @@ Tu cuchara es roja	TU CUCHARA ROJO
 Tengo que bailar	YO BAILAR DEBER
 Mi novio me cae mal	MI NOVIO YO NO-GUSTAR
 Vas al colegio	TÚ COLEGIO IR
-Mi tía da clase en la universidad	MI TÍA UNIVERSIDAD ENSEÑAR
+Mi tía da clase en la universidad	MI TÍO MUJER UNIVERSIDAD ENSEÑAR
 Tu padre no puede caminar	TU PADRE CAMINAR NO-PODER
 Mi abuelo quiere llegar	MI ABUELO LLEGAR QUERER
 Hoy empiezo a beber	HOY YO BEBER EMPEZAR
@@ -2641,10 +2641,10 @@ Su tío está enfermo	SU TÍO ENFERMO
 Hoy haces la compra	HOY TÚ COMPRAR
 Mañana no queremos un ordenador	MAÑANA NOSOTROS ORDENADOR QUERER NO
 Mi teléfono es bonito	MI TELÉFONO BONITO
-Su abuela está en el restaurante	SU ABUELA RESTAURANTE
+Su abuela está en el restaurante	SU ABUELO MUJER RESTAURANTE
 Hay que votar	VOTAR NECESITAR
 A tu primo no le gusta el pescado	TU PRIMO PESCADO NO-GUSTAR
-Mi hija tiene un pez	MI HIJA PEZ TENER
+Mi hija tiene un pez	MI HIJO MUJER PEZ TENER
 Tu hijo es muy humilde	TU HIJO HUMILDE MUCHO
 Tu vecino está preocupado	TU VECINO PREOCUPADO
 Quieres jugar	TÚ JUGAR QUERER
@@ -2653,7 +2653,7 @@ Su tío vive en Francia	SU TÍO FRANCIA VIVIR
 Por la tarde haces la cama	TARDE TÚ CAMA PREPARAR
 Hoy mi amigo da clase en el hotel	HOY MI AMIGO HOTEL ENSEÑAR
 Mañana hago deporte	MAÑANA YO DEPORTE
-El martes tu abuela está contenta	MARTES TU ABUELA CONTENTO
+El martes tu abuela está contenta	MARTES TU ABUELO MUJER CONTENTO
 Puedo llorar	YO LLORAR PODER
 Su hijo no pierde mi vestido	SU HIJO MI VESTIDO PERDER NO
 ¿El viernes quieres signar?	VIERNES TÚ SIGNAR QUERER
@@ -2670,8 +2670,8 @@ Hay un reloj en el cine	CINE RELOJ HABER
 Hoy vamos a la clase	HOY NOSOTROS CLASE IR
 Mañana tienes que estudiar	MAÑANA TÚ ESTUDIAR DEBER
 ¿Cuándo vas a esperar?	TÚ ESPERAR CUÁNDO
-Tu abuela compra una fruta	TU ABUELA FRUTA COMPRAR
-Tu novia tiene que dormir	TU NOVIA DORMIR DEBER
+Tu abuela compra una fruta	TU ABUELO MUJER FRUTA COMPRAR
+Tu novia tiene que dormir	TU NOVIO MUJER DORMIR DEBER
 No estamos aburridos	NOSOTROS ABURRIDO NO
 Hay un abrigo en el colegio	COLEGIO ABRIGO HABER
 Su padre acaba de llegar	SU PADRE LLEGAR YA
@@ -2679,33 +2679,33 @@ Tu televisión es barata	TU TELEVISIÓN BARATO
 Estamos en la universidad	NOSOTROS UNIVERSIDAD
 El lunes vamos a comer	LUNES NOSOTROS COMER
 Mi primo empieza a llegar	MI PRIMO LLEGAR EMPEZAR
-Mañana su abuela hace deporte	MAÑANA SU ABUELA DEPORTE
+Mañana su abuela hace deporte	MAÑANA SU ABUELO MUJER DEPORTE
 Su abuelo hace la compra	SU ABUELO COMPRAR
 Conozco a su vecino	YO SU VECINO CONOCER
 Por la noche tu padre puede nadar	NOCHE TU PADRE NADAR PODER
 A tu amigo le gusta bailar	TU AMIGO BAILAR GUSTAR
 Hay una oveja en la cocina	COCINA OVEJA HABER
-Tu novia me cae bien	TU NOVIA YO GUSTAR
+Tu novia me cae bien	TU NOVIO MUJER YO GUSTAR
 Acabo de cocinar	YO COCINAR YA
-Mi abuela compra sopa	MI ABUELA SOPA COMPRAR
+Mi abuela compra sopa	MI ABUELO MUJER SOPA COMPRAR
 Tu madre vive en España	TU MADRE ESPAÑA VIVIR
 Mañana estoy en el trabajo	MAÑANA YO TRABAJO
 Sueles viajar	TÚ VIAJAR SOLER
 Su tío es muy humilde	SU TÍO HUMILDE MUCHO
-Tu novia suele aprender	TU NOVIA APRENDER SOLER
+Tu novia suele aprender	TU NOVIO MUJER APRENDER SOLER
 Mañana das clase en la asociación	MAÑANA TÚ ASOCIACIÓN ENSEÑAR
 Tu abuelo da clase en el hospital	TU ABUELO HOSPITAL ENSEÑAR
 Hoy tu hijo compra una televisión	HOY TU HIJO TELEVISIÓN COMPRAR
-Tu abuela hace la compra	TU ABUELA COMPRAR
-Tu tía tiene ganas de bailar	TU TÍA BAILAR APETECER
+Tu abuela hace la compra	TU ABUELO MUJER COMPRAR
+Tu tía tiene ganas de bailar	TU TÍO MUJER BAILAR APETECER
 Esta noche voy a leer	NOCHE YO LEER
 Mañana doy clase en la asociación	MAÑANA YO ASOCIACIÓN ENSEÑAR
 No hay pasaporte en la clase	CLASE PASAPORTE NO-HABER
 Por la tarde espero a su padre	TARDE YO SU PADRE ESPERAR
 Tu primo come sopa	TU PRIMO SOPA COMER
-Por la tarde mi novia deja de jugar	TARDE MI NOVIA JUGAR DEJAR
+Por la tarde mi novia deja de jugar	TARDE MI NOVIO MUJER JUGAR DEJAR
 El martes mi hermano no sabe viajar	MARTES MI HERMANO VIAJAR NO-SABER
-Mi abuela va a dormir	MI ABUELA DORMIR
+Mi abuela va a dormir	MI ABUELO MUJER DORMIR
 Mañana mi primo está sorprendido	MAÑANA MI PRIMO SORPRENDIDO
 Por la noche su tío pierde tu plato	NOCHE SU TÍO TU PLATO PERDER
 Mi nevera es naranja	MI NEVERA NARANJA
@@ -2713,7 +2713,7 @@ Estás orgulloso	TÚ ORGULLOSO
 Su primo es muy humilde	SU PRIMO HUMILDE MUCHO
 ¿Mañana quieres aprender?	MAÑANA TÚ APRENDER QUERER
 ¿Dónde está la fiesta?	FIESTA DÓNDE
-Busco a tu abuela	YO TU ABUELA BUSCAR
+Busco a tu abuela	YO TU ABUELO MUJER BUSCAR
 ¿Dónde está tu ordenador?	TU ORDENADOR DÓNDE
 Tu vecino es muy sensible	TU VECINO SENSIBLE MUCHO
 Su abuelo acaba de escribir	SU ABUELO ESCRIBIR YA
@@ -2722,12 +2722,12 @@ Tu profesor no sabe llorar	TU PROFESOR LLORAR NO-SABER
 ¿El domingo quieres correr?	DOMINGO TÚ CORRER QUERER
 Mi amigo es muy humilde	MI AMIGO HUMILDE MUCHO
 Queremos agua	NOSOTROS AGUA QUERER
-Ayer mi abuela fue al hospital	AYER MI ABUELA HOSPITAL IR
+Ayer mi abuela fue al hospital	AYER MI ABUELO MUJER HOSPITAL IR
 Tenemos ganas de comer	NOSOTROS COMER APETECER
 Hoy hacemos la compra	HOY NOSOTROS COMPRAR
 Acabamos de nadar	NOSOTROS NADAR YA
 Hago la comida	YO COCINAR
-Tu hermana tiene una vaca	TU HERMANA VACA TENER
+Tu hermana tiene una vaca	TU HERMANO MUJER VACA TENER
 Mi hijo tiene ganas de dormir	MI HIJO DORMIR APETECER
 Hay un perro en la reunión	REUNIÓN PERRO HABER
 Hay un pantalón en el restaurante	RESTAURANTE PANTALÓN HABER
@@ -2738,7 +2738,7 @@ Esta noche vas a beber	NOCHE TÚ BEBER
 Doy clase en la universidad	YO UNIVERSIDAD ENSEÑAR
 ¿Hoy quieres aprender?	HOY TÚ APRENDER QUERER
 Hoy mi jefe sigue madrugando	HOY MI JEFE MADRUGAR SEGUIR
-Mi tía es muy alta	MI TÍA ALTO MUCHO
+Mi tía es muy alta	MI TÍO MUJER ALTO MUCHO
 ¿Por la tarde quieres comer?	TARDE TÚ COMER QUERER
 Mañana su primo está en la oficina	MAÑANA SU PRIMO OFICINA
 Ayer fui al restaurante	AYER YO RESTAURANTE IR
@@ -2748,7 +2748,7 @@ Voy a la montaña	YO MONTAÑA IR
 Busco a tu hijo	YO TU HIJO BUSCAR
 El lunes vas a correr	LUNES TÚ CORRER
 Mi primo es muy oyente	MI PRIMO OYENTE MUCHO
-Su abuela me cae mal	SU ABUELA YO NO-GUSTAR
+Su abuela me cae mal	SU ABUELO MUJER YO NO-GUSTAR
 Por la noche mi amigo da clase en el hotel	NOCHE MI AMIGO HOTEL ENSEÑAR
 Nos gusta el pescado	NOSOTROS PESCADO GUSTAR
 El viernes hay que estudiar	VIERNES ESTUDIAR NECESITAR
@@ -2766,14 +2766,14 @@ Hoy hay que viajar	HOY VIAJAR NECESITAR
 No hay libro en el colegio	COLEGIO LIBRO NO-HABER
 Tu hijo no está sorprendido	TU HIJO SORPRENDIDO NO
 Hay una silla en la playa	PLAYA SILLA HABER
-Mi hija va a descansar	MI HIJA DESCANSAR
+Mi hija va a descansar	MI HIJO MUJER DESCANSAR
 Su móvil es rojo	SU MÓVIL ROJO
 Tu profesor acaba de aprender	TU PROFESOR APRENDER YA
 El lunes mi jefe va a comer	LUNES MI JEFE COMER
 Por la tarde dejo de nadar	TARDE YO NADAR DEJAR
 El lunes tu primo no sabe nadar	LUNES TU PRIMO NADAR NO-SABER
 Por la tarde visito a su amigo	TARDE YO SU AMIGO VISITAR
-Por la noche su tía hace los deberes	NOCHE SU TÍA DEBERES
+Por la noche su tía hace los deberes	NOCHE SU TÍO MUJER DEBERES
 El domingo buscas a mi profesor	DOMINGO TÚ MI PROFESOR BUSCAR
 Hay que viajar	VIAJAR NECESITAR
 Estoy en la fiesta	YO FIESTA
@@ -2791,7 +2791,7 @@ Me gusta viajar	YO VIAJAR GUSTAR
 Ayer mi amigo bebió té	AYER MI AMIGO TÉ BEBER
 Mi compañero suele descansar	MI COMPAÑERO DESCANSAR SOLER
 Mi amigo tiene ganas de llorar	MI AMIGO LLORAR APETECER
-El domingo su hermana pierde su gorro	DOMINGO SU HERMANA SU GORRO PERDER
+El domingo su hermana pierde su gorro	DOMINGO SU HERMANO MUJER SU GORRO PERDER
 A mi vecino no le gusta el queso	MI VECINO QUESO NO-GUSTAR
 Mi tío no quiere estudiar	MI TÍO ESTUDIAR NO-QUERER
 El miércoles mi madre está en la clase	MIÉRCOLES MI MADRE CLASE
@@ -2805,9 +2805,9 @@ Mi padre es muy simpático	MI PADRE SIMPÁTICO MUCHO
 Nos gusta salir	NOSOTROS SALIR GUSTAR
 Por la noche visito a su hijo	NOCHE YO SU HIJO VISITAR
 Ayer tu abuelo bebió vino	AYER TU ABUELO VINO BEBER
-Mañana mi hija está en la tienda	MAÑANA MI HIJA TIENDA
-Mi hermana está en la estación	MI HERMANA ESTACIÓN
-Tu hermana va a jugar	TU HERMANA JUGAR
+Mañana mi hija está en la tienda	MAÑANA MI HIJO MUJER TIENDA
+Mi hermana está en la estación	MI HERMANO MUJER ESTACIÓN
+Tu hermana va a jugar	TU HERMANO MUJER JUGAR
 Su vecino vive en Portugal	SU VECINO PORTUGAL VIVIR
 Tu hermano suele llorar	TU HERMANO LLORAR SOLER
 ¿Cuándo vas a caminar?	TÚ CAMINAR CUÁNDO
@@ -2820,7 +2820,7 @@ Tu móvil es verde	TU MÓVIL VERDE
 Hay un audífono en el trabajo	TRABAJO AUDÍFONO HABER
 ¿Dónde está tu bolso?	TU BOLSO DÓNDE
 Queremos plátano	NOSOTROS PLÁTANO QUERER
-Hoy su tía no sabe caminar	HOY SU TÍA CAMINAR NO-SABER
+Hoy su tía no sabe caminar	HOY SU TÍO MUJER CAMINAR NO-SABER
 ¿Quién va a correr?	CORRER QUIÉN
 Mi novio hace una foto	MI NOVIO FOTO
 Tu regalo es blanco	TU REGALO BLANCO
@@ -2842,15 +2842,15 @@ Ayer mi vecino fue a la estación	AYER MI VECINO ESTACIÓN IR
 Tu papel es amarillo	TU PAPEL AMARILLO
 Su abuelo está en la playa	SU ABUELO PLAYA
 Mi jefe me cae mal	MI JEFE YO NO-GUSTAR
-Mi hermana suele comer	MI HERMANA COMER SOLER
+Mi hermana suele comer	MI HERMANO MUJER COMER SOLER
 Por la tarde su novio no quiere correr	TARDE SU NOVIO CORRER NO-QUERER
 Su profesor es muy sordo	SU PROFESOR SORDO MUCHO
 Hoy su vecino hace la compra	HOY SU VECINO COMPRAR
 El martes no sabes bailar	MARTES TÚ BAILAR NO-SABER
-Tu hermana acaba de llorar	TU HERMANA LLORAR YA
+Tu hermana acaba de llorar	TU HERMANO MUJER LLORAR YA
 A tu abuelo no le gusta llorar	TU ABUELO LLORAR NO-GUSTAR
 Nos gusta la fruta	NOSOTROS FRUTA GUSTAR
-Hoy su tía no busca mi mesa	HOY SU TÍA MI MESA BUSCAR NO
+Hoy su tía no busca mi mesa	HOY SU TÍO MUJER MI MESA BUSCAR NO
 No hay gato en casa	CASA GATO NO-HABER
 ¿Mañana quieres nadar?	MAÑANA TÚ NADAR QUERER
 Por la tarde hay que jugar	TARDE JUGAR NECESITAR
@@ -2865,11 +2865,11 @@ Por la noche mi hijo está en el hospital	NOCHE MI HIJO HOSPITAL
 Por la tarde hay que madrugar	TARDE MADRUGAR NECESITAR
 Hoy puedes madrugar	HOY TÚ MADRUGAR PODER
 Invitas a mi tío	TÚ MI TÍO INVITAR
-Tu hermana deja de trabajar	TU HERMANA TRABAJAR DEJAR
+Tu hermana deja de trabajar	TU HERMANO MUJER TRABAJAR DEJAR
 Tienes que dormir	TÚ DORMIR DEBER
 A tu compañero no le gusta signar	TU COMPAÑERO SIGNAR NO-GUSTAR
 Tu tío tiene ganas de escribir	TU TÍO ESCRIBIR APETECER
-Ayer su hija necesitó una carne	AYER SU HIJA CARNE NECESITAR
+Ayer su hija necesitó una carne	AYER SU HIJO MUJER CARNE NECESITAR
 Me gusta el té	YO TÉ GUSTAR
 Tu abuelo puede escribir	TU ABUELO ESCRIBIR PODER
 Su papel es viejo	SU PAPEL VIEJO
@@ -2877,7 +2877,7 @@ Mi jefe acaba de trabajar	MI JEFE TRABAJAR YA
 Por la noche estoy en el banco	NOCHE YO BANCO
 El lunes vas a dormir	LUNES TÚ DORMIR
 Por la tarde hacemos cola	TARDE NOSOTROS COLA
-Ayer mi tía fue a la cocina	AYER MI TÍA COCINA IR
+Ayer mi tía fue a la cocina	AYER MI TÍO MUJER COCINA IR
 Tu tío hace cola	TU TÍO COLA
 Tengo un pájaro	YO PÁJARO TENER
 Hay una oveja en la universidad	UNIVERSIDAD OVEJA HABER
@@ -2895,13 +2895,13 @@ Su pasaporte es nuevo	SU PASAPORTE NUEVO
 Su plato es nuevo	SU PLATO NUEVO
 Su primo acaba de llegar	SU PRIMO LLEGAR YA
 Su amigo busca tu papel	SU AMIGO TU PAPEL BUSCAR
-Tu abuela deja de escribir	TU ABUELA ESCRIBIR DEJAR
+Tu abuela deja de escribir	TU ABUELO MUJER ESCRIBIR DEJAR
 Mañana vas a estudiar	MAÑANA TÚ ESTUDIAR
 Su contrato es caro	SU CONTRATO CARO
 Busco a su abuelo	YO SU ABUELO BUSCAR
-Ayudo a su hermana	YO SU HERMANA AYUDAR
+Ayudo a su hermana	YO SU HERMANO MUJER AYUDAR
 Voy a la asociación	YO ASOCIACIÓN IR
-Mi novia es muy tímida	MI NOVIA TÍMIDO MUCHO
+Mi novia es muy tímida	MI NOVIO MUJER TÍMIDO MUCHO
 Tu hijo es muy sordo	TU HIJO SORDO MUCHO
 No hay cerdo en el trabajo	TRABAJO CERDO NO-HABER
 Esta noche tu tío va a esperar	NOCHE TU TÍO ESPERAR
@@ -2914,7 +2914,7 @@ Tu vecino tiene ganas de madrugar	TU VECINO MADRUGAR APETECER
 Llamas a mi primo	TÚ MI PRIMO LLAMAR
 El viernes hay que signar	VIERNES SIGNAR NECESITAR
 A mi madre no le gusta el helado	MI MADRE HELADO NO-GUSTAR
-Entiendo a tu abuela	YO TU ABUELA ENTENDER
+Entiendo a tu abuela	YO TU ABUELO MUJER ENTENDER
 Mañana vamos a la estación	MAÑANA NOSOTROS ESTACIÓN IR
 Por la noche ayudo a tu madre	NOCHE YO TU MADRE AYUDAR
 Por la tarde hay que llorar	TARDE LLORAR NECESITAR
@@ -2925,18 +2925,18 @@ Hay que llorar	LLORAR NECESITAR
 Hay un vestido en el restaurante	RESTAURANTE VESTIDO HABER
 Mi madre vive en Portugal	MI MADRE PORTUGAL VIVIR
 Su teléfono es rojo	SU TELÉFONO ROJO
-Tu hija va a llegar	TU HIJA LLEGAR
+Tu hija va a llegar	TU HIJO MUJER LLEGAR
 Hoy hay que cantar	HOY CANTAR NECESITAR
 Su ordenador es verde	SU ORDENADOR VERDE
-Tu novia busca mi billete	TU NOVIA MI BILLETE BUSCAR
-Tu novia suele cocinar	TU NOVIA COCINAR SOLER
+Tu novia busca mi billete	TU NOVIO MUJER MI BILLETE BUSCAR
+Tu novia suele cocinar	TU NOVIO MUJER COCINAR SOLER
 Su profesor tiene un pájaro	SU PROFESOR PÁJARO TENER
 El lunes vamos a bailar	LUNES NOSOTROS BAILAR
 Su abuelo es muy tímido	SU ABUELO TÍMIDO MUCHO
 Mañana hay que pagar	MAÑANA PAGAR NECESITAR
 El lunes mi hermano sigue madrugando	LUNES MI HERMANO MADRUGAR SEGUIR
-Tu hermana va a leer	TU HERMANA LEER
-Por la tarde su hija hace los deberes	TARDE SU HIJA DEBERES
+Tu hermana va a leer	TU HERMANO MUJER LEER
+Por la tarde su hija hace los deberes	TARDE SU HIJO MUJER DEBERES
 Tu primo no puede signar	TU PRIMO SIGNAR NO-PODER
 Mi hermano acaba de trabajar	MI HERMANO TRABAJAR YA
 Mi madre tiene ganas de salir	MI MADRE SALIR APETECER
@@ -2947,39 +2947,39 @@ Queremos signar	NOSOTROS SIGNAR QUERER
 El lunes su compañero va a madrugar	LUNES SU COMPAÑERO MADRUGAR
 Mi compañero vuelve a comer	MI COMPAÑERO COMER VOLVER
 Tu abuelo da clase en la asociación	TU ABUELO ASOCIACIÓN ENSEÑAR
-Tu hermana acaba de conducir	TU HERMANA CONDUCIR YA
+Tu hermana acaba de conducir	TU HERMANO MUJER CONDUCIR YA
 Mañana vuelves a bailar	MAÑANA TÚ BAILAR VOLVER
-Tu tía acaba de signar	TU TÍA SIGNAR YA
+Tu tía acaba de signar	TU TÍO MUJER SIGNAR YA
 Mañana tu amigo busca tu ordenador	MAÑANA TU AMIGO TU ORDENADOR BUSCAR
 Hoy tu profesor puede viajar	HOY TU PROFESOR VIAJAR PODER
 Vas a madrugar	TÚ MADRUGAR
-Su tía tiene un pez	SU TÍA PEZ TENER
+Su tía tiene un pez	SU TÍO MUJER PEZ TENER
 Tu abuelo me cae bien	TU ABUELO YO GUSTAR
-Tu tía acaba de llorar	TU TÍA LLORAR YA
-A su hermana le gusta jugar	SU HERMANA JUGAR GUSTAR
-Ayudas a tu hija	TÚ TU HIJA AYUDAR
+Tu tía acaba de llorar	TU TÍO MUJER LLORAR YA
+A su hermana le gusta jugar	SU HERMANO MUJER JUGAR GUSTAR
+Ayudas a tu hija	TÚ TU HIJO MUJER AYUDAR
 Tu jefe quiere dormir	TU JEFE DORMIR QUERER
 Hoy queremos galleta	HOY NOSOTROS GALLETA QUERER
-Su novia tiene ganas de dormir	SU NOVIA DORMIR APETECER
+Su novia tiene ganas de dormir	SU NOVIO MUJER DORMIR APETECER
 Su primo tiene un conejo	SU PRIMO CONEJO TENER
 El domingo su padre no quiere bailar	DOMINGO SU PADRE BAILAR NO-QUERER
-Esta noche mi tía va a trabajar	NOCHE MI TÍA TRABAJAR
-El sábado su hermana hace la compra	SÁBADO SU HERMANA COMPRAR
+Esta noche mi tía va a trabajar	NOCHE MI TÍO MUJER TRABAJAR
+El sábado su hermana hace la compra	SÁBADO SU HERMANO MUJER COMPRAR
 Vendemos un mensaje	NOSOTROS MENSAJE VENDER
 Mañana su hermano da clase en el ayuntamiento	MAÑANA SU HERMANO AYUNTAMIENTO ENSEÑAR
 Quieres salir	TÚ SALIR QUERER
-Mi hermana tiene ganas de viajar	MI HERMANA VIAJAR APETECER
+Mi hermana tiene ganas de viajar	MI HERMANO MUJER VIAJAR APETECER
 Podemos signar	NOSOTROS SIGNAR PODER
-El sábado tu hermana tiene un bolso	SÁBADO TU HERMANA BOLSO TENER
+El sábado tu hermana tiene un bolso	SÁBADO TU HERMANO MUJER BOLSO TENER
 Tu amigo vive en España	TU AMIGO ESPAÑA VIVIR
 El lunes mi profesor va a comer	LUNES MI PROFESOR COMER
 Ayer su hermano comió plátano	AYER SU HERMANO PLÁTANO COMER
 Hoy cocinamos huevo	HOY NOSOTROS HUEVO COCINAR
 Mañana hay que cantar	MAÑANA CANTAR NECESITAR
-Su tía no quiere llorar	SU TÍA LLORAR NO-QUERER
+Su tía no quiere llorar	SU TÍO MUJER LLORAR NO-QUERER
 Su hermano está contento	SU HERMANO CONTENTO
-El miércoles tu tía vende una cámara	MIÉRCOLES TU TÍA CÁMARA VENDER
-A tu hija le gusta votar	TU HIJA VOTAR GUSTAR
+El miércoles tu tía vende una cámara	MIÉRCOLES TU TÍO MUJER CÁMARA VENDER
+A tu hija le gusta votar	TU HIJO MUJER VOTAR GUSTAR
 Mañana no sabemos votar	MAÑANA NOSOTROS VOTAR NO-SABER
 ¿Por qué quieres nadar?	TÚ NADAR QUERER POR-QUÉ
 Por la tarde hay que escribir	TARDE ESCRIBIR NECESITAR
@@ -2988,22 +2988,22 @@ Dejas de conducir	TÚ CONDUCIR DEJAR
 ¿El miércoles quieres aprender?	MIÉRCOLES TÚ APRENDER QUERER
 No compras un mensaje	TÚ MENSAJE COMPRAR NO
 Queremos correr	NOSOTROS CORRER QUERER
-Tu hija da clase en el banco	TU HIJA BANCO ENSEÑAR
+Tu hija da clase en el banco	TU HIJO MUJER BANCO ENSEÑAR
 Mi compañero tiene que esperar	MI COMPAÑERO ESPERAR DEBER
 ¿Dónde está mi cama?	MI CAMA DÓNDE
 ¿Hoy quieres signar?	HOY TÚ SIGNAR QUERER
-Tu tía tiene que caminar	TU TÍA CAMINAR DEBER
+Tu tía tiene que caminar	TU TÍO MUJER CAMINAR DEBER
 Hoy tu abuelo hace la comida	HOY TU ABUELO COCINAR
 No sabes llegar	TÚ LLEGAR NO-SABER
 ¿Por la noche quieres comer?	NOCHE TÚ COMER QUERER
 No sabes salir	TÚ SALIR NO-SABER
 Ayer tu abuelo fue a casa	AYER TU ABUELO CASA IR
-Por la tarde invitas a tu hermana	TARDE TÚ TU HERMANA INVITAR
+Por la tarde invitas a tu hermana	TARDE TÚ TU HERMANO MUJER INVITAR
 Por la noche esperas a tu vecino	NOCHE TÚ TU VECINO ESPERAR
-Tu tía me cae mal	TU TÍA YO NO-GUSTAR
+Tu tía me cae mal	TU TÍO MUJER YO NO-GUSTAR
 Su madre tiene ganas de trabajar	SU MADRE TRABAJAR APETECER
 Suelo cantar	YO CANTAR SOLER
-Hoy su hermana puede correr	HOY SU HERMANA CORRER PODER
+Hoy su hermana puede correr	HOY SU HERMANO MUJER CORRER PODER
 ¿Quién va a aprender?	APRENDER QUIÉN
 Mi audífono es cómodo	MI AUDÍFONO CÓMODO
 Su padre acaba de llorar	SU PADRE LLORAR YA
@@ -3018,7 +3018,7 @@ Tu primo no está triste	TU PRIMO TRISTE NO
 Tu abuelo es muy oyente	TU ABUELO OYENTE MUCHO
 Tu compañero tiene una oveja	TU COMPAÑERO OVEJA TENER
 Mi hijo tiene ganas de nadar	MI HIJO NADAR APETECER
-Mi hija tiene ganas de llegar	MI HIJA LLEGAR APETECER
+Mi hija tiene ganas de llegar	MI HIJO MUJER LLEGAR APETECER
 Su amigo no puede aprender	SU AMIGO APRENDER NO-PODER
 ¿Por la tarde quieres votar?	TARDE TÚ VOTAR QUERER
 Tu vecino tiene ganas de descansar	TU VECINO DESCANSAR APETECER
@@ -3032,24 +3032,24 @@ No sabemos caminar	NOSOTROS CAMINAR NO-SABER
 Por la tarde su vecino no quiere madrugar	TARDE SU VECINO MADRUGAR NO-QUERER
 ¿Por la noche quieres madrugar?	NOCHE TÚ MADRUGAR QUERER
 Su pasaporte es viejo	SU PASAPORTE VIEJO
-Mi novia vive en Portugal	MI NOVIA PORTUGAL VIVIR
+Mi novia vive en Portugal	MI NOVIO MUJER PORTUGAL VIVIR
 Espero a mi hijo	YO MI HIJO ESPERAR
 Tu vecino acaba de jugar	TU VECINO JUGAR YA
-Su abuela está enferma	SU ABUELA ENFERMO
+Su abuela está enferma	SU ABUELO MUJER ENFERMO
 No podemos llorar	NOSOTROS LLORAR NO-PODER
-Tu novia sigue corriendo	TU NOVIA CORRER SEGUIR
+Tu novia sigue corriendo	TU NOVIO MUJER CORRER SEGUIR
 Mi compañero suele correr	MI COMPAÑERO CORRER SOLER
 Hoy tengo un teléfono	HOY YO TELÉFONO TENER
 Mañana hago la compra	MAÑANA YO COMPRAR
-A mi hija no le gusta esperar	MI HIJA ESPERAR NO-GUSTAR
+A mi hija no le gusta esperar	MI HIJO MUJER ESPERAR NO-GUSTAR
 Su vaso es amarillo	SU VASO AMARILLO
 Por la tarde estamos en el hospital	TARDE NOSOTROS HOSPITAL
 Puedes signar	TÚ SIGNAR PODER
-Tu hija acaba de comer	TU HIJA COMER YA
+Tu hija acaba de comer	TU HIJO MUJER COMER YA
 Vamos a descansar	NOSOTROS DESCANSAR
 El lunes su primo quiere beber	LUNES SU PRIMO BEBER QUERER
-Su hija tiene un pez	SU HIJA PEZ TENER
-Mi tía no sabe bailar	MI TÍA BAILAR NO-SABER
+Su hija tiene un pez	SU HIJO MUJER PEZ TENER
+Mi tía no sabe bailar	MI TÍO MUJER BAILAR NO-SABER
 ¿Dónde vas a viajar?	TÚ VIAJAR DÓNDE
 Estamos nerviosos	NOSOTROS NERVIOSO
 Hoy estamos en el hospital	HOY NOSOTROS HOSPITAL
@@ -3058,21 +3058,21 @@ Si mañana hace frío, no bebemos	SI MAÑANA FRÍO, NOSOTROS BEBER NO
 Su primo tiene ganas de llorar	SU PRIMO LLORAR APETECER
 Mañana su primo está orgulloso	MAÑANA SU PRIMO ORGULLOSO
 Invito a mi hermano	YO MI HERMANO INVITAR
-Ayer mi novia fue al trabajo	AYER MI NOVIA TRABAJO IR
+Ayer mi novia fue al trabajo	AYER MI NOVIO MUJER TRABAJO IR
 Tu vestido es caro	TU VESTIDO CARO
 El lunes tu jefe va a bailar	LUNES TU JEFE BAILAR
 Si mañana hace calor, no bailamos	SI MAÑANA CALOR, NOSOTROS BAILAR NO
 Tu jefe tiene un pez	TU JEFE PEZ TENER
-A tu tía no le gusta el arroz	TU TÍA ARROZ NO-GUSTAR
-Mi abuela está en el colegio	MI ABUELA COLEGIO
+A tu tía no le gusta el arroz	TU TÍO MUJER ARROZ NO-GUSTAR
+Mi abuela está en el colegio	MI ABUELO MUJER COLEGIO
 Hoy dejo de llegar	HOY YO LLEGAR DEJAR
 Mi jefe está en la universidad	MI JEFE UNIVERSIDAD
 El sábado tu vecino da clase en el hotel	SÁBADO TU VECINO HOTEL ENSEÑAR
 Mi hijo no compra un abrigo	MI HIJO ABRIGO COMPRAR NO
 Su jefe hace cola	SU JEFE COLA
 ¿Cuándo vas a viajar?	TÚ VIAJAR CUÁNDO
-Por la tarde tu abuela no está enferma	TARDE TU ABUELA ENFERMO NO
-Por la tarde visito a mi hija	TARDE YO MI HIJA VISITAR
+Por la tarde tu abuela no está enferma	TARDE TU ABUELO MUJER ENFERMO NO
+Por la tarde visito a mi hija	TARDE YO MI HIJO MUJER VISITAR
 No estamos enfadados	NOSOTROS ENFADADO NO
 Esta noche su vecino va a descansar	NOCHE SU VECINO DESCANSAR
 No hay ordenador en el hotel	HOTEL ORDENADOR NO-HABER
@@ -3080,36 +3080,36 @@ Mañana su vecino va a la montaña	MAÑANA SU VECINO MONTAÑA IR
 Por la noche dejo de leer	NOCHE YO LEER DEJAR
 Hoy mi hermano hace la cama	HOY MI HERMANO CAMA PREPARAR
 Mi padre está decepcionado	MI PADRE DECEPCIONADO
-Mañana su hermana hace los deberes	MAÑANA SU HERMANA DEBERES
+Mañana su hermana hace los deberes	MAÑANA SU HERMANO MUJER DEBERES
 No hay vaca en el hospital	HOSPITAL VACA NO-HABER
 Si mañana hace sol, no caminamos	SI MAÑANA SOL, NOSOTROS CAMINAR NO
 Por la noche mi jefe da clase en el colegio	NOCHE MI JEFE COLEGIO ENSEÑAR
-Esta noche tu tía va a correr	NOCHE TU TÍA CORRER
+Esta noche tu tía va a correr	NOCHE TU TÍO MUJER CORRER
 Esta noche tu madre va a llorar	NOCHE TU MADRE LLORAR
 Su juguete es rosa	SU JUGUETE ROSA
 Hoy su abuelo tiene que conducir	HOY SU ABUELO CONDUCIR DEBER
 Como una galleta	YO GALLETA COMER
 Tu tío es muy oyente	TU TÍO OYENTE MUCHO
 Por la tarde su compañero está en la montaña	TARDE SU COMPAÑERO MONTAÑA
-Hoy tu hija da clase en la tienda	HOY TU HIJA TIENDA ENSEÑAR
+Hoy tu hija da clase en la tienda	HOY TU HIJO MUJER TIENDA ENSEÑAR
 ¿Hoy quieres descansar?	HOY TÚ DESCANSAR QUERER
 Su amigo está en la oficina	SU AMIGO OFICINA
 Tenemos ganas de jugar	NOSOTROS JUGAR APETECER
 El lunes tu vecino va a llegar	LUNES TU VECINO LLEGAR
-Tu hija compra un vaso	TU HIJA VASO COMPRAR
-Tu tía es muy sensible	TU TÍA SENSIBLE MUCHO
+Tu hija compra un vaso	TU HIJO MUJER VASO COMPRAR
+Tu tía es muy sensible	TU TÍO MUJER SENSIBLE MUCHO
 Hoy hay que caminar	HOY CAMINAR NECESITAR
 Acabo de signar	YO SIGNAR YA
 Su amigo vuelve a madrugar	SU AMIGO MADRUGAR VOLVER
-El miércoles mi hija no quiere llorar	MIÉRCOLES MI HIJA LLORAR NO-QUERER
+El miércoles mi hija no quiere llorar	MIÉRCOLES MI HIJO MUJER LLORAR NO-QUERER
 Ayer tu abuelo fue a la reunión	AYER TU ABUELO REUNIÓN IR
 Tu abuelo acaba de comer	TU ABUELO COMER YA
-Tu novia va al ayuntamiento	TU NOVIA AYUNTAMIENTO IR
+Tu novia va al ayuntamiento	TU NOVIO MUJER AYUNTAMIENTO IR
 Mi padre tiene ganas de llorar	MI PADRE LLORAR APETECER
 Su novio quiere jugar	SU NOVIO JUGAR QUERER
 Voy a la playa	YO PLAYA IR
 Por la noche mi abuelo quiere nadar	NOCHE MI ABUELO NADAR QUERER
-Por la noche tu novia usa un regalo	NOCHE TU NOVIA REGALO USAR
+Por la noche tu novia usa un regalo	NOCHE TU NOVIO MUJER REGALO USAR
 Acabas de bailar	TÚ BAILAR YA
 A tu hermano no le gusta beber	TU HERMANO BEBER NO-GUSTAR
 No pierdes tu mensaje	TÚ TU MENSAJE PERDER NO
@@ -3126,13 +3126,13 @@ Tenemos ganas de estudiar	NOSOTROS ESTUDIAR APETECER
 ¿Cuándo vas a dormir?	TÚ DORMIR CUÁNDO
 ¿Hoy quieres votar?	HOY TÚ VOTAR QUERER
 Tu padre vive en Portugal	TU PADRE PORTUGAL VIVIR
-Mi hija acaba de votar	MI HIJA VOTAR YA
+Mi hija acaba de votar	MI HIJO MUJER VOTAR YA
 Su jefe vive en Francia	SU JEFE FRANCIA VIVIR
 Su madre está en el banco	SU MADRE BANCO
 Su novio vive en Italia	SU NOVIO ITALIA VIVIR
 Tengo un teléfono	YO TELÉFONO TENER
 Mi madre sigue conduciendo	MI MADRE CONDUCIR SEGUIR
-El domingo mi hermana empieza a esperar	DOMINGO MI HERMANA ESPERAR EMPEZAR
+El domingo mi hermana empieza a esperar	DOMINGO MI HERMANO MUJER ESPERAR EMPEZAR
 El lunes tu padre va a aprender	LUNES TU PADRE APRENDER
 No nos gusta bailar	NOSOTROS BAILAR NO-GUSTAR
 No sabemos llegar	NOSOTROS LLEGAR NO-SABER
@@ -3144,9 +3144,9 @@ Por la noche esperamos a tu hijo	NOCHE NOSOTROS TU HIJO ESPERAR
 El jueves mi primo no está cansado	JUEVES MI PRIMO CANSADO NO
 Hoy no queremos salir	HOY NOSOTROS SALIR NO-QUERER
 Si mañana hace calor, no descansamos	SI MAÑANA CALOR, NOSOTROS DESCANSAR NO
-Hoy tu hija sigue caminando	HOY TU HIJA CAMINAR SEGUIR
+Hoy tu hija sigue caminando	HOY TU HIJO MUJER CAMINAR SEGUIR
 Su padre suele beber	SU PADRE BEBER SOLER
-A su tía le gusta signar	SU TÍA SIGNAR GUSTAR
+A su tía le gusta signar	SU TÍO MUJER SIGNAR GUSTAR
 Hoy no puedes beber	HOY TÚ BEBER NO-PODER
 Compras plátano	TÚ PLÁTANO COMPRAR
 Hoy mi vecino está sorprendido	HOY MI VECINO SORPRENDIDO
@@ -3157,7 +3157,7 @@ Por la noche hay que beber	NOCHE BEBER NECESITAR
 Suelo dormir	YO DORMIR SOLER
 Mi jefe sigue leyendo	MI JEFE LEER SEGUIR
 A mi novio le gusta salir	MI NOVIO SALIR GUSTAR
-Su hija va a la estación	SU HIJA ESTACIÓN IR
+Su hija va a la estación	SU HIJO MUJER ESTACIÓN IR
 Tu jefe está en el hotel	TU JEFE HOTEL
 Su abuelo va a la clase	SU ABUELO CLASE IR
 Tu abuelo hace deporte	TU ABUELO DEPORTE
@@ -3166,14 +3166,14 @@ Ayer su hijo fue al restaurante	AYER SU HIJO RESTAURANTE IR
 Tu padre vive en Inglaterra	TU PADRE INGLATERRA VIVIR
 Tu novio suele llegar	TU NOVIO LLEGAR SOLER
 Mañana tu novio va a salir	MAÑANA TU NOVIO SALIR
-Mi hija empieza a estudiar	MI HIJA ESTUDIAR EMPEZAR
+Mi hija empieza a estudiar	MI HIJO MUJER ESTUDIAR EMPEZAR
 Invitamos a su profesor	NOSOTROS SU PROFESOR INVITAR
 Por la tarde su primo no quiere llorar	TARDE SU PRIMO LLORAR NO-QUERER
 Hoy mi padre está en el restaurante	HOY MI PADRE RESTAURANTE
 Acabamos de descansar	NOSOTROS DESCANSAR YA
 Por la tarde hay que dormir	TARDE DORMIR NECESITAR
 ¿Por qué quieres beber?	TÚ BEBER QUERER POR-QUÉ
-Tu novia tiene ganas de esperar	TU NOVIA ESPERAR APETECER
+Tu novia tiene ganas de esperar	TU NOVIO MUJER ESPERAR APETECER
 Mañana tu novio está cansado	MAÑANA TU NOVIO CANSADO
 Por la tarde su compañero está en el cine	TARDE SU COMPAÑERO CINE
 Ayer bebí zumo	AYER YO ZUMO BEBER
@@ -3183,11 +3183,11 @@ Conozco a mi madre	YO MI MADRE CONOCER
 ¿Dónde está el papel?	PAPEL DÓNDE
 Hay una silla en la reunión	REUNIÓN SILLA HABER
 Mañana voy a beber	MAÑANA YO BEBER
-Hoy tu tía hace cola	HOY TU TÍA COLA
+Hoy tu tía hace cola	HOY TU TÍO MUJER COLA
 Mi pasaporte es viejo	MI PASAPORTE VIEJO
 Mi mensaje es rosa	MI MENSAJE ROSA
 Solemos viajar	NOSOTROS VIAJAR SOLER
-Visito a su abuela	YO SU ABUELA VISITAR
+Visito a su abuela	YO SU ABUELO MUJER VISITAR
 Mañana su jefe pierde su libro	MAÑANA SU JEFE SU LIBRO PERDER
 Por la tarde hay que esperar	TARDE ESPERAR NECESITAR
 Su plato es pequeño	SU PLATO PEQUEÑO
@@ -3199,7 +3199,7 @@ Visitamos a su vecino	NOSOTROS SU VECINO VISITAR
 Hay un bolso en la universidad	UNIVERSIDAD BOLSO HABER
 Tu primo acaba de llorar	TU PRIMO LLORAR YA
 Tu abuelo tiene ganas de comer	TU ABUELO COMER APETECER
-Su abuela es muy simpática	SU ABUELA SIMPÁTICO MUCHO
+Su abuela es muy simpática	SU ABUELO MUJER SIMPÁTICO MUCHO
 Por la tarde tu primo tiene que votar	TARDE TU PRIMO VOTAR DEBER
 A su madre no le gusta signar	SU MADRE SIGNAR NO-GUSTAR
 Mi jefe va a la playa	MI JEFE PLAYA IR
@@ -3223,27 +3223,27 @@ Tu coche es diferente	TU COCHE DIFERENTE
 Tu amigo no sabe cantar	TU AMIGO CANTAR NO-SABER
 Mi compañero da clase en el colegio	MI COMPAÑERO COLEGIO ENSEÑAR
 Tu profesor es muy sordo	TU PROFESOR SORDO MUCHO
-Mi tía va al restaurante	MI TÍA RESTAURANTE IR
+Mi tía va al restaurante	MI TÍO MUJER RESTAURANTE IR
 ¿Dónde está mi cine?	MI CINE DÓNDE
 Su vecino no quiere caminar	SU VECINO CAMINAR NO-QUERER
 Por la tarde estamos en la tienda	TARDE NOSOTROS TIENDA
 Vas a llorar	TÚ LLORAR
-Hoy tu novia va a la fiesta	HOY TU NOVIA FIESTA IR
+Hoy tu novia va a la fiesta	HOY TU NOVIO MUJER FIESTA IR
 Dejo de bailar	YO BAILAR DEJAR
 Tu hermano suele llegar	TU HERMANO LLEGAR SOLER
 El sábado mi vecino no está aburrido	SÁBADO MI VECINO ABURRIDO NO
 Acabas de leer	TÚ LEER YA
 Mi primo hace la compra	MI PRIMO COMPRAR
-Esta noche mi novia va a llegar	NOCHE MI NOVIA LLEGAR
+Esta noche mi novia va a llegar	NOCHE MI NOVIO MUJER LLEGAR
 El domingo su padre hace la comida	DOMINGO SU PADRE COCINAR
 No hay cuchara en el hospital	HOSPITAL CUCHARA NO-HABER
 Por la noche su tío puede leer	NOCHE SU TÍO LEER PODER
 Bebo té	YO TÉ BEBER
 Su jefe vive en España	SU JEFE ESPAÑA VIVIR
-El lunes mi tía va a trabajar	LUNES MI TÍA TRABAJAR
+El lunes mi tía va a trabajar	LUNES MI TÍO MUJER TRABAJAR
 Mañana empiezo a aprender	MAÑANA YO APRENDER EMPEZAR
 Tu mesa es barata	TU MESA BARATO
-Tu hermana va a bailar	TU HERMANA BAILAR
+Tu hermana va a bailar	TU HERMANO MUJER BAILAR
 Hoy estamos enfermos	HOY NOSOTROS ENFERMO
 Su padre compra arroz	SU PADRE ARROZ COMPRAR
 Por la tarde quiero cantar	TARDE YO CANTAR QUERER
@@ -3256,8 +3256,8 @@ Su amigo vive en Francia	SU AMIGO FRANCIA VIVIR
 Mi hijo está en el restaurante	MI HIJO RESTAURANTE
 Mañana mi profesor no quiere una cuchara	MAÑANA MI PROFESOR CUCHARA QUERER NO
 Empezamos a cantar	NOSOTROS CANTAR EMPEZAR
-Mañana su hermana hace cola	MAÑANA SU HERMANA COLA
-Por la noche tu novia no tiene papel	NOCHE TU NOVIA PAPEL NO-TENER
+Mañana su hermana hace cola	MAÑANA SU HERMANO MUJER COLA
+Por la noche tu novia no tiene papel	NOCHE TU NOVIO MUJER PAPEL NO-TENER
 Estás en el colegio	TÚ COLEGIO
 Mi padre está en casa	MI PADRE CASA
 Mi novio está en la fiesta	MI NOVIO FIESTA
@@ -3265,7 +3265,7 @@ Visito a tu vecino	YO TU VECINO VISITAR
 Por la tarde hay que nadar	TARDE NADAR NECESITAR
 No te gusta el queso	TÚ QUESO NO-GUSTAR
 Su hermano va a la fiesta	SU HERMANO FIESTA IR
-Llamas a tu hermana	TÚ TU HERMANA LLAMAR
+Llamas a tu hermana	TÚ TU HERMANO MUJER LLAMAR
 Si mañana hace sol, no llegamos	SI MAÑANA SOL, NOSOTROS LLEGAR NO
 Su abuelo encuentra tu pasaporte	SU ABUELO TU PASAPORTE ENCONTRAR
 Su abuelo es muy egoísta	SU ABUELO EGOÍSTA MUCHO
@@ -3280,8 +3280,8 @@ Su vestido es barato	SU VESTIDO BARATO
 Mañana tu amigo está en el hospital	MAÑANA TU AMIGO HOSPITAL
 ¿Por la noche quieres beber?	NOCHE TÚ BEBER QUERER
 Quiero aprender	YO APRENDER QUERER
-Mi abuela tiene que conducir	MI ABUELA CONDUCIR DEBER
-Mi novia vive en España	MI NOVIA ESPAÑA VIVIR
+Mi abuela tiene que conducir	MI ABUELO MUJER CONDUCIR DEBER
+Mi novia vive en España	MI NOVIO MUJER ESPAÑA VIVIR
 Su vecino no está sorprendido	SU VECINO SORPRENDIDO NO
 Hoy mi profesor no sabe trabajar	HOY MI PROFESOR TRABAJAR NO-SABER
 Hoy tu profesor está en el trabajo	HOY TU PROFESOR TRABAJO
@@ -3290,41 +3290,41 @@ Mi reloj es azul	MI RELOJ AZUL
 Mi padre es muy sordo	MI PADRE SORDO MUCHO
 Mi primo tiene ganas de bailar	MI PRIMO BAILAR APETECER
 Mañana no estamos enfadados	MAÑANA NOSOTROS ENFADADO NO
-Su hermana es muy simpática	SU HERMANA SIMPÁTICO MUCHO
+Su hermana es muy simpática	SU HERMANO MUJER SIMPÁTICO MUCHO
 Tu novio empieza a comer	TU NOVIO COMER EMPEZAR
 Tu vecino va a la farmacia	TU VECINO FARMACIA IR
 No encuentras tu ordenador	TÚ TU ORDENADOR ENCONTRAR NO
 Hoy hago la compra	HOY YO COMPRAR
 Mañana ayudo a mi hermano	MAÑANA YO MI HERMANO AYUDAR
-Mi abuela no usa una silla	MI ABUELA SILLA USAR NO
+Mi abuela no usa una silla	MI ABUELO MUJER SILLA USAR NO
 Su tío acaba de cantar	SU TÍO CANTAR YA
 Su abuelo tiene ganas de signar	SU ABUELO SIGNAR APETECER
 Hoy encuentro tu móvil	HOY YO TU MÓVIL ENCONTRAR
 ¿Quién va a salir?	SALIR QUIÉN
-Su hija quiere escribir	SU HIJA ESCRIBIR QUERER
+Su hija quiere escribir	SU HIJO MUJER ESCRIBIR QUERER
 Su compañero vive en Inglaterra	SU COMPAÑERO INGLATERRA VIVIR
 Tu compañero está en el banco	TU COMPAÑERO BANCO
 Por la tarde invito a su amigo	TARDE YO SU AMIGO INVITAR
 Mi vecino es muy sordo	MI VECINO SORDO MUCHO
-Por la tarde su hermana quiere votar	TARDE SU HERMANA VOTAR QUERER
-Mi hermana pierde su cama	MI HERMANA SU CAMA PERDER
+Por la tarde su hermana quiere votar	TARDE SU HERMANO MUJER VOTAR QUERER
+Mi hermana pierde su cama	MI HERMANO MUJER SU CAMA PERDER
 Mañana espero a tu jefe	MAÑANA YO TU JEFE ESPERAR
-El sábado tu hija está aburrida	SÁBADO TU HIJA ABURRIDO
+El sábado tu hija está aburrida	SÁBADO TU HIJO MUJER ABURRIDO
 Hoy su padre no sabe correr	HOY SU PADRE CORRER NO-SABER
-Mi novia tiene ganas de comer	MI NOVIA COMER APETECER
+Mi novia tiene ganas de comer	MI NOVIO MUJER COMER APETECER
 Mañana tenemos que votar	MAÑANA NOSOTROS VOTAR DEBER
 Su vecino puede aprender	SU VECINO APRENDER PODER
-Su hija da clase en el colegio	SU HIJA COLEGIO ENSEÑAR
+Su hija da clase en el colegio	SU HIJO MUJER COLEGIO ENSEÑAR
 Su profesor usa un pantalón	SU PROFESOR PANTALÓN USAR
 Mañana quiero beber	MAÑANA YO BEBER QUERER
 Te gusta correr	TÚ CORRER GUSTAR
-Visito a mi hermana	YO MI HERMANA VISITAR
+Visito a mi hermana	YO MI HERMANO MUJER VISITAR
 Acabamos de signar	NOSOTROS SIGNAR YA
 Hoy tu novio va al ayuntamiento	HOY TU NOVIO AYUNTAMIENTO IR
-Mi hermana es muy simpática	MI HERMANA SIMPÁTICO MUCHO
+Mi hermana es muy simpática	MI HERMANO MUJER SIMPÁTICO MUCHO
 Dejas de correr	TÚ CORRER DEJAR
 Sueles escribir	TÚ ESCRIBIR SOLER
-Mañana tu novia da clase en el colegio	MAÑANA TU NOVIA COLEGIO ENSEÑAR
+Mañana tu novia da clase en el colegio	MAÑANA TU NOVIO MUJER COLEGIO ENSEÑAR
 No hay nevera en el cine	CINE NEVERA NO-HABER
 Mi hijo es muy tímido	MI HIJO TÍMIDO MUCHO
 El lunes mi hermano va a cantar	LUNES MI HERMANO CANTAR
@@ -3332,9 +3332,9 @@ Hoy dejas de cocinar	HOY TÚ COCINAR DEJAR
 Su vecino es muy sordo	SU VECINO SORDO MUCHO
 Su hijo va a la farmacia	SU HIJO FARMACIA IR
 Por la noche no estás enfadado	NOCHE TÚ ENFADADO NO
-Por la tarde mi hermana no puede cantar	TARDE MI HERMANA CANTAR NO-PODER
+Por la tarde mi hermana no puede cantar	TARDE MI HERMANO MUJER CANTAR NO-PODER
 Mi hijo tiene un conejo	MI HIJO CONEJO TENER
-Mi hermana vive en Francia	MI HERMANA FRANCIA VIVIR
+Mi hermana vive en Francia	MI HERMANO MUJER FRANCIA VIVIR
 ¿Quién va a esperar?	ESPERAR QUIÉN
 Tienes que madrugar	TÚ MADRUGAR DEBER
 Su vaso es rosa	SU VASO ROSA
@@ -3343,19 +3343,19 @@ El lunes vamos a trabajar	LUNES NOSOTROS TRABAJAR
 No queremos aprender	NOSOTROS APRENDER NO-QUERER
 Su plato es rojo	SU PLATO ROJO
 Por la noche tu primo no sabe estudiar	NOCHE TU PRIMO ESTUDIAR NO-SABER
-Mi abuela tiene ganas de caminar	MI ABUELA CAMINAR APETECER
-Tu hermana es muy tímida	TU HERMANA TÍMIDO MUCHO
+Mi abuela tiene ganas de caminar	MI ABUELO MUJER CAMINAR APETECER
+Tu hermana es muy tímida	TU HERMANO MUJER TÍMIDO MUCHO
 Mi padre está preocupado	MI PADRE PREOCUPADO
 Mi compañero me cae bien	MI COMPAÑERO YO GUSTAR
 Por la noche usas un plato	NOCHE TÚ PLATO USAR
-Mi novia da clase en la oficina	MI NOVIA OFICINA ENSEÑAR
+Mi novia da clase en la oficina	MI NOVIO MUJER OFICINA ENSEÑAR
 Voy a la estación	YO ESTACIÓN IR
-A su novia le gusta bailar	SU NOVIA BAILAR GUSTAR
+A su novia le gusta bailar	SU NOVIO MUJER BAILAR GUSTAR
 Mañana esperamos a mi jefe	MAÑANA NOSOTROS MI JEFE ESPERAR
 El lunes su jefe va a leer	LUNES SU JEFE LEER
 Mi primo tiene un pájaro	MI PRIMO PÁJARO TENER
 Tu padre da clase en el restaurante	TU PADRE RESTAURANTE ENSEÑAR
-Ayer tu tía fue a la oficina	AYER TU TÍA OFICINA IR
+Ayer tu tía fue a la oficina	AYER TU TÍO MUJER OFICINA IR
 Visito a su madre	YO SU MADRE VISITAR
 Tu llave es vieja	TU LLAVE VIEJO
 Su hijo está ocupado	SU HIJO OCUPADO
@@ -3363,7 +3363,7 @@ Hay un gorro en el colegio	COLEGIO GORRO HABER
 Hay un regalo en la cocina	COCINA REGALO HABER
 Por la noche mi jefe está en la asociación	NOCHE MI JEFE ASOCIACIÓN
 Mañana visitas a su hijo	MAÑANA TÚ SU HIJO VISITAR
-Invitas a mi tía	TÚ MI TÍA INVITAR
+Invitas a mi tía	TÚ MI TÍO MUJER INVITAR
 Queremos zumo	NOSOTROS ZUMO QUERER
 Mi padre hace una foto	MI PADRE FOTO
 Tu jefe es muy sensible	TU JEFE SENSIBLE MUCHO
@@ -3383,7 +3383,7 @@ Tu primo tiene ganas de dormir	TU PRIMO DORMIR APETECER
 No tenemos vestido	NOSOTROS VESTIDO NO-TENER
 Por la tarde su hermano empieza a estudiar	TARDE SU HERMANO ESTUDIAR EMPEZAR
 Quiero vino	YO VINO QUERER
-Tu novia es muy humilde	TU NOVIA HUMILDE MUCHO
+Tu novia es muy humilde	TU NOVIO MUJER HUMILDE MUCHO
 Su novio tiene un gato	SU NOVIO GATO TENER
 A tu abuelo no le gusta jugar	TU ABUELO JUGAR NO-GUSTAR
 Su móvil es pequeño	SU MÓVIL PEQUEÑO
@@ -3401,21 +3401,21 @@ Vendemos una cama	NOSOTROS CAMA VENDER
 Mi padre no quiere nadar	MI PADRE NADAR NO-QUERER
 Su padre tiene una vaca	SU PADRE VACA TENER
 Hoy su hermano da clase en el colegio	HOY SU HERMANO COLEGIO ENSEÑAR
-Ayer tu novia quiso té	AYER TU NOVIA TÉ QUERER
+Ayer tu novia quiso té	AYER TU NOVIO MUJER TÉ QUERER
 Hoy comemos pan	HOY NOSOTROS PAN COMER
 Tu primo sigue durmiendo	TU PRIMO DORMIR SEGUIR
 No hay reloj en el restaurante	RESTAURANTE RELOJ NO-HABER
 Tu compañero no quiere leer	TU COMPAÑERO LEER NO-QUERER
-Mi abuela acaba de viajar	MI ABUELA VIAJAR YA
-Por la noche su abuela está cansada	NOCHE SU ABUELA CANSADO
-A su abuela le gusta el zumo	SU ABUELA ZUMO GUSTAR
+Mi abuela acaba de viajar	MI ABUELO MUJER VIAJAR YA
+Por la noche su abuela está cansada	NOCHE SU ABUELO MUJER CANSADO
+A su abuela le gusta el zumo	SU ABUELO MUJER ZUMO GUSTAR
 Su vecino es muy sensible	SU VECINO SENSIBLE MUCHO
 ¿Dónde está tu mesa?	TU MESA DÓNDE
 El jueves tu vecino está ocupado	JUEVES TU VECINO OCUPADO
 Su amigo es muy egoísta	SU AMIGO EGOÍSTA MUCHO
 Tu amigo va a signar	TU AMIGO SIGNAR
 No hay nevera en la cocina	COCINA NEVERA NO-HABER
-Mañana su abuela está en la cocina	MAÑANA SU ABUELA COCINA
+Mañana su abuela está en la cocina	MAÑANA SU ABUELO MUJER COCINA
 Su amigo usa un vestido	SU AMIGO VESTIDO USAR
 Mi amigo es muy sordo	MI AMIGO SORDO MUCHO
 Hoy tu madre hace la compra	HOY TU MADRE COMPRAR
@@ -3441,7 +3441,7 @@ El jueves dejo de nadar	JUEVES YO NADAR DEJAR
 Por la noche mi madre da clase en el colegio	NOCHE MI MADRE COLEGIO ENSEÑAR
 No compras un formulario	TÚ FORMULARIO COMPRAR NO
 Tu compañero va a la fiesta	TU COMPAÑERO FIESTA IR
-Mi novia tiene ganas de conducir	MI NOVIA CONDUCIR APETECER
+Mi novia tiene ganas de conducir	MI NOVIO MUJER CONDUCIR APETECER
 Hoy hago una foto	HOY YO FOTO
 El lunes voy a la reunión	LUNES YO REUNIÓN IR
 Por la tarde empiezo a cantar	TARDE YO CANTAR EMPEZAR
@@ -3451,33 +3451,33 @@ Tu jefe no está ocupado	TU JEFE OCUPADO NO
 A tu amigo no le gusta escribir	TU AMIGO ESCRIBIR NO-GUSTAR
 Hoy necesitamos un queso	HOY NOSOTROS QUESO NECESITAR
 Mi abuelo es muy simpático	MI ABUELO SIMPÁTICO MUCHO
-Su tía es muy sorda	SU TÍA SORDO MUCHO
+Su tía es muy sorda	SU TÍO MUJER SORDO MUCHO
 Mi madre tiene que llorar	MI MADRE LLORAR DEBER
 El martes su hijo está orgulloso	MARTES SU HIJO ORGULLOSO
 El miércoles damos clase en la universidad	MIÉRCOLES NOSOTROS UNIVERSIDAD ENSEÑAR
 Hay una cámara en la asociación	ASOCIACIÓN CÁMARA HABER
 Si mañana hace calor, no lloramos	SI MAÑANA CALOR, NOSOTROS LLORAR NO
-Mañana mi tía da clase en la universidad	MAÑANA MI TÍA UNIVERSIDAD ENSEÑAR
+Mañana mi tía da clase en la universidad	MAÑANA MI TÍO MUJER UNIVERSIDAD ENSEÑAR
 Mañana voy a cocinar	MAÑANA YO COCINAR
 El sábado das clase en el cine	SÁBADO TÚ CINE ENSEÑAR
-Por la noche tu hermana necesita un bolso	NOCHE TU HERMANA BOLSO NECESITAR
+Por la noche tu hermana necesita un bolso	NOCHE TU HERMANO MUJER BOLSO NECESITAR
 Hay una vaca en la oficina	OFICINA VACA HABER
 Acabamos de esperar	NOSOTROS ESPERAR YA
-El lunes tu hermana está contenta	LUNES TU HERMANA CONTENTO
+El lunes tu hermana está contenta	LUNES TU HERMANO MUJER CONTENTO
 El lunes estás en la universidad	LUNES TÚ UNIVERSIDAD
 Ayer mi jefe fue a la reunión	AYER MI JEFE REUNIÓN IR
 Tu padre está en la oficina	TU PADRE OFICINA
-A tu tía le gusta trabajar	TU TÍA TRABAJAR GUSTAR
+A tu tía le gusta trabajar	TU TÍO MUJER TRABAJAR GUSTAR
 Su vecino acaba de caminar	SU VECINO CAMINAR YA
 Quiero conducir	YO CONDUCIR QUERER
 El domingo haces la comida	DOMINGO TÚ COCINAR
-Mi tía vuelve a viajar	MI TÍA VIAJAR VOLVER
-A tu hija le gusta el vino	TU HIJA VINO GUSTAR
+Mi tía vuelve a viajar	MI TÍO MUJER VIAJAR VOLVER
+A tu hija le gusta el vino	TU HIJO MUJER VINO GUSTAR
 El lunes su primo no puede jugar	LUNES SU PRIMO JUGAR NO-PODER
 A tu profesor le gusta leer	TU PROFESOR LEER GUSTAR
 Hoy cocinamos pescado	HOY NOSOTROS PESCADO COCINAR
 Voy a la reunión	YO REUNIÓN IR
-Su hermana está triste	SU HERMANA TRISTE
+Su hermana está triste	SU HERMANO MUJER TRISTE
 Su profesor tiene un ratón	SU PROFESOR RATÓN TENER
 Mi jefe hace la cama	MI JEFE CAMA PREPARAR
 Su vestido es bonito	SU VESTIDO BONITO
@@ -3488,8 +3488,8 @@ Solemos estudiar	NOSOTROS ESTUDIAR SOLER
 Me gusta el zumo	YO ZUMO GUSTAR
 Mi hermano vive en Italia	MI HERMANO ITALIA VIVIR
 Por la noche hay que escribir	NOCHE ESCRIBIR NECESITAR
-Su hermana es muy tímida	SU HERMANA TÍMIDO MUCHO
-Mi abuela es muy egoísta	MI ABUELA EGOÍSTA MUCHO
+Su hermana es muy tímida	SU HERMANO MUJER TÍMIDO MUCHO
+Mi abuela es muy egoísta	MI ABUELO MUJER EGOÍSTA MUCHO
 ¿Dónde está tu hotel?	TU HOTEL DÓNDE
 Tu cámara es marrón	TU CÁMARA MARRÓN
 Tengo ganas de comer	YO COMER APETECER
@@ -3498,4 +3498,4 @@ Tu madre es muy egoísta	TU MADRE EGOÍSTA MUCHO
 Mi pantalón es rojo	MI PANTALÓN ROJO
 El lunes tu primo va a descansar	LUNES TU PRIMO DESCANSAR
 Tu tío hace deporte	TU TÍO DEPORTE
-El jueves tu hermana no compra una cama	JUEVES TU HERMANA CAMA COMPRAR NO
+El jueves tu hermana no compra una cama	JUEVES TU HERMANO MUJER CAMA COMPRAR NO
