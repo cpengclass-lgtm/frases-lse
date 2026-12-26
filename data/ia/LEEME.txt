@@ -1,7 +1,7 @@
 IA pequeña de Frases en LSE (beta)
 
-Archivos model-v3.litertlm.* : partes de un modelo derivado de Gemma 3 270M (instrucciones),
-de Google. ARCHIVOS MODIFICADOS: el modelo original se ha reentrenado con unas 4.400 frases
+Archivos model-v4.litertlm.* : partes de un modelo derivado de Gemma 3 270M (instrucciones),
+de Google. ARCHIVOS MODIFICADOS: el modelo original se ha reentrenado con unas 4.700 frases
 de español con su glosa en LSE (carpeta training/ del repositorio), y después se ha
 convertido y comprimido a 8 bits para el navegador. La app los une en un solo archivo.
 
