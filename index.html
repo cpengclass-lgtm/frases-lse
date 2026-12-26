@@ -329,6 +329,7 @@ function mwv(toks,i,clit){
   if((v==='seguir'||v==='continuar')&&ger(n1))return R([S('SEGUIR',3033,'seguir haciendo')],0,{aux:true});
   if(v==='soler'&&inf(n1))return R([S('SOLER',3099,'costumbre')],0,{aux:true});
   if(v==='terminar'&&n1==='de'&&inf(n2))return R([S('TERMINAR',2960)],1,{aux:true});
+  if(v==='poder'&&cl==='se'&&inf(n1))return R([S('PODER',3660)],0,{aux:true,p:-1});
   if(v==='poder'&&lw(i-1)==='no'&&n1==='más')return R([S('NO-PODER-MÁS',3662,'agotado')],1,{clearNeg:true});
   if(v==='querer'&&n1==='decir')return R([S('QUERER-DECIR',3305)],1);
   if(v==='pasar'&&(cl==='lo'||lw(i-1)==='lo')&&n1==='bien')return R([S('PASARLO-BIEN',8191)],1);
@@ -382,7 +383,7 @@ function clause(toks,isQ,orig){
     if(/^(esta|estas)$/.test(w)&&((i===0&&isQ)||/^(en|a|al|con|muy|bien|mal|el|la|los|las|un|una|aquí|allí|ahí)$/.test(nx)||/^(yo|tu|tú|él|ella|usted|no|qué|que|dónde|donde|cómo|como|porque|ya|también|quién|cuándo|qué)$/.test(pv)))w=w==='esta'?'está':'estás';
     if(w==='tu'&&FORMS.get(nx)&&!nounLemma(nx))w='tú';
     if(w==='por'&&nx.replace(/[,.!?]/g,'')==='favor'){other.push({glosa:'POR-FAVOR',id:1432,nota:''});fixed=true;i++;continue} // petición cortés (DILSE «hazme el favor»)
-    {let hit=null;for(let n=5;n>=2&&!hit;n--){if(i+n>toks.length)continue;const k=nrm(toks.slice(i,i+n).join(' ').replace(/[¿?¡!.,]/g,''));const h=PHR_OVR[k]!=null&&BYID_RT(PHR_OVR[k])?{x:BYID_RT(PHR_OVR[k]),ov:k}:PHR.get(k);if(h)hit={h,n}}
+    {let hit=null;for(let n=5;n>=2&&!hit;n--){if(i+n>toks.length)continue;const k=nrm(toks.slice(i,i+n).join(' ').replace(/[¿?¡!.,]/g,''));const h=PHR_OVR[k]!=null&&BYID_RT(PHR_OVR[k])?{x:BYID_RT(PHR_OVR[k]),ov:k}:PHR.get(k);if(h&&!(k==='se puede'&&i+n<toks.length))hit={h,n}}
       if(hit&&!(hit.n===2&&/^(pasado manana)$/.test(nrm(toks.slice(i,i+2).join(' '))))){const g=(hit.h.ov||hit.h.x.e.match(/\(#([^)]+)\)/)[1]).replace(/[¿?¡!]/g,'').toUpperCase().replace(/\s+/g,'-');
         other.push({glosa:g,id:hit.h.x.id,nota:''});fixed=true;i+=hit.n-1;continue}}
     if(i===0&&CONJ[w]){conj.push(sign(CONJ[w]));continue}
@@ -473,8 +474,16 @@ function clause(toks,isQ,orig){
   if(conj.length&&conj[0].glosa==='SI'&&out.length>1){const l=out[out.length-1];l.nota=(l.nota?l.nota+'; ':'')+'cejas arriba, pausa'}
   return out;
 }
-function translate(es,IDX,examples){
+// Quick-typing fixes before anything else: drop interjections («Ufff...», «ay», «jo») and read «sé» as «se»
+// when a conjugated verb follows («no sé puede hablar» = no se puede hablar; «no sé nadar» keeps saber).
+function clean(es,IDX){
   init(IDX);
+  es=es.replace(/(^|[\s¡¿,.;:])(?:u+f+|bu+f+|pu+f+|a+y+|u+y+|jo+|ja(?:ja)+|bah|o+h+|a+h+|e+h+|mmm+|vaya)(?=$|[\s!.,;:…?])[!.,;:…]*/giu,'$1');
+  es=es.replace(/(^|[^\p{L}])(s)é(\s+)(\p{L}+)/giu,(m,a,s1,sp,w)=>{const f=FORMS.get(w.toLowerCase());return f&&f.p!=null&&!/(ar|er|ir|ír)$/.test(w.toLowerCase())?a+s1+'e'+sp+w:m});
+  return es.replace(/^[\s.,;:!…]+/,'').replace(/\s{2,}/g,' ').trim()||es;
+}
+function translate(es,IDX,examples){
+  init(IDX);es=clean(es,IDX);
   const key=nrm(es).replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
   for(const ex of examples||[]){if(nrm(ex.es||'').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim()===key){
     const signos=[];const re=/([^\s\[(]+)(?:\[(\d+)\])?(?:\s*\(([^)]*)\))?/g;let m;while((m=re.exec(ex.lse))){signos.push({glosa:m[1],id:m[2]?Number(m[2]):null,nota:m[3]||''})}
@@ -520,7 +529,7 @@ function translate(es,IDX,examples){
   }
   return {signos,explicacion:'Traducción automática por reglas (tiempo, sujeto, lugar, objeto, verbo, negación, pregunta). Revisa el orden y los signos.'};
 }
-return {translate,_forms:()=>FORMS};
+return {translate,clean,_forms:()=>FORMS};
 })();
 
 // ---------- standalone mode (opened from a downloaded folder, outside Claude) ----------
@@ -924,7 +933,7 @@ async function gmTranslate(es){
     sessionConfig:{maxOutputTokens:64,samplerParams:{temperature:0}}});
   let txt='';
   try{
-    const r=await Promise.race([conv.sendMessage(gmAccent(es)),new Promise((_,ko)=>setTimeout(()=>ko(new Error('tiempo')),60000))]);
+    const r=await Promise.race([conv.sendMessage(gmAccent(RT.clean(es,IDX))),new Promise((_,ko)=>setTimeout(()=>ko(new Error('tiempo')),60000))]);
     txt=(r.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('');
   }finally{try{await conv.close()}catch{}}
   const toks=gmFixOrder(gmTokens(txt),draft);if(!toks.length)throw new Error('respuesta vacía');
@@ -937,6 +946,13 @@ async function gmTranslate(es){
     const hit=search(g,5).find(x=>x.h===k||x.n===k);
     if(!hit&&!gmInSentence(g,es))return []; // invented by the AI (no sign, and no word of the sentence behind it): leave it out
     return [hit?{glosa:g,id:hit.id,nota:''}:{glosa:g,id:null,nota:'sin signo en el DILSE: revísalo'}]});
+  // The small AI checks itself against the rules: a sign that is neither in the sentence nor in the rules' answer
+  // is left out (PERSONA, AÑORAR), and if it lost a word of the sentence that the rules kept, the rules' answer is used.
+  if(GM_BETA){const base=x=>norm(String(x.glosa)).replace(/^no-/,'');
+    const inDraft=new Set(draft.signos.map(base)),sentenceOk=x=>gmInSentence(String(x.glosa).replace(/^NO-/,''),es);
+    for(let k=signos.length-1;k>=0;k--)if(!inDraft.has(base(signos[k]))&&!sentenceOk(signos[k]))signos.splice(k,1);
+    const got=new Set(signos.map(base)),lost=draft.signos.filter(x=>!/^(con|y|o|de|a|en)$/.test(base(x))&&!got.has(base(x)));
+    if(lost.length||!signos.length)return {...draft,explicacion:'La IA pequeña (beta) se dejó '+lost.map(x=>x.glosa).join(', ')+'; se usan las reglas. '+draft.explicacion}}
   // A yes/no question keeps its raised eyebrows on the last sign, as the rules mark it.
   {const up=draft.signos[draft.signos.length-1],last=signos[signos.length-1];
    if(up&&last&&/cejas arriba/.test(up.nota||'')&&!/cejas/.test(last.nota||''))last.nota=(last.nota?last.nota+'; ':'')+up.nota}
