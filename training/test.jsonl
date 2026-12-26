@@ -1,7 +1,7 @@
 {"messages": [{"role": "user", "content": "¿Cómo te llamas?"}, {"role": "assistant", "content": "TÚ NOMBRE QUÉ"}]}
 {"messages": [{"role": "user", "content": "Otra vez, por favor"}, {"role": "assistant", "content": "OTRA-VEZ POR-FAVOR"}]}
 {"messages": [{"role": "user", "content": "Mi amigo es inglés"}, {"role": "assistant", "content": "MI AMIGO INGLATERRA"}]}
-{"messages": [{"role": "user", "content": "Mi abuela está enferma"}, {"role": "assistant", "content": "MI ABUELA ENFERMO"}]}
+{"messages": [{"role": "user", "content": "Mi abuela está enferma"}, {"role": "assistant", "content": "MI ABUELO MUJER ENFERMO"}]}
 {"messages": [{"role": "user", "content": "No me gusta el color gris"}, {"role": "assistant", "content": "YO COLOR GRIS NO-GUSTAR"}]}
 {"messages": [{"role": "user", "content": "Bebo agua todos los días"}, {"role": "assistant", "content": "DÍA TODO YO AGUA BEBER"}]}
 {"messages": [{"role": "user", "content": "Hay muchos libros en la mesa"}, {"role": "assistant", "content": "MESA LIBRO MUCHO HABER"}]}
@@ -13,8 +13,8 @@
 {"messages": [{"role": "user", "content": "Mi jefe es muy simpático"}, {"role": "assistant", "content": "MI JEFE SIMPÁTICO MUCHO"}]}
 {"messages": [{"role": "user", "content": "Hay veinte alumnos en la clase"}, {"role": "assistant", "content": "CLASE ALUMNO VEINTE HABER"}]}
 {"messages": [{"role": "user", "content": "Quiero ir a casa"}, {"role": "assistant", "content": "YO CASA IR QUERER"}]}
-{"messages": [{"role": "user", "content": "Mi abuela vive sola"}, {"role": "assistant", "content": "MI ABUELA SOLO VIVIR"}]}
-{"messages": [{"role": "user", "content": "Mi hermana no sabe nadar"}, {"role": "assistant", "content": "MI HERMANA NADAR NO-SABER"}]}
+{"messages": [{"role": "user", "content": "Mi abuela vive sola"}, {"role": "assistant", "content": "MI ABUELO MUJER SOLO VIVIR"}]}
+{"messages": [{"role": "user", "content": "Mi hermana no sabe nadar"}, {"role": "assistant", "content": "MI HERMANO MUJER NADAR NO-SABER"}]}
 {"messages": [{"role": "user", "content": "¿Te gusta el cine?"}, {"role": "assistant", "content": "TÚ CINE GUSTAR"}]}
 {"messages": [{"role": "user", "content": "¿Cuál es tu libro?"}, {"role": "assistant", "content": "TU LIBRO CUÁL"}]}
 {"messages": [{"role": "user", "content": "Mis padres están orgullosos de mí"}, {"role": "assistant", "content": "MI PADRE YO ORGULLOSO"}]}

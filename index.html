@@ -269,15 +269,18 @@ function best(w,pref){
   return L.find(x=>x.c!=null)||L[0];
 }
 const sub=(w,phrase)=>(HEAD.get(w)||[]).find(x=>x.s&&x.e.toLowerCase().includes('(#'+phrase+')')&&x.c!=null)||(HEAD.get(w)||[]).find(x=>x.s&&x.e.toLowerCase().includes('(#'+phrase+')'));
+// People whose DILSE sign is the same for men and women: the female form adds MUJER (Cal, 2026-12-26:
+// «mi hermana» = MI HERMANO MUJER; signers may drop it when context or mouthing makes it clear, but it is never wrong).
+const FEMP=new Set('hermano niño vecino jefe amigo tío primo abuelo novio profesor médico chico hijo nieto compañero alumno director enfermero señor camarero presidente cuñado suegro sobrino trabajador empleado doctor abogado maestro dueño cliente dependiente secretario funcionario pintor escritor conductor vendedor jugador peluquero cartero bisabuelo'.split(' '));
 function nounLemma(w){
   const c=[w];
   if(w.endsWith('ces'))c.push(w.slice(0,-3)+'z');
   if(w.endsWith('es'))c.push(w.slice(0,-2));
   if(w.endsWith('s'))c.push(w.slice(0,-1));
-  for(const x of [...c]){if(x.endsWith('a'))c.push(x.slice(0,-1)+'o');if(x.endsWith('ora'))c.push(x.slice(0,-1))}
+  for(const x of [...c]){if(x.endsWith('a'))c.push(x.slice(0,-1)+'o',x.slice(0,-1)+'e');if(x.endsWith('ora'))c.push(x.slice(0,-1))}
   for(const x of c)if(x.length>1&&HEAD.has(x)&&best(x))return x;
   // accents lost/added: compare normalized
-  const n=nrm(w);for(const x of c){const nx=nrm(x);for(const k of HEAD.keys())if(nrm(k)===nx&&best(k))return k}
+  const n=nrm(w);for(const x of c){if(x.length<2)continue;const nx=nrm(x);for(const k of HEAD.keys())if(nrm(k)===nx&&best(k))return k}
   return null;
 }
 const ART=new Set('el la los las un una unos unas lo al del'.split(' '));
@@ -329,6 +332,8 @@ function mwv(toks,i,clit){
   if((v==='seguir'||v==='continuar')&&ger(n1))return R([S('SEGUIR',3033,'seguir haciendo')],0,{aux:true});
   if(v==='soler'&&inf(n1))return R([S('SOLER',3099,'costumbre')],0,{aux:true});
   if(v==='terminar'&&n1==='de'&&inf(n2))return R([S('TERMINAR',2960)],1,{aux:true});
+  if(/^(siento|sientes|siente|sentimos|sentís|sienten|sentía|sentías|sentíamos|sentían)$/.test(w)&&refl&&!/^(en|aquí|allí|ahí|al|a|junto|delante|detrás|cerca|lejos|encima|sobre|frente|conmigo|contigo)$/.test(n1))
+    return R([S('SENTIR',3057)],0);                                                                // «me siento bien» = sentir, not sentar
   if(v==='poder'&&cl==='se'&&inf(n1))return R([S('PODER',3660)],0,{aux:true,p:-1});
   if(v==='poder'&&lw(i-1)==='no'&&n1==='más')return R([S('NO-PODER-MÁS',3662,'agotado')],1,{clearNeg:true});
   if(v==='querer'&&n1==='decir')return R([S('QUERER-DECIR',3305)],1);
@@ -372,7 +377,7 @@ function sign(w,note,pref){const x=best(w,pref||DEF_PREF[w]);return {glosa:w.toU
 function gl(g,note){return {glosa:g,id:null,nota:note||''}}
 
 function clause(toks,isQ,orig){
-  toks=toks.flatMap(t=>{const l=t.toLowerCase();return SPEC[l]?SPEC[l].split(' '):[t]});
+  toks=toks.flatMap(t=>{const l=t.toLowerCase();if(!SPEC[l])return [t];const r=SPEC[l].split(' ');return r.length===1&&FEMP.has(r[0])&&/as?$/.test(l)&&!/as?$/.test(r[0])?[t]:r});
   const time=[],subj=[],place=[],other=[],verbs=[],modals=[],neg=[],wh=[],conj=[];
   let fixed=false,nameQ=false,whNoun=0,copula=false,subjNoun=false,adv=[],mode=null,seenVerb=false,implied=null,exper=null,clit=null,group=null,afterArt=false,poss=null,negVerb=false;
   const push=(arr,s)=>{arr.push(s)};
@@ -387,6 +392,7 @@ function clause(toks,isQ,orig){
       if(hit&&!(hit.n===2&&/^(pasado manana)$/.test(nrm(toks.slice(i,i+2).join(' '))))){const g=(hit.h.ov||hit.h.x.e.match(/\(#([^)]+)\)/)[1]).replace(/[¿?¡!]/g,'').toUpperCase().replace(/\s+/g,'-');
         other.push({glosa:g,id:hit.h.x.id,nota:''});fixed=true;i+=hit.n-1;continue}}
     if(i===0&&CONJ[w]){conj.push(sign(CONJ[w]));continue}
+    if(i===0&&w==='como'&&!isQ&&toks.length>2&&FORMS.get(nx)&&FORMS.get(nx).p>=-1&&!/(ar|er|ir|ando|iendo)$/.test(nx)&&!nounLemma(nx)){conj.push(sign('porque'));continue}
     if(w==='cuando'&&!isQ){continue}
     if(/^(este|esta|estos|estas|ese|esa)$/.test(w)&&TIME.has(nx)){continue}
     if(/^(este|esta|estos|estas|ese|esa|esos|esas|aquel|aquella|aquellos|aquellas)$/.test(w)){afterArt=true;continue} // «cuando» que une frases: en LSE basta con el orden
@@ -423,6 +429,7 @@ function clause(toks,isQ,orig){
     let f=FORMS.get(w)||(NF.has(w)&&!nounLemma(w)?NF.get(w):null);
     if(!f){const m=w.match(/^(.+?(?:ar|er|ir|ír|ando|iendo))(me|te|se|nos|os|lo|la|le|los|las|les)$/);if(m&&FORMS.get(m[1].replace(/á(?=ndo)/,'a').replace(/ié(?=ndo)/,'ie')))f=FORMS.get(m[1].replace(/á(?=ndo)/,'a').replace(/ié(?=ndo)/,'ie'))}
     const capName=/^[A-ZÁÉÍÓÚÑ]/.test(raw)&&i>0;
+    if(f&&f.p===-2&&afterArt&&!nounLemma(w))f=null; // «el pedido»: a participle after an article is a noun
     const isHead=capName?(HEAD.has(w)&&best(w)?w:null):nounLemma(w);
     const nounContext=afterArt||(poss&&!clit)||copula||mode==='place'||(i>0&&/^(en|a|de|desde|hasta|para|por|sin)$/.test(pv))||(i>0&&NUM.has((toks[i-1]||'').toLowerCase()))||(i>0&&(FORMS.get((toks[i-1]||'').toLowerCase())||{}).v==='tener');
     if(f&&!(nounContext&&isHead)&&!(isHead&&isHead===w&&verbs.length&&!/(ar|er|ir)$/.test(w))){
@@ -447,10 +454,11 @@ function clause(toks,isQ,orig){
     const grp=[];if(poss){grp.push(poss===poss.toUpperCase()?gl(poss,'señalar'):sign(poss));poss=null}
     if(whNoun===1){s.nota='cejas fruncidas (pregunta)';whNoun=2}
     grp.push(s);afterArt=false;
+    if(lem&&FEMP.has(lem)){const sg=w.replace(/s$/,'');if(sg!==lem&&sg.endsWith('a'))grp.push({glosa:'MUJER',id:2330,nota:''})}
     // numbers/quantifiers before a noun go after it
     const prevArr=mode==='place'?place:(!seenVerb&&!subj.length&&mode!=='with'&&!exper?subj:other);
     if(NUM.has(w)&&toks[i+1]&&!NUM.has(nx)&&!ART.has(nx)&&!DROP.has(nx)){ // hold quantity until next noun
-      const nextLem=nounLemma(nx);if(nextLem&&!FORMS.get(nx)){const n2=[...grp];i++;const g2=sign(nextLem);prevArr.push(g2,...n2);continue}}
+      const nextLem=nounLemma(nx);if(nextLem&&!FORMS.get(nx)){const n2=[...grp];i++;const g2=sign(nextLem),sg=nx.replace(/s$/,'');prevArr.push(g2,...(FEMP.has(nextLem)&&sg!==nextLem&&sg.endsWith('a')?[{glosa:'MUJER',id:2330,nota:''}]:[]),...n2);continue}}
     if(prevArr===subj)subjNoun=true;prevArr.push(...grp);
   }
   if(subjNoun&&implied!=null&&[0,1,3,4].includes(implied)&&!subj.some(x=>/^(YO|TÚ)$/.test(x.glosa))){other.unshift(...subj);subj.length=0}
@@ -509,7 +517,7 @@ function translate(es,IDX,examples){
       const T=p.split(/\s+/).filter(Boolean),segs=[[]];let hasVerb=false;
       for(let i=0;i<T.length;i++){const w=T[i].toLowerCase(),f=FORMS.get(w),prev=(T[i-1]||'').toLowerCase();
         const nounish=((w==='falta'||nounLemma(w))&&(FORMS.get(prev)||{}).v==='hacer')||ART.has(prev)||POSS[prev]||NUM.has(prev)||(nounLemma(w)&&/^(en|desde|hasta|para|por|sin|con)$/.test(prev))||(w==='cuenta'&&(FORMS.get(prev)||{}).v==='dar')||(nounLemma(w)&&FORMS.get(prev)&&FORMS.get(prev).v==='tener')||(nounLemma(w)&&FORMS.get(prev)&&/^(ser|estar)$/.test(FORMS.get(prev).v));
-        const fn=(w==='hace'&&/^(un|una|unos|unas|muchos|muchas|pocos|pocas|varios|varias|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|\d+)$/.test((T[i+1]||'').toLowerCase()))||ART.has(w)||DROP.has(w)||PLACEP.has(w)||KEEPP[w]||POSS[w]||(w in SUBJ)||CLIT.has(w)||WH[w]||NEGW.has(w)||TIME.has(w)||NUM.has(w)||CONJ[w];
+        const fn=(i===0&&w==='como'&&FORMS.get((T[1]||'').toLowerCase())&&FORMS.get((T[1]||'').toLowerCase()).p>=-1&&!/(ar|er|ir|ando|iendo)$/.test((T[1]||'').toLowerCase()))||(w==='hace'&&/^(un|una|unos|unas|muchos|muchas|pocos|pocas|varios|varias|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|\d+)$/.test((T[i+1]||'').toLowerCase()))||ART.has(w)||DROP.has(w)||PLACEP.has(w)||KEEPP[w]||POSS[w]||(w in SUBJ)||CLIT.has(w)||WH[w]||NEGW.has(w)||TIME.has(w)||NUM.has(w)||CONJ[w];
         const finite=f&&!fn&&f.p!==-2&&!/^(ser|estar|haber)$/.test(f.v)&&!nounish&&!(prev==='que'&&/^(tener|haber)$/.test((FORMS.get((T[i-2]||'').toLowerCase())||{}).v||''));
         const queViene=prev==='que'&&/^(viene|vienen)$/.test(w);
         if(finite&&!queViene&&hasVerb&&!['que','a','de'].includes(prev)&&!(f.v==='ir'&&(T[i+1]||'').toLowerCase()==='a')){const cur=segs[segs.length-1],nw=[];while(cur.length&&NEGW.has(cur[cur.length-1].toLowerCase()))nw.unshift(cur.pop());segs.push(nw)}
@@ -529,7 +537,7 @@ function translate(es,IDX,examples){
   }
   return {signos,explicacion:'Traducción automática por reglas (tiempo, sujeto, lugar, objeto, verbo, negación, pregunta). Revisa el orden y los signos.'};
 }
-return {translate,clean,_forms:()=>FORMS};
+return {translate,clean,FEMP,_forms:()=>FORMS};
 })();
 
 // ---------- standalone mode (opened from a downloaded folder, outside Claude) ----------
@@ -642,12 +650,12 @@ function render(){
     const band=kk?`<div style="background:${XP[kk].color}" class="xb ${kk}${st?'':' cont'}${en?'':' more'}" title="${XP[kk].label}">${st?'<i class="emo">'+emojiFor(kk)+'</i><span>'+XP[kk].label+'</span>':''}</div>`:(K.some(Boolean)?'<div class="xb none"></div>':'');
     return `<div class="tile" draggable="true" data-i="${i}">${band}
     <div class="ph" data-ph="${i}">${x&&x.c!=null?'':`<div class="nop">${esc(t.g)}<small>${x?'sin foto en la app':'no está en DILSE'}</small></div>`}</div>
-    <b>${esc(t.g)}</b>${(kk?rest:t.n)?`<div class="note">${esc(kk?rest:t.n)}</div>`:''}
+    <b>${esc(t.g)}</b>${t.id2?'<div class="note">dos signos en uno</div>':''}${(kk?rest:t.n)?`<div class="note">${esc(kk?rest:t.n)}</div>`:''}
     ${x?`<div class="def">${esc(x.e)}: ${esc(x.d)}</div>`:''}
     <div class="ctl"><button data-a="l" data-i="${i}" aria-label="Mover a la izquierda">←</button><button data-a="r" data-i="${i}" aria-label="Mover a la derecha">→</button>
     <button data-a="c" data-i="${i}" aria-label="Cambiar signo">Cambiar</button><button data-a="n" data-i="${i}" aria-label="Nota">Nota</button><button data-a="x" data-i="${i}" aria-label="Quitar">✕</button></div>
     ${x?`<a class="def" href="https://fundacioncnse-dilse.org/termino/${encodeURI(x.u)}">Ver vídeo en DILSE</a>`:''}</div>`}).join('');
-  seq.forEach(async(t,i)=>{const p=await photo(t.id);const el=s.querySelector(`[data-ph="${i}"]`);if(p&&el){const im=new Image();im.alt=t.g;im.src=p;el.replaceChildren(im)}});
+  seq.forEach(async(t,i)=>{const p=await tphoto(t);const el=s.querySelector(`[data-ph="${i}"]`);if(p&&el){const im=new Image();im.alt=t.g;im.src=p;el.replaceChildren(im)}});
   $('gloss').textContent=seq.map(t=>t.g+(t.n?` (${t.n})`:'')).join('  ');
   for(const b of ['mk','mkGif','cpTxt','save'])$(b).disabled=!seq.length;
 }
@@ -973,11 +981,28 @@ function applyAnswer(txt){
     const L=spellLetters(t.g);
     if(!L.length||L.length>12)return [t];
     return L.map((ch,k)=>({g:ch.toUpperCase(),id:letterId(ch),n:k===0?'dactilología: '+t.g:''}))});
+  seq=mergeFem(seq);
   if(!seq.length)throw new Error('vacío');
   $('why').textContent=j.explicacion||'';
   $('st').className='status';$('st').textContent='Revisa el orden y los signos. Puedes moverlos, cambiarlos o quitarlos.';
   render();$('out').innerHTML='';
 }
+// «hermana» = HERMANO + MUJER: one card with both photos, moved, changed or removed together (Cal's idea)
+const MUJER_ID=2330;
+function mergeFem(q){const out=[];
+  for(const t of q){const p=out[out.length-1];
+    if(p&&!p.id2&&t.id===MUJER_ID&&p.id!=null&&RT.FEMP.has(p.g.toLowerCase())){p.g=p.g+'+'+t.g;p.id2=t.id;if(t.n)p.n=p.n?p.n+'; '+t.n:t.n;continue}
+    out.push({...t})}
+  return out}
+const photoPair=new Map();
+async function tphoto(t){if(!t.id2)return photo(t.id);
+  const k=t.id+'+'+t.id2;if(photoPair.has(k))return photoPair.get(k);
+  const ps=await Promise.all([photo(t.id),photo(t.id2)]);if(!ps[0]||!ps[1])return ps[0]||ps[1];
+  const ims=await Promise.all(ps.map(async u=>{const im=new Image();im.src=u;await im.decode();return im}));
+  const H=Math.max(...ims.map(i=>i.height)),gap=Math.round(H*0.04),W=ims.reduce((a,i)=>a+i.width*H/i.height,0)+gap;
+  const c=document.createElement('canvas');c.width=Math.round(W);c.height=H;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+  let x=0;for(const im of ims){const w=im.width*H/im.height;g.drawImage(im,x,0,w,H);x+=w+gap}
+  const u=c.toDataURL('image/jpeg',0.9);photoPair.set(k,u);return u}
 function manualPrompt(es){
   const ex=examples.slice(-25).map(x=>`Español: ${x.es}\nLSE: ${x.lse}`).join('\n\n');
   const words=[...new Set(es.toLowerCase().match(/[a-záéíóúüñ]+/g)||[])].filter(w=>w.length>1).slice(0,30);
@@ -1016,7 +1041,7 @@ async function makeImage(){
       g.beginPath();g.roundRect(x,y,bw,28,[first?8:0,sameRowNext?0:8,sameRowNext?0:8,first?8:0]);g.fill();
       if(K[i-1]!==kk){g.fillStyle='#fff';g.beginPath();g.arc(x+16,y+14,12,0,Math.PI*2);g.fill();g.textAlign='center';g.textBaseline='middle';g.font='18px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';g.fillText(emojiFor(kk),x+16,y+15);g.textBaseline='alphabetic';
         g.fillStyle='#fff';g.textAlign='left';g.font='bold 14px "Atkinson Hyperlegible",sans-serif';g.fillText(XP[kk].label,x+34,y+19,W-40)}}
-    const y0=y+BH,p=await photo(t.id);
+    const y0=y+BH,p=await tphoto(t);
     if(p){const im=new Image();im.src=p;await im.decode();const s=Math.min((W-12)/im.width,PH/im.height);const iw=im.width*s,ih=im.height*s;g.drawImage(im,x+(W-iw)/2,y0+6+(PH-ih)/2,iw,ih)}
     else{g.fillStyle='#f3f7f5';g.fillRect(x+6,y0+6,W-12,PH);g.fillStyle='#5a6a63';g.font='15px "Atkinson Hyperlegible",sans-serif';g.textAlign='center';g.fillText('sin foto',x+W/2,y0+6+PH/2)}
     g.fillStyle='#13201b';g.textAlign='center';g.font='bold 22px "Atkinson Hyperlegible",sans-serif';g.fillText(t.g,x+W/2,y0+PH+36,W-10);
@@ -1054,7 +1079,7 @@ async function makeGif(){
         g.fillStyle='#fff';g.beginPath();g.arc(36,30,15,0,Math.PI*2);g.fill();
         g.textAlign='center';g.textBaseline='middle';g.font='20px '+emo;g.fillText(emojiFor(kk),36,31);
         g.textAlign='left';g.font='bold 18px '+font;g.fillText(XP[kk].label,60,31,W-80);g.textBaseline='alphabetic'}
-      const p=await photo(t.id);const top=60;
+      const p=await tphoto(t);const top=60;
       if(p){const im=new Image();im.src=p;await im.decode();const s=Math.min((W-24)/im.width,PH/im.height),iw=im.width*s,ih=im.height*s;g.drawImage(im,(W-iw)/2,top+(PH-ih)/2,iw,ih)}
       else{g.fillStyle='#f3f7f5';g.fillRect(12,top,W-24,PH);g.fillStyle='#5a6a63';g.textAlign='center';g.font='16px '+font;g.fillText('sin foto',W/2,top+PH/2)}
       g.fillStyle='#13201b';g.textAlign='center';g.font='bold 34px '+font;g.fillText(t.g,W/2,top+PH+42,W-24);
@@ -1093,7 +1118,7 @@ $('cpTxt').onclick=async()=>{try{await navigator.clipboard.writeText($('gloss').
 function showEx(){$('exBox').innerHTML=examples.length?`<h3>Ejemplos guardados (${examples.length})</h3><p>La app los usa como modelo para las próximas frases.</p><ul>${examples.slice(-8).reverse().map(x=>`<li>${esc(x.es)} → <b>${esc(x.lse)}</b></li>`).join('')}</ul>`:''}
 $('save').onclick=async()=>{
   const es=lastEs||$('txt').value.trim();if(!es){$('st2').textContent='Escribe primero la frase en español.';return}
-  const lse=seq.map(t=>t.g+(t.id?`[${t.id}]`:'')+(t.n?` (${t.n})`:'')).join(' ');
+  const lse=seq.map(t=>t.id2?t.g.replace(/\+MUJER$/,'')+`[${t.id}] MUJER[${t.id2}]`+(t.n?` (${t.n})`:''):t.g+(t.id?`[${t.id}]`:'')+(t.n?` (${t.n})`:'')).join(' ');
   if(!db){$('st2').textContent='No se pueden guardar ejemplos aquí.';return}
   try{await db.doc('ejemplos/e'+Date.now()+Math.random().toString(36).slice(2,6)).set({es,lse,t:Date.now()});$('st2').textContent='Guardado. La app lo usará como modelo.'}catch{$('st2').textContent='No se pudo guardar (hace falta permiso de edición).'}
 };

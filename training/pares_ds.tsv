@@ -1,0 +1,369 @@
+# Frases de un conjunto de 1.000 frases hecho por una IA (enviado por Cal, 26-12-2026). Solo las que pasan check.js
+# y coinciden al menos un 80 % con las reglas; glosas pasadas a nuestra notación (sin loci, MUJER tras signos compartidos, SI).
+El perro come pan.	PERRO PAN COMER
+La niña bebe agua.	NIÑO MUJER AGUA BEBER
+Yo leo un libro.	YO LIBRO LEER
+El gato duerme en el sofá.	SOFÁ GATO DORMIR
+Mi padre cocina arroz.	MI PADRE ARROZ COCINAR
+Mi madre compra fruta.	MI MADRE FRUTA COMPRAR
+Tú escribes una carta.	TÚ CARTA ESCRIBIR
+El médico revisa el informe.	MÉDICO INFORME REVISAR
+La vecina riega las plantas.	VECINO MUJER PLANTA REGAR
+El niño pinta un árbol.	NIÑO ÁRBOL PINTAR
+Mi hermana prepara café.	MI HERMANO MUJER CAFÉ PREPARAR
+El tren llega a la estación.	ESTACIÓN TREN LLEGAR
+Yo busco las llaves.	YO LLAVE BUSCAR
+Tú guardas el dinero.	TÚ DINERO GUARDAR
+El jefe firma el contrato.	JEFE CONTRATO FIRMAR
+La jefa organiza la reunión.	JEFE MUJER REUNIÓN ORGANIZAR
+El pájaro canta en el árbol.	ÁRBOL PÁJARO CANTAR
+Yo tomo té.	YO TÉ TOMAR
+Tú cortas el queso.	TÚ QUESO CORTAR
+Mi tío arregla la bicicleta.	MI TÍO BICICLETA ARREGLAR
+Yo enciendo la luz.	YO LUZ ENCENDER
+Tú apagas el ordenador.	TÚ ORDENADOR APAGAR
+La enfermera mide la fiebre.	ENFERMERO MUJER FIEBRE MEDIR
+Mi hermana está muy cansada.	MI HERMANO MUJER CANSADO
+Tú estás preocupado.	TÚ PREOCUPADO
+Él es oyente.	ÉL OYENTE
+Ella es profesora.	ELLA PROFESOR MUJER
+El café está caliente.	CAFÉ CALIENTE
+La sopa está muy fría.	SOPA FRÍO
+El examen es difícil.	EXAMEN DIFÍCIL
+Yo tengo hambre.	YO HAMBRE
+Tú tienes sueño.	TÚ SUEÑO
+Mi abuelo es mayor.	MI ABUELO MAYOR
+La calle está sucia.	CALLE SUCIO
+El parque está tranquilo.	PARQUE TRANQUILO
+El tren está lleno.	TREN LLENO
+La tienda está cerrada.	TIENDA CERRADO
+El banco está abierto.	BANCO ABIERTO
+Yo estoy nervioso.	YO NERVIOSO
+Ella está enfadada.	ELLA ENFADADO
+El libro es interesante.	LIBRO INTERESANTE
+La película es aburrida.	PELÍCULA ABURRIDO
+Mi amigo es simpático.	MI AMIGO SIMPÁTICO
+El agua está limpia.	AGUA LIMPIO
+La mesa está rota.	MESA ROTO
+El niño está asustado.	NIÑO ASUSTADO
+Yo soy intérprete.	YO INTÉRPRETE
+Tú eres médico.	TÚ MÉDICO
+El cielo está nublado.	CIELO NUBLADO
+La comida está salada.	COMIDA SALADO
+El pastel está dulce.	PASTEL DULCE
+La maleta es muy pesada.	MALETA PESADO
+La caja está vacía.	CAJA VACÍO
+Tengo un coche rojo.	YO COCHE ROJO TENER
+Veo una casa grande.	YO CASA GRANDE VER
+Compro zapatos nuevos.	YO ZAPATO NUEVO COMPRAR
+Él tiene una moto rápida.	ÉL MOTO RÁPIDO TENER
+El perro blanco corre.	PERRO BLANCO CORRER
+Busco un piso barato.	YO PISO BARATO BUSCAR
+Quiero una camisa verde.	YO CAMISA VERDE QUERER
+Mi prima pequeña lee cuentos.	MI PRIMO MUJER PEQUEÑO CUENTO LEER
+El hombre mayor camina.	HOMBRE MAYOR CAMINAR
+La mujer joven trabaja.	MUJER JOVEN TRABAJAR
+Necesito un bolígrafo negro.	YO BOLÍGRAFO NEGRO NECESITAR
+Prefiero el té verde.	YO TÉ VERDE PREFERIR
+El edificio antiguo cae.	EDIFICIO ANTIGUO CAER
+La silla cómoda cuesta caro.	SILLA CÓMODO COSTAR CARO
+Mi amiga inglesa llega.	MI AMIGO MUJER INGLÉS LLEGAR
+El niño rubio ríe.	NIÑO RUBIO REÍR
+El médico joven escucha.	MÉDICO JOVEN ESCUCHAR
+Leo un periódico antiguo.	YO PERIÓDICO ANTIGUO LEER
+Bebo leche fría.	YO LECHE FRÍO BEBER
+El camino estrecho sube.	CAMINO ESTRECHO SUBIR
+La lluvia fría cae.	LLUVIA FRÍO CAER
+Mi hijo pequeño estudia.	MI HIJO PEQUEÑO ESTUDIAR
+Mi hija mayor trabaja.	MI HIJO MUJER MAYOR TRABAJAR
+Tengo un problema grave.	YO PROBLEMA GRAVE TENER
+Escucho una noticia buena.	YO NOTICIA BUENO ESCUCHAR
+El bolso marrón pesa.	BOLSO MARRÓN PESAR
+La chaqueta gris abriga.	CHAQUETA GRIS ABRIGAR
+Compré un coche rojo ayer.	AYER YO COCHE ROJO COMPRAR
+Mañana voy al médico.	MAÑANA YO MÉDICO IR
+Hoy trabajo en Madrid.	HOY MADRID YO TRABAJAR
+Anoche dormí bien.	ANOCHE YO DORMIR BIEN
+El lunes empiezo el curso.	LUNES YO CURSO EMPEZAR
+Ahora vivo en Málaga.	AHORA MÁLAGA YO VIVIR
+Ayer llovió mucho.	AYER LLOVER MUCHO
+El sábado pasado fuimos a la playa.	SÁBADO PASADO PLAYA NOSOTROS IR
+El domingo descanso en casa.	DOMINGO CASA YO DESCANSAR
+Por la mañana corro en el parque.	MAÑANA PARQUE YO CORRER
+Por la tarde leo el periódico.	TARDE YO PERIÓDICO LEER
+El mes pasado cambié de trabajo.	MES PASADO YO TRABAJO CAMBIAR
+El próximo mes compro un móvil.	MES PRÓXIMO YO MÓVIL COMPRAR
+En invierno nieva en la montaña.	INVIERNO MONTAÑA NEVAR
+En otoño caen las hojas.	OTOÑO HOJA CAER
+Ayer mi hermano llegó tarde.	AYER MI HERMANO LLEGAR TARDE
+Hoy mi madre cocina paella.	HOY MI MADRE PAELLA COCINAR
+Mañana el tren sale pronto.	MAÑANA TREN SALIR PRONTO
+Antes yo fumaba.	ANTES YO FUMAR
+Ayer perdí la cartera.	AYER YO CARTERA PERDER
+Hoy encontré las gafas.	HOY YO GAFAS ENCONTRAR
+Mañana entrego el proyecto.	MAÑANA YO PROYECTO ENTREGAR
+Esta tarde compro pan.	HOY TARDE YO PAN COMPRAR
+El martes tengo cita.	MARTES YO CITA TENER
+El jueves estudio matemáticas.	JUEVES YO MATEMÁTICAS ESTUDIAR
+El mes que viene viajo a Bilbao.	MES PRÓXIMO BILBAO YO VIAJAR
+El año pasado aprendí a cocinar.	AÑO PASADO YO COCINAR APRENDER
+Él corre rápido.	ÉL CORRER RÁPIDO
+Ella habla despacio.	ELLA HABLAR DESPACIO
+Yo signo bien.	YO SIGNAR BIEN
+Tú cocinas muy bien.	TÚ COCINAR BIEN
+El niño escribe mal.	NIÑO ESCRIBIR MAL
+La farmacia está aquí.	FARMACIA AQUÍ
+El hospital está allí.	HOSPITAL ALLÍ
+Las llaves están dentro.	LLAVE DENTRO
+El libro está arriba.	LIBRO ARRIBA
+La tienda está abajo.	TIENDA ABAJO
+Yo no conduzco por la noche.	NOCHE YO CONDUCIR NO
+Yo no como carne.	YO CARNE COMER NO
+Tú no bebes alcohol.	TÚ ALCOHOL BEBER NO
+Él no trabaja hoy.	HOY ÉL TRABAJAR NO
+Ella no vive aquí.	ELLA AQUÍ VIVIR NO
+Mi hermano no estudia inglés.	MI HERMANO INGLÉS ESTUDIAR NO
+Hoy no llueve.	HOY LLOVER NO
+Ayer no fui al gimnasio.	AYER GIMNASIO YO IR NO
+El ascensor no funciona.	ASCENSOR FUNCIONAR NO
+Yo no oigo bien.	YO OÍR BIEN NO
+Ella no recuerda el nombre.	ELLA NOMBRE RECORDAR NO
+Nosotros no compramos ropa hoy.	HOY NOSOTROS ROPA COMPRAR NO
+Yo no fumo.	YO FUMAR NO
+Tú no duermes suficiente.	TÚ DORMIR SUFICIENTE NO
+Mi padre no cocina hoy.	HOY MI PADRE COCINAR NO
+Él no usa el metro.	ÉL METRO USAR NO
+El autobús llega puntual.	AUTOBÚS LLEGAR PUNTUAL
+Yo desayuno tostadas.	YO TOSTADA DESAYUNAR
+Tú cenas ensalada.	TÚ ENSALADA CENAR
+Mi vecina pasea al perro.	MI VECINO MUJER PERRO PASEAR
+La peluquera corta el pelo.	PELUQUERO MUJER PELO CORTAR
+Tú planchas la camisa.	TÚ CAMISA PLANCHAR
+El bebé llora fuerte.	BEBÉ LLORAR FUERTE
+El semáforo está verde.	SEMÁFORO VERDE
+El billete es caro.	BILLETE CARO
+La entrada es gratis.	ENTRADA GRATIS
+Mi abuela hace bizcocho.	MI ABUELO MUJER BIZCOCHO HACER
+Ayer vi a tu primo.	AYER YO TU PRIMO VER
+Mañana limpio el baño.	MAÑANA YO BAÑO LIMPIAR
+Esta noche veo fútbol.	HOY NOCHE YO FÚTBOL VER
+Mi jefe está ocupado.	MI JEFE OCUPADO
+Tu hermana está libre.	TU HERMANO MUJER LIBRE
+El museo está lleno hoy.	HOY MUSEO LLENO
+La plaza está vacía.	PLAZA VACÍO
+Yo estudio derecho.	YO DERECHO ESTUDIAR
+Tú practicas yoga.	TÚ YOGA PRACTICAR
+Él juega al ajedrez.	ÉL AJEDREZ JUGAR
+Ella toca la guitarra.	ELLA GUITARRA TOCAR
+El agua hierve rápido.	AGUA HERVIR RÁPIDO
+Mi tío vive lejos.	MI TÍO VIVIR LEJOS
+El colegio está enfrente.	COLEGIO ENFRENTE
+Yo no bebo café.	YO CAFÉ BEBER NO
+Él no come pescado.	ÉL PESCADO COMER NO
+Ella no escucha radio.	ELLA RADIO ESCUCHAR NO
+La calefacción no calienta.	CALEFACCIÓN CALENTAR NO
+Ayer no comí postre.	AYER YO POSTRE COMER NO
+Quiero un café sin azúcar.	YO QUERER CAFÉ AZÚCAR SIN
+Prefiero el agua sin gas.	YO AGUA GAS SIN PREFERIR
+Salí de casa sin paraguas.	YO CASA SALIR PARAGUAS SIN
+Vine sin coche hoy.	HOY YO VENIR COCHE SIN
+Duermo sin almohada.	YO DORMIR ALMOHADA SIN
+Viajo sin maleta grande.	YO VIAJAR MALETA GRANDE SIN
+Bebo cerveza sin alcohol.	YO CERVEZA ALCOHOL SIN BEBER
+Estudio con mi hermana.	YO MI HERMANO MUJER CON ESTUDIAR
+Escribo con bolígrafo azul.	YO BOLÍGRAFO AZUL CON ESCRIBIR
+Corto el pan con cuchillo.	YO PAN CUCHILLO CON CORTAR
+Ahorro dinero para un viaje.	YO DINERO AHORRAR PARA VIAJE
+Voy al trabajo en bicicleta.	YO TRABAJO BICICLETA IR
+Llego en metro siempre.	SIEMPRE YO METRO LLEGAR
+El gato está debajo de la silla.	SILLA DEBAJO GATO
+El coche está detrás del edificio.	EDIFICIO DETRÁS COCHE
+La parada está delante del banco.	BANCO DELANTE PARADA
+El café está dentro del bolso.	BOLSO DENTRO CAFÉ
+Mi amigo vive cerca del mar.	MAR CERCA MI AMIGO VIVIR
+Compro pan por la mañana.	MAÑANA YO PAN COMPRAR
+Estudio durante dos horas.	DOS HORA YO ESTUDIAR
+Pago con tarjeta, sin efectivo.	YO TARJETA CON PAGAR EFECTIVO SIN
+Tengo tres gatos negros.	YO GATO NEGRO TRES TENER
+Hay dos sordos en la sala.	SALA SORDO DOS HABER
+Compré cinco manzanas rojas.	AYER YO MANZANA ROJO CINCO COMPRAR
+Tengo cuatro hermanos.	YO HERMANO CUATRO TENER
+Vinieron diez personas ayer.	AYER PERSONA DIEZ VENIR
+Leí seis libros este año.	ESTE AÑO YO LIBRO SEIS LEER
+Faltan veinte minutos.	MINUTO VEINTE FALTAR
+Cuesta quince euros.	COSTAR EURO QUINCE
+Hay mucha gente en la plaza.	PLAZA GENTE MUCHO HABER
+Tengo poco dinero hoy.	HOY YO DINERO POCO TENER
+Algunos alumnos llegan tarde.	ALUMNO ALGUNOS LLEGAR TARDE
+Todos los niños juegan fuera.	NIÑO TODOS FUERA JUGAR
+Necesito dos entradas para el teatro.	TEATRO PARA YO ENTRADA DOS NECESITAR
+El edificio tiene ocho plantas.	EDIFICIO PLANTA OCHO TENER
+Fueron muchos turistas en agosto.	AGOSTO TURISTA MUCHO IR
+Quedan pocas sillas libres.	SILLA LIBRE POCO QUEDAR
+Hay bastante comida en casa.	CASA COMIDA BASTANTE HABER
+Yo nunca bebo refrescos.	YO REFRESCO BEBER NUNCA
+Ella nunca llega tarde.	ELLA LLEGAR TARDE NUNCA
+Todavía no he cenado.	YO CENAR TODAVÍA-NO
+Yo tampoco entiendo eso.	ESO YO ENTENDER TAMPOCO
+Mi hermano tampoco viene.	MI HERMANO VENIR TAMPOCO
+¿Tienes hambre ahora?	AHORA TÚ HAMBRE
+¿Eres sordo?	TÚ SORDO
+¿Vives en Madrid?	MADRID TÚ VIVIR
+¿Te gusta el chocolate?	CHOCOLATE TÚ GUSTAR
+¿Vienes mañana a la fiesta?	MAÑANA FIESTA TÚ VENIR
+¿Está abierto el supermercado?	SUPERMERCADO ABIERTO
+¿Trabajas los sábados?	SÁBADO TÚ TRABAJAR
+¿Quieres más agua?	TÚ AGUA MÁS QUERER
+¿Llueve fuera ahora?	AHORA FUERA LLOVER
+¿Tienes coche propio?	TÚ COCHE PROPIO TENER
+¿Tu hermana estudia medicina?	TU HERMANO MUJER MEDICINA ESTUDIAR
+¿Comiste paella ayer?	AYER TÚ PAELLA COMER
+¿Entiendes bien el problema?	PROBLEMA TÚ ENTENDER BIEN
+¿Conoces a mi jefe?	MI JEFE TÚ CONOCER
+¿Estás cansado hoy?	HOY TÚ CANSADO
+¿Tu madre vive aquí?	TU MADRE AQUÍ VIVIR
+¿El café tiene azúcar?	CAFÉ AZÚCAR TENER
+¿Ya ha llegado el médico?	MÉDICO LLEGAR YA
+¿Necesitas intérprete hoy?	HOY TÚ INTÉRPRETE NECESITAR
+¿Hay ascensor en el edificio?	EDIFICIO ASCENSOR HABER
+¿Funciona el wifi aquí?	AQUÍ WIFI FUNCIONAR
+¿Te duele la cabeza?	CABEZA TÚ DOLER
+¿Es gratis el aparcamiento?	APARCAMIENTO GRATIS
+¿Tu hijo va a este colegio?	TU HIJO COLEGIO ESTE IR
+¿Hablas inglés?	TÚ INGLÉS HABLAR
+¿Tienes tiempo esta tarde?	HOY TARDE TÚ TIEMPO TENER
+¿Para qué has venido hoy?	HOY TÚ VENIR PARA-QUÉ
+¿Dónde vives?	TÚ VIVIR DÓNDE
+¿Qué comes hoy?	HOY TÚ COMER QUÉ
+¿Cuándo empieza la película?	PELÍCULA EMPEZAR CUÁNDO
+¿Por qué estás enfadado?	TÚ ENFADADO POR-QUÉ
+¿Cuál es tu color favorito?	TU COLOR FAVORITO CUÁL
+¿Quién llamó anoche?	ANOCHE LLAMAR QUIÉN
+¿Dónde compraste esas gafas?	GAFAS ESE TÚ COMPRAR DÓNDE
+¿Qué haces mañana?	MAÑANA TÚ HACER QUÉ
+¿Cuándo vuelves de vacaciones?	VACACIONES TÚ VOLVER CUÁNDO
+¿Dónde trabajas ahora?	AHORA TÚ TRABAJAR DÓNDE
+¿Quién ha roto el vaso?	VASO ROMPER QUIÉN
+¿Dónde aparcaste el coche?	COCHE TÚ APARCAR DÓNDE
+¿Cuál prefieres, té o café?	TÉ CAFÉ TÚ PREFERIR CUÁL
+¿Qué día llega tu padre?	TU PADRE LLEGAR DÍA QUÉ
+¿Dónde puedo comprar billetes?	YO BILLETE COMPRAR PODER DÓNDE
+¿Quién organiza el congreso?	CONGRESO ORGANIZAR QUIÉN
+¿Qué pasó ayer en la oficina?	AYER OFICINA PASAR QUÉ
+Él tampoco sabe la dirección.	DIRECCIÓN ÉL SABER TAMPOCO
+Todavía no sé el precio.	PRECIO YO SABER TODAVÍA-NO
+Ella todavía no ha terminado.	ELLA TERMINAR TODAVÍA-NO
+Nunca como comida picante.	COMIDA PICANTE YO COMER NUNCA
+El médico todavía no ha llamado.	MÉDICO LLAMAR TODAVÍA-NO
+Es imposible aparcar en el centro.	CENTRO APARCAR IMPOSIBLE
+Tampoco llovió el domingo.	DOMINGO LLOVER TAMPOCO
+¿Todavía no has comido?	TÚ COMER TODAVÍA-NO
+¿Nunca has montado a caballo?	CABALLO TÚ MONTAR NUNCA
+¿Por qué todavía no está listo?	LISTO TODAVÍA-NO POR-QUÉ
+¿Por qué no funciona la luz?	LUZ FUNCIONAR NO POR-QUÉ
+Él nunca escucha consejos.	CONSEJO ÉL ESCUCHAR NUNCA
+Nadie entendió el chiste.	CHISTE ENTENDER NADIE
+Todavía no sé signar rápido.	YO SIGNAR RÁPIDO TODAVÍA-NO
+Ya llegó el verano.	VERANO LLEGAR YA
+Siempre desayuno a las siete.	SIEMPRE SIETE YO DESAYUNAR
+A veces voy al teatro.	A-VECES TEATRO YO IR
+Puedo nadar muy rápido.	YO NADAR RÁPIDO PODER
+Necesito dormir ocho horas.	YO OCHO HORA DORMIR NECESITAR
+Quiero aprender a nadar.	YO NADAR APRENDER QUERER
+Prefiero caminar despacio.	YO CAMINAR DESPACIO PREFERIR
+No olvides el pasaporte.	PASAPORTE TÚ OLVIDAR NO
+A mi padre le duele la espalda.	MI PADRE ESPALDA DOLER
+Mi hermano es más alto que yo.	MI HERMANO YO ÉL MÁS ALTO
+El tren es más rápido que el coche.	TREN COCHE TREN MÁS RÁPIDO
+Tu maleta pesa menos que la mía.	TU MALETA MÍA TUYA MENOS PESAR
+Los dos vestidos cuestan igual.	VESTIDO DOS COSTAR IGUAL
+En verano hace más calor que en primavera.	VERANO PRIMAVERA VERANO MÁS CALOR
+Madrid es más grande que Málaga.	MADRID MÁLAGA MADRID MÁS GRANDE
+La montaña está muy lejos de aquí.	AQUÍ MONTAÑA LEJOS
+A mí me interesa la fotografía.	FOTOGRAFÍA YO INTERESAR
+El tráfico hoy está horrible.	HOY TRÁFICO HORRIBLE
+La entrada cuesta igual para niños y adultos.	NIÑO ADULTO ENTRADA COSTAR IGUAL
+Hoy hace menos viento que ayer.	AYER HOY HOY VIENTO MENOS
+¿Puedes ayudarme hoy?	HOY TÚ YO AYUDAR PODER
+Te doy las llaves ahora.	AHORA LLAVE YO TÚ DAR
+Él me dio un libro ayer.	AYER ÉL LIBRO YO DAR
+Ella te preguntó tu nombre.	ELLA TU NOMBRE TÚ PREGUNTAR
+Mi madre me enseñó a cocinar.	MI MADRE COCINAR YO ENSEÑAR
+Te envié el archivo anoche.	ANOCHE ARCHIVO YO TÚ ENVIAR
+Mi jefa me envió un mensaje.	MI JEFE MUJER MENSAJE YO ENVIAR
+Te llamo mañana por la tarde.	MAÑANA TARDE YO TÚ LLAMAR
+La semana que viene te visito.	SEMANA PRÓXIMA YO TÚ VISITAR
+Ayer te pagué la cena.	AYER CENA YO TÚ PAGAR
+Él me pidió dinero prestado.	ÉL DINERO PRESTAR YO PEDIR
+Los padres protegen a sus hijos.	PADRES HIJO PROTEGER
+Te regalé un reloj en Navidad.	NAVIDAD RELOJ YO TÚ REGALAR
+Te presto mi coche el fin de semana.	FIN-DE-SEMANA MI COCHE YO TÚ PRESTAR
+Yo te apoyo en tu decisión.	TU DECISIÓN YO TÚ APOYAR
+Te informo mañana del horario.	MAÑANA HORARIO YO TÚ INFORMAR
+Te devuelvo el libro el lunes.	LUNES LIBRO YO TÚ DEVOLVER
+¿Cuándo me devuelves el dinero?	DINERO TÚ YO DEVOLVER CUÁNDO
+Te felicito por tu ascenso.	TU ASCENSO YO TÚ FELICITAR
+Mi jefe me felicitó hoy.	HOY MI JEFE YO FELICITAR
+Él me robó el reloj ayer.	AYER ÉL RELOJ YO ROBAR
+Él cogió mi paraguas sin permiso.	MI PARAGUAS ÉL PERMISO SIN YO COGER
+Mi amiga me invitó a su boda.	MI AMIGO MUJER BODA YO INVITAR
+Él me alquiló su piso el año pasado.	AÑO PASADO ÉL PISO YO ALQUILAR
+Le quité el cuchillo al niño.	NIÑO CUCHILLO YO QUITAR
+El jefe preguntó a la empleada.	JEFE EMPLEADO MUJER PREGUNTAR
+La empleada respondió al jefe.	EMPLEADO MUJER JEFE RESPONDER
+Mi padre explicó el mapa a mi hermano.	MI PADRE MI HERMANO MAPA EXPLICAR
+El médico atendió a mi abuela.	MÉDICO MI ABUELO MUJER ATENDER
+El vecino criticó al alcalde.	VECINO ALCALDE CRITICAR
+Mi hermana defendió a mi primo.	MI HERMANO MUJER MI PRIMO DEFENDER
+El cliente pagó al camarero.	CLIENTE CAMARERO PAGAR
+El entrenador gritó al jugador.	ENTRENADOR JUGADOR GRITAR
+La madre abrazó a su hija.	MADRE HIJO MUJER ABRAZAR
+Llegué tarde por culpa del tráfico.	YO LLEGAR TARDE CULPA TRÁFICO
+Estoy contento porque aprobé el examen.	YO CONTENTO PORQUE EXAMEN APROBAR FIN
+Me gusta ese coche, pero es muy caro.	ESE COCHE YO GUSTAR PERO CARO
+Estudié mucho, pero el examen fue difícil.	YO ESTUDIAR MUCHO PERO EXAMEN DIFÍCIL
+Él habla rápido, pero yo entiendo bien.	ÉL HABLAR RÁPIDO PERO YO ENTENDER BIEN
+Quería comprar pan, pero la panadería estaba cerrada.	YO PAN COMPRAR QUERER PERO PANADERÍA CERRADO
+Me encanta viajar, pero odio los aeropuertos.	VIAJAR YO ENCANTAR PERO AEROPUERTO ODIAR
+Él es joven, pero tiene mucha experiencia.	ÉL JOVEN PERO EXPERIENCIA MUCHO
+La película es larga, pero no aburre.	PELÍCULA LARGO PERO ABURRIR NO
+A mí me gusta el verano, pero a ella el invierno.	VERANO YO GUSTAR PERO INVIERNO ELLA GUSTAR
+Intenté arreglarlo, pero es imposible.	YO ARREGLAR INTENTAR PERO IMPOSIBLE
+Tienes razón, pero ahora no puedo.	TÚ RAZÓN PERO AHORA YO NO-PODER
+El restaurante es caro, pero la comida es increíble.	RESTAURANTE CARO PERO COMIDA INCREÍBLE
+Prometió venir, pero no apareció.	ÉL VENIR PROMETER PERO APARECER NO
+Hace sol, pero el viento es frío.	SOL HABER PERO VIENTO FRÍO
+Mi coche es viejo, pero funciona perfecto.	MI COCHE VIEJO PERO FUNCIONAR PERFECTO
+No dormí mucho, pero me siento bien.	YO DORMIR MUCHO NO PERO YO BIEN
+Fui al cine después de terminar el trabajo.	YO TRABAJO TERMINAR FIN DESPUÉS CINE IR
+Fui a la farmacia después de salir del médico.	YO MÉDICO SALIR FIN DESPUÉS FARMACIA IR
+Firmé el contrato después de leerlo todo.	YO CONTRATO TODO LEER FIN DESPUÉS FIRMAR
+Primero corta la cebolla y después fríela.	PRIMERO CEBOLLA CORTAR DESPUÉS FREÍR
+Antes no entendía nada, ahora entiendo casi todo.	ANTES YO ENTENDER NADA AHORA CASI TODO ENTENDER
+Primero aprendió el alfabeto y después frases largas.	PRIMERO ALFABETO APRENDER DESPUÉS FRASE LARGO APRENDER
+La pantalla no muestra el número de mi turno.	PANTALLA MI TURNO NÚMERO MOSTRAR NO
+Envié mi currículum ayer por la tarde.	AYER TARDE MI CURRÍCULUM YO ENVIAR
+La entrevista de trabajo es a las diez por videollamada.	DIEZ ENTREVISTA TRABAJO VIDEOLLAMADA
+Mi tarjeta se bloqueó en el cajero.	CAJERO MI TARJETA BLOQUEAR
+Hay una fuga de agua en el techo del baño.	BAÑO TECHO AGUA FUGA HABER
+¿Cuándo viene el técnico a arreglar internet?	INTERNET ARREGLAR TÉCNICO VENIR CUÁNDO
+La película tiene subtítulos en español.	PELÍCULA SUBTÍTULO ESPAÑOL TENER
+Si mañana llueve, nos quedamos en casa.	SI MAÑANA LLOVER NOSOTROS CASA QUEDAR
+Si no llegas antes de las ocho, perdemos el tren.	SI OCHO ANTES TÚ LLEGAR NO TREN NOSOTROS PERDER
+Si me llamas antes, te preparo la cena.	SI ANTES TÚ YO LLAMAR CENA PREPARAR
+Si te duele más por la noche, toma esta pastilla.	SI NOCHE DOLER MÁS PASTILLA ESTE TÚ TOMAR
+Si tuvieras más tiempo, ¿estudiarías otro idioma?	SI TIEMPO MÁS TÚ TENER IDIOMA OTRO ESTUDIAR
+Si hubiera salido antes, no habría perdido el autobús.	SI ANTES YO SALIR AUTOBÚS PERDER NO
+Si ganara la lotería, compraría una casa cerca del mar.	SI LOTERÍA YO GANAR MAR CERCA CASA YO COMPRAR
+Si no hubiera llovido, habríamos hecho la excursión.	SI LLOVER NO EXCURSIÓN NOSOTROS HACER
+Si nadie viene, cancelamos la reunión.	SI VENIR NADIE REUNIÓN NOSOTROS CANCELAR
+Si practicamos juntos, aprenderemos más rápido.	SI NOSOTROS JUNTOS PRACTICAR APRENDER MÁS RÁPIDO
+Si el tráfico está mal, mejor coge el metro.	SI TRÁFICO MAL METRO TÚ COGER MEJOR
+Si él no paga el alquiler, tendrá problemas.	SI ÉL ALQUILER PAGAR NO PROBLEMA TENER
+Si terminas pronto, podemos tomar un café.	SI TÚ TERMINAR PRONTO CAFÉ NOSOTROS TOMAR PODER
+Si hubiera sabido eso antes, no habría firmado.	SI ANTES ESO YO SABER FIRMAR NO
+Si el contrato tiene errores, no lo firmes.	SI CONTRATO ERROR TENER TÚ FIRMAR NO
+Si no llueve mañana, pintaremos la terraza.	SI MAÑANA LLOVER NO TERRAZA NOSOTROS PINTAR
+Si estudias en silencio, te concentras mejor.	SI SILENCIO TÚ ESTUDIAR CONCENTRAR MEJOR
+Si mañana hace sol, iremos primero al museo y después comeremos cerca de la playa.	SI MAÑANA SOL PRIMERO MUSEO NOSOTROS IR DESPUÉS PLAYA CERCA COMER
+Antes yo tenía miedo de hablar en público, pero después de hacer un curso ahora estoy muy tranquilo.	ANTES PÚBLICO YO HABLAR MIEDO PERO CURSO HACER FIN DESPUÉS AHORA YO TRANQUILO

@@ -10,7 +10,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 pairs, seen = [], set()
 gen = set()
 for path in sorted(glob.glob(os.path.join(here, 'pares_*.tsv'))):
-    is_gen = os.path.basename(path).startswith('pares_gen')
+    is_gen = os.path.basename(path).startswith(('pares_gen', 'pares_ds'))
     for line in open(path, encoding='utf-8'):
         line = line.rstrip('\n')
         if not line.strip() or line.startswith('#') or '\t' not in line:
@@ -30,7 +30,7 @@ def is_test(es):
 def row(es, lse):
     return json.dumps({'messages': [{'role': 'user', 'content': es}, {'role': 'assistant', 'content': lse}]}, ensure_ascii=False)
 
-# Generated pairs (pares_gen*.tsv, from generar.py) only train; the hand-written ones count twice so the
+# Generated pairs (pares_gen*.tsv, from generar.py) and the AI-made dataset (pares_ds.tsv) only train; the hand-written ones count twice so the
 # 3,500 template sentences don't drown them. The test set is only hand-written pairs.
 train = [row(*p) for p in pairs if p[0] in gen] + [row(*p) for p in pairs if p[0] not in gen and not is_test(p[0])] * 2
 test = [row(*p) for p in pairs if p[0] not in gen and is_test(p[0])]
