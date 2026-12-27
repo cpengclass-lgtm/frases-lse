@@ -10,3 +10,5 @@ El modelo entrenado está en `data/ia/` (partes de menos de 100 MB, porque GitHu
 La beta se abre con `https://cpengclass-lgtm.github.io/frases-lse/?beta`. Con `?beta=USUARIO/MODELO` carga uno de Hugging Face. La app normal no cambia.
 
 Gemma is provided under and subject to the Gemma Terms of Use found at ai.google.dev/gemma/terms
+
+`entrenar_rapido.py` hace el mismo entrenamiento en CPU unas 4 veces más rápido que `entrenar_cpu.py` (así se entrenó la v5). `generar_votos.py` genera `pares_votos.tsv`, frases con la misma forma que las que votó Cal.

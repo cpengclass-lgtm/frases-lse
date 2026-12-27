@@ -1,21 +1,21 @@
 {
- "model": "gemma-3-270m-it + LSE (beta) v4",
- "sha256": "97f11968548734d50c34fdff1ad649c4155833bea9f5935fec82bd8a66881369",
+ "model": "gemma-3-270m-it + LSE (beta) v5",
+ "sha256": "e73d3246123e4b1a0dadd42421a26a311963dcfa5cf695053002b68d0a571e4b",
  "parts": [
   {
-   "name": "model-v4.litertlm.000",
+   "name": "model-v5.litertlm.000",
    "bytes": 95000000
   },
   {
-   "name": "model-v4.litertlm.001",
+   "name": "model-v5.litertlm.001",
    "bytes": 95000000
   },
   {
-   "name": "model-v4.litertlm.002",
+   "name": "model-v5.litertlm.002",
    "bytes": 95000000
   },
   {
-   "name": "model-v4.litertlm.003",
+   "name": "model-v5.litertlm.003",
    "bytes": 8093376
   }
  ]

@@ -8,9 +8,10 @@ import glob, hashlib, json, os
 
 here = os.path.dirname(os.path.abspath(__file__))
 pairs, seen = [], set()
-gen = set()
+gen, votes = set(), set()
 for path in sorted(glob.glob(os.path.join(here, 'pares_*.tsv'))):
-    is_gen = os.path.basename(path).startswith(('pares_gen', 'pares_ds'))
+    is_gen = os.path.basename(path).startswith(('pares_gen', 'pares_ds', 'pares_votos'))
+    is_vote = os.path.basename(path).startswith(('pares_11', 'pares_12'))
     for line in open(path, encoding='utf-8'):
         line = line.rstrip('\n')
         if not line.strip() or line.startswith('#') or '\t' not in line:
@@ -23,15 +24,17 @@ for path in sorted(glob.glob(os.path.join(here, 'pares_*.tsv'))):
         pairs.append((es, lse))
         if is_gen:
             gen.add(es)
+        if is_vote:
+            votes.add(es)
 
 def is_test(es):
-    return int(hashlib.sha1(es.encode('utf-8')).hexdigest(), 16) % 10 == 0
+    return es not in votes and int(hashlib.sha1(es.encode('utf-8')).hexdigest(), 16) % 10 == 0
 
 def row(es, lse):
     return json.dumps({'messages': [{'role': 'user', 'content': es}, {'role': 'assistant', 'content': lse}]}, ensure_ascii=False)
 
 # Generated pairs (pares_gen*.tsv, from generar.py) and the AI-made dataset (pares_ds.tsv) only train; the hand-written ones count twice so the
-# 3,500 template sentences don't drown them. The test set is only hand-written pairs.
+# 3,500 template sentences don't drown them. Cal's voted sentences (pares_11, pares_12) always train. The test set is only hand-written pairs.
 train = [row(*p) for p in pairs if p[0] in gen] + [row(*p) for p in pairs if p[0] not in gen and not is_test(p[0])] * 2
 test = [row(*p) for p in pairs if p[0] not in gen and is_test(p[0])]
 open(os.path.join(here, 'train.jsonl'), 'w', encoding='utf-8').write('\n'.join(train) + '\n')

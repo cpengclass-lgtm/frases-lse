@@ -26,7 +26,7 @@
 {"messages": [{"role": "user", "content": "Voy a votar"}, {"role": "assistant", "content": "YO VOTAR"}]}
 {"messages": [{"role": "user", "content": "Reciclo el plástico"}, {"role": "assistant", "content": "YO PLÁSTICO RECICLAR"}]}
 {"messages": [{"role": "user", "content": "Es posible"}, {"role": "assistant", "content": "POSIBLE"}]}
-{"messages": [{"role": "user", "content": "No voy porque estoy enfermo"}, {"role": "assistant", "content": "YO ENFERMO, YO IR NO"}]}
+{"messages": [{"role": "user", "content": "No voy porque estoy enfermo"}, {"role": "assistant", "content": "YO IR NO, POR-QUÉ, ENFERMO"}]}
 {"messages": [{"role": "user", "content": "¿Dónde aprendiste lengua de signos?"}, {"role": "assistant", "content": "TÚ LENGUA-DE-SIGNOS APRENDER DÓNDE"}]}
 {"messages": [{"role": "user", "content": "¿Qué te pasa?"}, {"role": "assistant", "content": "TÚ PASAR QUÉ"}]}
 {"messages": [{"role": "user", "content": "Es tu responsabilidad"}, {"role": "assistant", "content": "TU RESPONSABILIDAD"}]}
@@ -46,8 +46,8 @@
 {"messages": [{"role": "user", "content": "Afirmo que es verdad"}, {"role": "assistant", "content": "YO VERDAD AFIRMAR"}]}
 {"messages": [{"role": "user", "content": "A ella no le gusta cuando la llamo por la noche"}, {"role": "assistant", "content": "NOCHE YO ELLA LLAMAR, ELLA NO-GUSTAR"}]}
 {"messages": [{"role": "user", "content": "Si estudias, apruebas"}, {"role": "assistant", "content": "SI TÚ ESTUDIAR, TÚ APROBAR"}]}
-{"messages": [{"role": "user", "content": "Ayer no fui al trabajo porque estaba muy cansado"}, {"role": "assistant", "content": "AYER YO CANSADO MUCHO, YO TRABAJO IR NO"}]}
-{"messages": [{"role": "user", "content": "Me voy a casa porque es tarde"}, {"role": "assistant", "content": "TARDE, YO CASA IR"}]}
+{"messages": [{"role": "user", "content": "Ayer no fui al trabajo porque estaba muy cansado"}, {"role": "assistant", "content": "AYER YO TRABAJO IR NO, POR-QUÉ, CANSADO MUCHO"}]}
+{"messages": [{"role": "user", "content": "Me voy a casa porque es tarde"}, {"role": "assistant", "content": "YO CASA IR, POR-QUÉ, TARDE"}]}
 {"messages": [{"role": "user", "content": "El baño está al fondo a la derecha"}, {"role": "assistant", "content": "BAÑO FONDO DERECHA"}]}
 {"messages": [{"role": "user", "content": "No tengo dinero"}, {"role": "assistant", "content": "YO DINERO NO-TENER"}]}
 {"messages": [{"role": "user", "content": "Tengo tos"}, {"role": "assistant", "content": "YO TOS"}]}
@@ -69,7 +69,7 @@
 {"messages": [{"role": "user", "content": "Las ovejas están en el campo"}, {"role": "assistant", "content": "CAMPO OVEJA ALLÍ"}]}
 {"messages": [{"role": "user", "content": "Te doy un regalo"}, {"role": "assistant", "content": "YO TÚ REGALO DAR"}]}
 {"messages": [{"role": "user", "content": "Llego a casa a las seis"}, {"role": "assistant", "content": "YO CASA HORA SEIS LLEGAR"}]}
-{"messages": [{"role": "user", "content": "Vuelvo a casa a las ocho"}, {"role": "assistant", "content": "YO CASA VOLVER HORA OCHO"}]}
+{"messages": [{"role": "user", "content": "Vuelvo a casa a las ocho"}, {"role": "assistant", "content": "YO CASA HORA OCHO VOLVER"}]}
 {"messages": [{"role": "user", "content": "Mi madre volvió a llamar"}, {"role": "assistant", "content": "MI MADRE LLAMAR VOLVER"}]}
 {"messages": [{"role": "user", "content": "Mi padre dejó de trabajar"}, {"role": "assistant", "content": "MI PADRE TRABAJAR DEJAR"}]}
 {"messages": [{"role": "user", "content": "Me perdí en Madrid"}, {"role": "assistant", "content": "YO MADRID PERDER"}]}
@@ -80,5 +80,3 @@
 {"messages": [{"role": "user", "content": "Hacemos una foto"}, {"role": "assistant", "content": "NOSOTROS FOTO"}]}
 {"messages": [{"role": "user", "content": "Hacemos cola en el banco"}, {"role": "assistant", "content": "NOSOTROS BANCO COLA"}]}
 {"messages": [{"role": "user", "content": "Mi hijo tiene 15 años"}, {"role": "assistant", "content": "MI HIJO QUINCE AÑO TENER"}]}
-{"messages": [{"role": "user", "content": "¿Prefieres café o té?"}, {"role": "assistant", "content": "TÚ CAFÉ TÉ PREFERIR CUÁL"}]}
-{"messages": [{"role": "user", "content": "Quizás vaya a Madrid"}, {"role": "assistant", "content": "YO MADRID IR A-LO-MEJOR"}]}
