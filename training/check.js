@@ -32,7 +32,7 @@ const res=await p.evaluate(([pairs,OKLIST])=>{const {RT,IDX,norm,search}=window.
     const first=c.findIndex(t=>!TIME.test(t)&&t!=='SI');
     c.forEach((t,i)=>{if(/^(AYER|HOY|MAÑANA|NOCHE|LUNES|MARTES|MIÉRCOLES|JUEVES|VIERNES|SÁBADO|DOMINGO)$/.test(t)&&first>=0&&i>first)issues.push('tiempo no va primero: '+t)});
     c.forEach((t,i)=>{if(t==='NO'&&isVerb(c[i+1]||''))issues.push('NO antes del verbo: '+c[i+1])});
-    if(c.includes('SI')&&c[0]!=='SI')issues.push('SI no va primero');
+    if(c.includes('SI')&&c.filter(t=>t!=='ANTES')[0]!=='SI')issues.push('SI no va primero');
     if(/\?/.test(es)){const w=c.findIndex(t=>WH.test(t));if(w>=0&&w<c.length-1&&!c.slice(w+1).every(t=>WH.test(t)||t==='NO'))issues.push('pregunta no va al final: '+c[w])}
   }
   const dIds=new Set(draft.signos.map(x=>x.id).filter(x=>x!=null)),mIds=new Set(ids);

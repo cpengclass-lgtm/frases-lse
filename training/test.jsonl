@@ -3,7 +3,7 @@
 {"messages": [{"role": "user", "content": "Mi amigo es inglés"}, {"role": "assistant", "content": "MI AMIGO INGLATERRA"}]}
 {"messages": [{"role": "user", "content": "Mi abuela está enferma"}, {"role": "assistant", "content": "MI ABUELO MUJER ENFERMO"}]}
 {"messages": [{"role": "user", "content": "No me gusta el color gris"}, {"role": "assistant", "content": "YO COLOR GRIS NO-GUSTAR"}]}
-{"messages": [{"role": "user", "content": "Bebo agua todos los días"}, {"role": "assistant", "content": "DÍA TODO YO AGUA BEBER"}]}
+{"messages": [{"role": "user", "content": "Bebo agua todos los días"}, {"role": "assistant", "content": "TODOS-LOS-DÍAS YO AGUA BEBER"}]}
 {"messages": [{"role": "user", "content": "Hay muchos libros en la mesa"}, {"role": "assistant", "content": "MESA LIBRO MUCHO HABER"}]}
 {"messages": [{"role": "user", "content": "¿Cuánto cuesta el café?"}, {"role": "assistant", "content": "CAFÉ COSTAR CUÁNTO"}]}
 {"messages": [{"role": "user", "content": "El perro está fuera"}, {"role": "assistant", "content": "PERRO FUERA"}]}
@@ -79,3 +79,6 @@
 {"messages": [{"role": "user", "content": "Mi padre hizo una mesa de madera"}, {"role": "assistant", "content": "MI PADRE MESA MADERA HACER"}]}
 {"messages": [{"role": "user", "content": "Hacemos una foto"}, {"role": "assistant", "content": "NOSOTROS FOTO"}]}
 {"messages": [{"role": "user", "content": "Hacemos cola en el banco"}, {"role": "assistant", "content": "NOSOTROS BANCO COLA"}]}
+{"messages": [{"role": "user", "content": "Mi hijo tiene 15 años"}, {"role": "assistant", "content": "MI HIJO QUINCE AÑO TENER"}]}
+{"messages": [{"role": "user", "content": "¿Prefieres café o té?"}, {"role": "assistant", "content": "TÚ CAFÉ TÉ PREFERIR CUÁL"}]}
+{"messages": [{"role": "user", "content": "Quizás vaya a Madrid"}, {"role": "assistant", "content": "YO MADRID IR A-LO-MEJOR"}]}
