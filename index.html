@@ -992,6 +992,9 @@ const GM_ACC={que:'qué',quien:'quién',quienes:'quiénes',donde:'dónde',adonde
 const gmAccent=es=>/\?\s*$/.test(es)||/^\s*¿/.test(es)?es.replace(/(^|¿|\b(?:por|para|de|a|en|con|desde|hasta)\s+)(que|quienes|quien|donde|adonde|cuando|como|cuantos|cuantas|cuanto|cuanta|cuales|cual)\b/i,(m,a,w)=>{const r=GM_ACC[w.toLowerCase()];return a+(w[0]===w[0].toUpperCase()?r[0].toUpperCase()+r.slice(1):r)}):es;
 const GM_PRON=/^(YO|TÚ|NOSOTROS|NOSOTRAS|VOSOTROS|VOSOTRAS|USTED|USTEDES)$/;
 // Keep the grammar rules the small model sometimes breaks: time first, NO after the verb (or DILSE's own negative verb), no lost «yo/tú».
+// «A porque B» signs A, POR-QUÉ, B (Cal): the rules' answer has POR-QUÉ in the middle, not at the end as in a question.
+const gmMid=g=>g.indexOf('POR-QUÉ')>0&&g.indexOf('POR-QUÉ')<g.length-1;
+const gmReason=draft=>gmMid(draft.signos.map(x=>String(x.glosa).toUpperCase()));
 function gmFixOrder(toks,draft){
   let t=[...toks];
   const isVerb=g=>/(AR|ER|IR|ÍR)$/.test(g)&&(g.length>3||g==='IR');
@@ -1006,9 +1009,7 @@ function gmFixOrder(toks,draft){
   for(let i=0;i<t.length-1;i++)if((t[i]==='CLASE'&&t[i+1]==='DAR')||(t[i]==='DAR'&&t[i+1]==='CLASE'))t.splice(i,2,'ENSEÑAR'); // dar clase = ENSEÑAR (Cal)
   const time=t.filter(g=>GM_TIME.test(g)),rest=t.filter(g=>!GM_TIME.test(g));
   const lost=[...new Set(draft.signos.map(x=>String(x.glosa).toUpperCase()).filter(g=>GM_PRON.test(g)&&!t.includes(g)))];
-  // «porque» in a statement signs POR-QUÉ in the middle, before the reason (Cal): the rules' answer doesn't end in a question word, so keep the AI's order.
-  const end=draft.signos[draft.signos.length-1];
-  if(end&&!GM_WH.test(String(end.glosa).toUpperCase())&&rest.indexOf('POR-QUÉ')>0&&rest.indexOf('POR-QUÉ')<rest.length-1)return [...time,...lost,...rest];
+  if(gmReason(draft))return [...time,...lost,...rest]; // POR-QUÉ stays in the middle
   // Question words go last; one the AI dropped (the rules found it) is put back.
   const wh=rest.filter(g=>GM_WH.test(g)),body=rest.filter(g=>!GM_WH.test(g));
   const dwh=draft.signos.map(x=>String(x.glosa).toUpperCase()).filter(g=>GM_WH.test(g));
@@ -1111,7 +1112,10 @@ async function gmTranslate(es){
     const r=await Promise.race([conv.sendMessage(gmAccent(RT.clean(es,IDX).split(' ').map(t=>RT.NUMJ.test(t.replace(/[^\p{L}-]/gu,'').toLowerCase())?t.replace(/-/g,' '):t).join(' '))),new Promise((_,ko)=>setTimeout(()=>ko(new Error('tiempo')),60000))]);
     txt=(r.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('');
   }finally{try{await conv.close()}catch{}}
-  const toks=gmFixOrder(gmTokens(txt),draft);if(!toks.length)throw new Error('respuesta vacía');
+  let raw=gmTokens(txt);
+  if(raw.length&&gmReason(draft)){raw=raw.map(t=>t==='PORQUE'?'POR-QUÉ':t); // same sign, one label
+    if(!gmMid(raw))return {...draft,explicacion:'La IA no puso POR-QUÉ delante de la causa; se usan las reglas. '+draft.explicacion}}
+  const toks=gmFixOrder(raw,draft);if(!toks.length)throw new Error('respuesta vacía');
   // Reuse the rules' choice of sign (and its note) when the AI names the same word; otherwise look it up.
   const byG=new Map();for(const x of draft.signos){const k=norm(x.glosa);if(!byG.has(k))byG.set(k,x)}
   // Then the rules' own word lookup (plurals, feminine, verb forms, nationalities: HERMANA → HERMANO), then the dictionary.
