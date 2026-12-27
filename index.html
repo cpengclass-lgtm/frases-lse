@@ -564,7 +564,7 @@ function voted(raw,IDX){
   if((m=s.match(/^(.*?)\s*nunca (he|has|ha|hemos|habéis|han) estado en (.+)$/i)))
     return [...T((m[1]?m[1]+' ':'')+m[2]+' ido a '+m[3]),S('NUNCA',2425)];
   // dile a X que me llame = TÚ X AVISAR, ÉL YO LLAMAR
-  if((m=s.match(/^dile (al?) (.+) que me llame$/i)))return [sign('tú'),...T(m[2].replace(/^tu /i,'')),S('AVISAR',10899),S('ÉL',7173,'señalar'),sign('yo'),S('LLAMAR',8998,'por teléfono, hacia mí')];
+  if((m=s.match(/^dile (al?) (.+) que me llame$/i)))return [sign('tú'),...N(m[2].replace(/^tu /i,'')),S('AVISAR',10899),S('ÉL',7173,'señalar'),sign('yo'),S('LLAMAR',8998,'por teléfono, hacia mí')];
   // ¿prefieres X o Y? = X Y PREFERIR CUÁL
   if((m=s.match(/^(?:(tú|usted|ustedes|vosotros) )?(prefieres|prefiere|preferís|prefieren) (?:ir )?(.+) o (.+)$/i))&&/\?/.test(raw)&&!/,/.test(s)){
     const p=m[1]||{prefieres:'tú','preferís':'vosotros'}[m[2].toLowerCase()]||'';
@@ -590,8 +590,9 @@ function voted(raw,IDX){
     return [...T(m[2]+m[3]),...T({me:'yo',te:'tú',nos:'nosotros'}[m[1].toLowerCase()]),S('MIEDO',9056)];
   if((m=s.match(/^(me|te|nos) da(?:n)? miedo (.+)$/i))&&isNP(m[2]))return [...NP(m[2]),...T({me:'yo',te:'tú',nos:'nosotros'}[m[1].toLowerCase()]),S('MIEDO',9056)];
   // solo he dormido cuatro horas = YO DORMIR HORA CUATRO SOLO
-  if((m=s.match(/^solo ((?:he|has|ha|hemos|habéis|han) \S+) (\S+) (horas?|minutos?|días?|semanas?|meses|mes|años?)$/i))&&(NUM.has(m[2].toLowerCase())||NUMJ.test(m[2]))){
-    const u=m[3].toLowerCase();return [...T(m[1]),sign(u==='meses'?'mes':u.replace(/s$/,'')),.../^una?$/i.test(m[2])?[sign('uno')]:T(m[2]),S('SOLO',9885)]}
+  if((m=s.match(/^solo ((?:he|has|ha|hemos|habéis|han) \S+) (\S+) (\p{L}+)$/iu))&&nounLemma(m[3].toLowerCase())&&(NUM.has(m[2].toLowerCase())||NUMJ.test(m[2]))){
+    const u=m[3].toLowerCase();if(!/^(horas?|minutos?|días?|semanas?|meses|mes|años?)$/.test(u))return [...T(m[1]+' '+m[2]+' '+m[3]),S('SOLO',9885)]; // «solo he comido dos galletas»: the object stays before the verb
+    return [...T(m[1]),sign(nounLemma(u)),.../^una?$/i.test(m[2])?[sign('uno')]:T(m[2]),S('SOLO',9885)]}
   // te ayudo si me ayudas = TÚ AYUDAR, YO AYUDAR
   if(/^(te ayudo si me ayudas|si me ayudas,? te ayudo)$/.test(l))return [sign('tú'),S('AYUDAR',9072,'hacia mí'),sign('yo'),S('AYUDAR',9072,'hacia ti')];
   // no tengo ni X ni Y = X NO-TENER, Y NO-TENER
@@ -657,6 +658,8 @@ function translate(es,IDX,examples){
   const sentences=es.match(/[^.!?¿¡]+[.!?]*|[¿¡][^?!]+[?!]?/g)||[es];
   let signos=[];
   for(let sRaw of sentences){
+    // «quiero vino», «bebo vino»: after another verb it's the drink, not «venir»
+    sRaw=sRaw.replace(/(\p{L}+) vino(?=$|[\s,.!?])/giu,(m,v)=>FORMS.get(v.toLowerCase())&&!nounLemma(v.toLowerCase())?v+' el vino':m);
     const isQ=/[?¿]/.test(sRaw);
     {const v=voted(sRaw,IDX);if(v){signos=signos.concat(v);continue}}
     if(isQ){ // quick typing: «donde vives?» -> «dónde vives?»
@@ -1003,6 +1006,9 @@ function gmFixOrder(toks,draft){
   for(let i=0;i<t.length-1;i++)if((t[i]==='CLASE'&&t[i+1]==='DAR')||(t[i]==='DAR'&&t[i+1]==='CLASE'))t.splice(i,2,'ENSEÑAR'); // dar clase = ENSEÑAR (Cal)
   const time=t.filter(g=>GM_TIME.test(g)),rest=t.filter(g=>!GM_TIME.test(g));
   const lost=[...new Set(draft.signos.map(x=>String(x.glosa).toUpperCase()).filter(g=>GM_PRON.test(g)&&!t.includes(g)))];
+  // «porque» in a statement signs POR-QUÉ in the middle, before the reason (Cal): the rules' answer doesn't end in a question word, so keep the AI's order.
+  const end=draft.signos[draft.signos.length-1];
+  if(end&&!GM_WH.test(String(end.glosa).toUpperCase())&&rest.indexOf('POR-QUÉ')>0&&rest.indexOf('POR-QUÉ')<rest.length-1)return [...time,...lost,...rest];
   // Question words go last; one the AI dropped (the rules found it) is put back.
   const wh=rest.filter(g=>GM_WH.test(g)),body=rest.filter(g=>!GM_WH.test(g));
   const dwh=draft.signos.map(x=>String(x.glosa).toUpperCase()).filter(g=>GM_WH.test(g));
