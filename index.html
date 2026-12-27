@@ -392,6 +392,11 @@ function clause(toks,isQ,orig){
       if(hit&&!(hit.n===2&&/^(pasado manana)$/.test(nrm(toks.slice(i,i+2).join(' '))))){const g=(hit.h.ov||hit.h.x.e.match(/\(#([^)]+)\)/)[1]).replace(/[¿?¡!]/g,'').toUpperCase().replace(/\s+/g,'-');
         other.push({glosa:g,id:hit.h.x.id,nota:''});fixed=true;i+=hit.n-1;continue}}
     if(i===0&&CONJ[w]){conj.push(sign(CONJ[w]));continue}
+    if(NUMJ.test(w)){const parts=w.split('-').filter(x=>x!=='y'&&x!=='un').map(x=>sign(x==='millones'?'millón':x));
+      if(pv==='en'&&/(^|-)mil(-|$)/.test(w)&&!/-coma-/.test(w)){time.push(...parts);afterArt=false;mode=null;continue} // «en 1990»: a year goes first, with the time
+      const arr=mode==='place'?place:(!seenVerb&&!subj.length&&mode!=='with'&&!exper?subj:other),nl=nounLemma(nx);
+      if(nl&&!FORMS.get(nx)&&!NF.has(nx)){i++;const sg=nx.replace(/s$/,'');arr.push(sign(nl),...(FEMP.has(nl)&&sg!==nl&&sg.endsWith('a')?[{glosa:'MUJER',id:2330,nota:''}]:[]),...parts)}else arr.push(...parts);
+      afterArt=false;continue}
     if(i===0&&w==='como'&&!isQ&&toks.length>2&&FORMS.get(nx)&&FORMS.get(nx).p>=-1&&!/(ar|er|ir|ando|iendo)$/.test(nx)&&!nounLemma(nx)){conj.push(sign('porque'));continue}
     if(w==='cuando'&&!isQ){continue}
     if(/^(este|esta|estos|estas|ese|esa)$/.test(w)&&TIME.has(nx)){continue}
@@ -484,8 +489,35 @@ function clause(toks,isQ,orig){
 }
 // Quick-typing fixes before anything else: drop interjections («Ufff...», «ay», «jo») and read «sé» as «se»
 // when a conjugated verb follows («no sé puede hablar» = no se puede hablar; «no sé nadar» keeps saber).
+// Digits become Spanish words so they get their signs: «8» = ocho, «1990» = mil novecientos noventa, «8:30» = ocho y treinta.
+const NUM_U='cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte veintiuno veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete veintiocho veintinueve'.split(' ');
+const NUM_T=['','','','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'];
+const NUM_H=['','ciento','doscientos','trescientos','cuatrocientos','quinientos','seiscientos','setecientos','ochocientos','novecientos'];
+function numWords(n){
+  if(n<30)return NUM_U[n];
+  if(n<100)return NUM_T[Math.floor(n/10)]+(n%10?' y '+NUM_U[n%10]:'');
+  if(n===100)return 'cien';
+  if(n<1000)return NUM_H[Math.floor(n/100)]+(n%100?' '+numWords(n%100):'');
+  if(n<1e6){const k=Math.floor(n/1000);return (k===1?'mil':numWords(k)+' mil')+(n%1000?' '+numWords(n%1000):'')}
+  if(n<1e9){const m=Math.floor(n/1e6);return (m===1?'un millón':numWords(m)+' millones')+(n%1e6?' '+numWords(n%1e6):'')}
+  return String(n)}
+function digitsToWords(es){
+  const H=x=>x.replace(/\s+/g,'-'); // a number from digits is one token: «45» -> «cuarenta-y-cinco»
+  return es.replace(/\b(\d{1,2}):(\d{2})\b/g,(m,h,mm)=>H(numWords(+h)+(+mm?' y '+numWords(+mm):'')))
+    .replace(/\b(\d{1,3}(?:\.\d{3})+|\d+)(?:[,.](\d+))?\b/g,(m,a,dec)=>{const n=+a.replace(/\./g,'');if(!isFinite(n)||n>=1e9)return m;
+      return H(numWords(n)+(dec?' coma '+(dec.length<=2&&dec[0]!=='0'?numWords(+dec):dec.split('').map(d=>NUM_U[+d]).join(' ')):''))});
+}
+const NUMW='cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte veintiuno veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete veintiocho veintinueve treinta cuarenta cincuenta sesenta setenta ochenta noventa cien ciento doscientos trescientos cuatrocientos quinientos seiscientos setecientos ochocientos novecientos mil millón millones'.split(' ');
+const NUMJ=new RegExp('^(?:'+NUMW.join('|')+'|y|un)(?:-(?:'+NUMW.join('|')+'|y|un|coma))+$');
+function joinNumbers(es){ // «treinta y dos» -> «treinta-y-dos»: one number, signed as its parts
+  const N='(?:'+NUMW.join('|')+')';
+  return es.replace(new RegExp('(?<![\\p{L}-])(?:un\\s+)?'+N+'(?:\\s+(?:y\\s+)?'+N+')+(?![\\p{L}])','giu'),m=>{
+    const w=m.toLowerCase().split(/\s+/);
+    // «y» only joins tens and units (treinta y dos), not two separate numbers («dos y tres»)
+    for(let k=0;k<w.length;k++)if(w[k]==='y'&&!(/^(treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa)$/.test(w[k-1])&&/^(uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve)$/.test(w[k+1])))return m;
+    return w.join('-')})}
 function clean(es,IDX){
-  init(IDX);
+  init(IDX);es=joinNumbers(digitsToWords(es));
   es=es.replace(/(^|[\s¡¿,.;:])(?:u+f+|bu+f+|pu+f+|a+y+|u+y+|jo+|ja(?:ja)+|bah|o+h+|a+h+|e+h+|mmm+|vaya)(?=$|[\s!.,;:…?])[!.,;:…]*/giu,'$1');
   es=es.replace(/(^|[^\p{L}])(s)é(\s+)(\p{L}+)/giu,(m,a,s1,sp,w)=>{const f=FORMS.get(w.toLowerCase());return f&&f.p!=null&&!/(ar|er|ir|ír)$/.test(w.toLowerCase())?a+s1+'e'+sp+w:m});
   return es.replace(/^[\s.,;:!…]+/,'').replace(/\s{2,}/g,' ').trim()||es;
@@ -537,7 +569,7 @@ function translate(es,IDX,examples){
   }
   return {signos,explicacion:'Traducción automática por reglas (tiempo, sujeto, lugar, objeto, verbo, negación, pregunta). Revisa el orden y los signos.'};
 }
-return {translate,clean,FEMP,_forms:()=>FORMS};
+return {translate,clean,FEMP,NUMJ,_forms:()=>FORMS};
 })();
 
 // ---------- standalone mode (opened from a downloaded folder, outside Claude) ----------
@@ -941,7 +973,7 @@ async function gmTranslate(es){
     sessionConfig:{maxOutputTokens:64,samplerParams:{temperature:0}}});
   let txt='';
   try{
-    const r=await Promise.race([conv.sendMessage(gmAccent(RT.clean(es,IDX))),new Promise((_,ko)=>setTimeout(()=>ko(new Error('tiempo')),60000))]);
+    const r=await Promise.race([conv.sendMessage(gmAccent(RT.clean(es,IDX).split(' ').map(t=>RT.NUMJ.test(t.replace(/[^\p{L}-]/gu,'').toLowerCase())?t.replace(/-/g,' '):t).join(' '))),new Promise((_,ko)=>setTimeout(()=>ko(new Error('tiempo')),60000))]);
     txt=(r.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('');
   }finally{try{await conv.close()}catch{}}
   const toks=gmFixOrder(gmTokens(txt),draft);if(!toks.length)throw new Error('respuesta vacía');
