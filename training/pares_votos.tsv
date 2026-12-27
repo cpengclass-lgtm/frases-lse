@@ -1,0 +1,511 @@
+# Generadas por generar_votos.py con las formas que votó Cal (2026-12-27); solo para entrenar
+El policía persigue al conejo	POLICÍA PERSEGUIR CONEJO
+El policía persigue al ratón	POLICÍA PERSEGUIR RATÓN
+El ratón persigue al gato	RATÓN PERSEGUIR GATO
+El perro persigue al policía	PERRO PERSEGUIR POLICÍA
+El ratón persigue al niño	RATÓN PERSEGUIR NIÑO
+El ratón persigue al policía	RATÓN PERSEGUIR POLICÍA
+El ratón persigue al conejo	RATÓN PERSEGUIR CONEJO
+El gato persigue al policía	GATO PERSEGUIR POLICÍA
+El gato persigue al conejo	GATO PERSEGUIR CONEJO
+El perro persigue al niño	PERRO PERSEGUIR NIÑO
+El policía persigue al perro	POLICÍA PERSEGUIR PERRO
+El niño persigue al conejo	NIÑO PERSEGUIR CONEJO
+El conejo persigue al perro	CONEJO PERSEGUIR PERRO
+El ratón persigue al perro	RATÓN PERSEGUIR PERRO
+El niño persigue al ratón	NIÑO PERSEGUIR RATÓN
+El niño persigue al gato	NIÑO PERSEGUIR GATO
+Mi hija me dio un paraguas	MI HIJO MUJER PARAGUAS DAR
+Mi madre me dio un libro	MI MADRE LIBRO DAR
+Mi vecino me dio dinero	MI VECINO DINERO DAR
+Mi hija me dio un libro	MI HIJO MUJER LIBRO DAR
+Mi profesor me dio una silla	MI PROFESOR SILLA DAR
+Mi abuela me dio un libro	MI ABUELO MUJER LIBRO DAR
+Mi madre me dio una flor	MI MADRE FLOR DAR
+Mi hija me dio un regalo	MI HIJO MUJER REGALO DAR
+Mi amigo me dio un paraguas	MI AMIGO PARAGUAS DAR
+Mi hermano me dio un regalo	MI HERMANO REGALO DAR
+Mi hijo me dio un libro	MI HIJO LIBRO DAR
+Mi jefe me dio un regalo	MI JEFE REGALO DAR
+Mi amiga me dio un paraguas	MI AMIGO MUJER PARAGUAS DAR
+Mi novio me dio una flor	MI NOVIO FLOR DAR
+Mi hermana me dio dinero	MI HERMANO MUJER DINERO DAR
+Mi jefe me dio una flor	MI JEFE FLOR DAR
+Nunca hemos estado en Madrid	NOSOTROS MADRID IR NUNCA
+Nunca hemos estado en Londres	NOSOTROS LONDRES IR NUNCA
+Nunca hemos estado en Portugal	NOSOTROS PORTUGAL IR NUNCA
+Nunca he estado en Valencia	YO VALENCIA IR NUNCA
+Nunca he estado en Londres	YO LONDRES IR NUNCA
+Nunca he estado en Francia	YO FRANCIA IR NUNCA
+Nunca he estado en Portugal	YO PORTUGAL IR NUNCA
+Nunca he estado en Italia	YO ITALIA IR NUNCA
+Nunca hemos estado en Valencia	NOSOTROS VALENCIA IR NUNCA
+Nunca hemos estado en Francia	NOSOTROS FRANCIA IR NUNCA
+Nunca he estado en Madrid	YO MADRID IR NUNCA
+Nunca hemos estado en París	NOSOTROS PARÍS IR NUNCA
+Nunca hemos estado en Barcelona	NOSOTROS BARCELONA IR NUNCA
+Nunca he estado en París	YO PARÍS IR NUNCA
+Nunca he estado en Barcelona	YO BARCELONA IR NUNCA
+Nunca hemos estado en Sevilla	NOSOTROS SEVILLA IR NUNCA
+Cuando llegué a casa, mi amiga ya estaba durmiendo	YO CASA LLEGAR, MI AMIGO MUJER DORMIR YA
+Cuando llegué a casa, mi madre ya estaba durmiendo	YO CASA LLEGAR, MI MADRE DORMIR YA
+Cuando llegué a casa, mi hermana ya estaba cenando	YO CASA LLEGAR, MI HERMANO MUJER CENAR YA
+Cuando llegué a casa, mi padre ya estaba comiendo	YO CASA LLEGAR, MI PADRE COMER YA
+Cuando llegué a casa, mi jefe ya estaba trabajando	YO CASA LLEGAR, MI JEFE TRABAJAR YA
+Cuando llegué a casa, mi hermana ya estaba comiendo	YO CASA LLEGAR, MI HERMANO MUJER COMER YA
+Cuando llegué a casa, mi novio ya estaba cenando	YO CASA LLEGAR, MI NOVIO CENAR YA
+Cuando llegué a casa, mi amigo ya estaba durmiendo	YO CASA LLEGAR, MI AMIGO DORMIR YA
+Cuando llegué a casa, mi hijo ya estaba trabajando	YO CASA LLEGAR, MI HIJO TRABAJAR YA
+Cuando llegué a casa, mi madre ya estaba cenando	YO CASA LLEGAR, MI MADRE CENAR YA
+Cuando llegué a casa, mi abuela ya estaba trabajando	YO CASA LLEGAR, MI ABUELO MUJER TRABAJAR YA
+Cuando llegué a casa, mi padre ya estaba trabajando	YO CASA LLEGAR, MI PADRE TRABAJAR YA
+Cuando llegué a casa, mi profesor ya estaba cenando	YO CASA LLEGAR, MI PROFESOR CENAR YA
+Cuando llegué a casa, mi hijo ya estaba comiendo	YO CASA LLEGAR, MI HIJO COMER YA
+Cuando llegué a casa, mi abuela ya estaba comiendo	YO CASA LLEGAR, MI ABUELO MUJER COMER YA
+Cuando llegué a casa, mi hija ya estaba cenando	YO CASA LLEGAR, MI HIJO MUJER CENAR YA
+Si no hubiera llovido, habríamos ido a la playa	ANTES SI LLOVER NO, NOSOTROS PLAYA IR
+Si no hubiera llovido, habríamos ido al médico	ANTES SI LLOVER NO, NOSOTROS MÉDICO IR
+Si no hubiera llovido, habríamos ido al parque	ANTES SI LLOVER NO, NOSOTROS PARQUE IR
+Si no hubiera llovido, habríamos ido al hospital	ANTES SI LLOVER NO, NOSOTROS HOSPITAL IR
+Si no hubiera llovido, habríamos ido a la montaña	ANTES SI LLOVER NO, NOSOTROS MONTAÑA IR
+Si no hubiera llovido, habríamos ido al supermercado	ANTES SI LLOVER NO, NOSOTROS SUPERMERCADO IR
+Si no hubiera llovido, habríamos ido a Madrid	ANTES SI LLOVER NO, NOSOTROS MADRID IR
+Si no hubiera llovido, habríamos ido al cine	ANTES SI LLOVER NO, NOSOTROS CINE IR
+Si no hubiera llovido, habríamos ido a Sevilla	ANTES SI LLOVER NO, NOSOTROS SEVILLA IR
+Aunque mi hijo está enfermo, voy a la playa	MI HIJO ENFERMO, DA-IGUAL, YO PLAYA IR
+Aunque estoy enfermo, quiero salir	YO ENFERMO, DA-IGUAL, YO SALIR QUERER
+Aunque mañana trabajo, voy a la playa	MAÑANA YO TRABAJAR, DA-IGUAL, YO PLAYA IR
+Aunque estoy cansado, voy a la playa	YO CANSADO, DA-IGUAL, YO PLAYA IR
+Aunque no tengo dinero, voy a la playa	YO DINERO NO-TENER, DA-IGUAL, YO PLAYA IR
+Aunque tengo frío, quiero salir	YO FRÍO, DA-IGUAL, YO SALIR QUERER
+Aunque mi hijo está enfermo, voy a estudiar	MI HIJO ENFERMO, DA-IGUAL, YO ESTUDIAR
+Aunque estoy enfermo, voy al cine	YO ENFERMO, DA-IGUAL, YO CINE IR
+Aunque estoy enfermo, voy a la playa	YO ENFERMO, DA-IGUAL, YO PLAYA IR
+Aunque llueve, voy al cine	LLOVER, DA-IGUAL, YO CINE IR
+Aunque tengo fiebre, voy a trabajar	YO FIEBRE TENER, DA-IGUAL, YO TRABAJAR
+Aunque es tarde, voy al cine	TARDE, DA-IGUAL, YO CINE IR
+Aunque tengo fiebre, voy al cine	YO FIEBRE TENER, DA-IGUAL, YO CINE IR
+Aunque mi hijo está enfermo, quiero salir	MI HIJO ENFERMO, DA-IGUAL, YO SALIR QUERER
+Aunque llueve, voy a estudiar	LLOVER, DA-IGUAL, YO ESTUDIAR
+Aunque es tarde, voy a trabajar	TARDE, DA-IGUAL, YO TRABAJAR
+Este hospital es el mejor de Valencia	HOSPITAL ESTE VALENCIA MEJOR
+Este hospital es el mejor de Francia	HOSPITAL ESTE FRANCIA MEJOR
+Este hotel es el mejor de Sevilla	HOTEL ESTE SEVILLA MEJOR
+Esta playa es la mejor de Barcelona	PLAYA ESTE BARCELONA MEJOR
+Este hotel es el mejor de París	HOTEL ESTE VOSOTROS PARIR MEJOR
+Esta escuela es la mejor de Francia	ESCUELA ESTE FRANCIA MEJOR
+Esta escuela es la mejor de Italia	ESCUELA ESTE ITALIA MEJOR
+Este hotel es el mejor de Italia	HOTEL ESTE ITALIA MEJOR
+Este hospital es el mejor de Madrid	HOSPITAL ESTE MADRID MEJOR
+Este hospital es el mejor de Barcelona	HOSPITAL ESTE BARCELONA MEJOR
+Este hospital es el mejor de París	HOSPITAL ESTE VOSOTROS PARIR MEJOR
+Este restaurante es el mejor de Italia	RESTAURANTE ESTE ITALIA MEJOR
+Este médico es el mejor de Valencia	MÉDICO ESTE VALENCIA MEJOR
+Esta playa es la mejor de Londres	PLAYA ESTE LONDRES MEJOR
+Esta escuela es la mejor de Madrid	ESCUELA ESTE MADRID MEJOR
+Este restaurante es el mejor de Sevilla	RESTAURANTE ESTE SEVILLA MEJOR
+¿De quién es este paraguas?	PARAGUAS ESTE DUEÑO QUIÉN
+¿De quién es este abrigo?	ABRIGO ESTE DUEÑO QUIÉN
+¿De quién es esta cámara?	CÁMARA ESTE DUEÑO QUIÉN
+¿De quién es esta bicicleta?	BICICLETA ESTE DUEÑO QUIÉN
+¿De quién es este móvil?	MÓVIL ESTE DUEÑO QUIÉN
+¿De quién es esta casa?	CASA ESTE DUEÑO QUIÉN
+¿De quién es esta silla?	SILLA ESTE DUEÑO QUIÉN
+¿De quién es este coche?	COCHE ESTE DUEÑO QUIÉN
+¿De quién es este libro?	LIBRO ESTE DUEÑO QUIÉN
+¿De quién es este ordenador?	ORDENADOR ESTE DUEÑO QUIÉN
+No quiero café, sino queso	YO CAFÉ NO, QUESO SÍ
+No quiero sopa, sino queso	YO SOPA NO, QUESO SÍ
+No quiero leche, sino café	YO LECHE NO, CAFÉ SÍ
+No quiero pan, sino café	YO PAN NO, CAFÉ SÍ
+No quiero arroz, sino café	YO ARROZ NO, CAFÉ SÍ
+No quiero sopa, sino fruta	YO SOPA NO, FRUTA SÍ
+No quiero sopa, sino té	YO SOPA NO, TÉ SÍ
+No quiero fruta, sino queso	YO FRUTA NO, QUESO SÍ
+No quiero café, sino pan	YO CAFÉ NO, PAN SÍ
+No quiero té, sino sopa	YO TÉ NO, SOPA SÍ
+No quiero té, sino arroz	YO TÉ NO, ARROZ SÍ
+No quiero pescado, sino cerveza	YO PESCADO NO, CERVEZA SÍ
+No quiero cerveza, sino té	YO CERVEZA NO, TÉ SÍ
+No quiero agua, sino pan	YO AGUA NO, PAN SÍ
+No quiero carne, sino fruta	YO CARNE NO, FRUTA SÍ
+No quiero carne, sino sopa	YO CARNE NO, SOPA SÍ
+Cada día cocino	TODOS-LOS-DÍAS YO COCINAR
+Cada día trabajo	TODOS-LOS-DÍAS YO TRABAJAR
+Cada día leo	TODOS-LOS-DÍAS YO LEER
+Cada día estudio lengua de signos	TODOS-LOS-DÍAS YO LENGUA-DE-SIGNOS ESTUDIAR
+Cada día como fruta	TODOS-LOS-DÍAS YO FRUTA COMER
+Cada día descanso	TODOS-LOS-DÍAS YO DESCANSAR
+Cada día llamo a mi madre	TODOS-LOS-DÍAS YO MI MADRE LLAMAR
+Cada día bebo café	TODOS-LOS-DÍAS YO CAFÉ BEBER
+Cada día estudio	TODOS-LOS-DÍAS YO ESTUDIAR
+Estudio todos los días	TODOS-LOS-DÍAS YO ESTUDIAR
+Leo todos los días	TODOS-LOS-DÍAS YO LEER
+Descanso todos los días	TODOS-LOS-DÍAS YO DESCANSAR
+Cocino todos los días	TODOS-LOS-DÍAS YO COCINAR
+Estudio lengua de signos todos los días	TODOS-LOS-DÍAS YO LENGUA-DE-SIGNOS ESTUDIAR
+Trabajo todos los días	TODOS-LOS-DÍAS YO TRABAJAR
+Como fruta todos los días	TODOS-LOS-DÍAS YO FRUTA COMER
+Bebo café todos los días	TODOS-LOS-DÍAS YO CAFÉ BEBER
+Llamo a mi madre todos los días	TODOS-LOS-DÍAS YO MI MADRE LLAMAR
+Llevo nueve meses trabajando en el hospital	YO HOSPITAL TRABAJAR MES NUEVE
+Llevo cuatro meses trabajando en el hospital	YO HOSPITAL TRABAJAR MES CUATRO
+Llevo tres meses viviendo en Madrid	YO MADRID VIVIR MES TRES
+Llevo siete meses buscando trabajo	YO TRABAJO BUSCAR MES SIETE
+Llevo ocho meses aprendiendo a cocinar	YO COCINAR APRENDER MES OCHO
+Llevo siete meses viviendo en Barcelona	YO BARCELONA VIVIR MES SIETE
+Llevo ocho semanas trabajando en el hospital	YO HOSPITAL TRABAJAR SEMANA OCHO
+Llevo nueve años estudiando italiano	YO ITALIA ESTUDIAR AÑO NUEVE
+Llevo siete meses trabajando en el banco	YO BANCO TRABAJAR MES SIETE
+Llevo seis años aprendiendo lengua de signos	YO LENGUA-DE-SIGNOS APRENDER AÑO SEIS
+Llevo cinco semanas trabajando en el banco	YO BANCO TRABAJAR SEMANA CINCO
+Llevo cuatro años estudiando medicina	YO MEDICINA ESTUDIAR AÑO CUATRO
+Llevo cuatro años trabajando en el banco	YO BANCO TRABAJAR AÑO CUATRO
+Llevo cinco semanas aprendiendo lengua de signos	YO LENGUA-DE-SIGNOS APRENDER SEMANA CINCO
+Llevo cuatro meses viviendo en Madrid	YO MADRID VIVIR MES CUATRO
+Llevo diez años trabajando en el hospital	YO HOSPITAL TRABAJAR AÑO DIEZ
+Dile a tu jefe que me llame	TÚ JEFE AVISAR, ÉL YO LLAMAR
+Dile a tu amiga que me llame	TÚ AMIGO MUJER AVISAR, ÉL YO LLAMAR
+Dile a tu padre que me llame	TÚ PADRE AVISAR, ÉL YO LLAMAR
+Dile a tu amigo que me llame	TÚ AMIGO AVISAR, ÉL YO LLAMAR
+Dile a tu hermana que me llame	TÚ HERMANO MUJER AVISAR, ÉL YO LLAMAR
+Dile a tu hermano que me llame	TÚ HERMANO AVISAR, ÉL YO LLAMAR
+Dile a tu madre que me llame	TÚ MADRE AVISAR, ÉL YO LLAMAR
+Dile a tu vecino que me llame	TÚ VECINO AVISAR, ÉL YO LLAMAR
+¿Prefieres fruta o pescado?	TÚ FRUTA PESCADO PREFERIR CUÁL
+¿Prefieres cerveza o fruta?	TÚ CERVEZA FRUTA PREFERIR CUÁL
+¿Prefieres arroz o carne?	TÚ ARROZ CARNE PREFERIR CUÁL
+¿Prefieres queso o té?	TÚ QUESO TÉ PREFERIR CUÁL
+¿Prefieres cerveza o carne?	TÚ CERVEZA CARNE PREFERIR CUÁL
+¿Prefieres carne o agua?	TÚ CARNE AGUA PREFERIR CUÁL
+¿Prefieres queso o arroz?	TÚ QUESO ARROZ PREFERIR CUÁL
+¿Prefieres leche o pan?	TÚ LECHE PAN PREFERIR CUÁL
+¿Prefieres fruta o agua?	TÚ FRUTA AGUA PREFERIR CUÁL
+¿Prefieres pan o café?	TÚ PAN CAFÉ PREFERIR CUÁL
+¿Prefieres té o leche?	TÚ TÉ LECHE PREFERIR CUÁL
+¿Prefieres carne o sopa?	TÚ CARNE SOPA PREFERIR CUÁL
+¿Prefieres fruta o arroz?	TÚ FRUTA ARROZ PREFERIR CUÁL
+¿Prefieres cerveza o café?	TÚ CERVEZA CAFÉ PREFERIR CUÁL
+¿Prefieres cerveza o leche?	TÚ CERVEZA LECHE PREFERIR CUÁL
+¿Prefieres fruta o carne?	TÚ FRUTA CARNE PREFERIR CUÁL
+¿Has comido alguna vez arroz?	TÚ ARROZ PROBAR YA
+¿Has comido alguna vez queso?	TÚ QUESO PROBAR YA
+¿Has comido alguna vez pescado?	TÚ PESCADO PROBAR YA
+¿Has comido alguna vez paella?	TÚ PAELLA PROBAR YA
+¿Has comido alguna vez carne?	TÚ CARNE PROBAR YA
+¿Has comido alguna vez fruta?	TÚ FRUTA PROBAR YA
+¿Has estado alguna vez en Valencia?	TÚ VALENCIA IR YA
+¿Has estado alguna vez en Londres?	TÚ LONDRES IR YA
+¿Has estado alguna vez en Barcelona?	TÚ BARCELONA IR YA
+¿Has estado alguna vez en Madrid?	TÚ MADRID IR YA
+¿Has estado alguna vez en Portugal?	TÚ PORTUGAL IR YA
+¿Has estado alguna vez en Sevilla?	TÚ SEVILLA IR YA
+¿Has estado alguna vez en Francia?	TÚ FRANCIA IR YA
+¿Has estado alguna vez en Italia?	TÚ ITALIA IR YA
+¿Has estado alguna vez en París?	TÚ PARÍS IR YA
+Quizás vaya a la playa	YO PLAYA IR A-LO-MEJOR
+Quizás vaya a Madrid	YO MADRID IR A-LO-MEJOR
+Quizás vaya al parque	YO PARQUE IR A-LO-MEJOR
+Quizás vaya al médico	YO MÉDICO IR A-LO-MEJOR
+Quizás vaya al hospital	YO HOSPITAL IR A-LO-MEJOR
+Quizás vaya al cine	YO CINE IR A-LO-MEJOR
+Quizás vaya al supermercado	YO SUPERMERCADO IR A-LO-MEJOR
+Quizás vaya a la montaña	YO MONTAÑA IR A-LO-MEJOR
+Quizás vaya a Sevilla	YO SEVILLA IR A-LO-MEJOR
+Se me ha olvidado la silla en el restaurante	RESTAURANTE YO SILLA OLVIDAR
+Se me ha olvidado el abrigo en el hospital	HOSPITAL YO ABRIGO OLVIDAR
+Se me ha olvidado el paraguas en el trabajo	TRABAJO YO PARAGUAS OLVIDAR
+Se me ha olvidado la bicicleta en el hospital	HOSPITAL YO BICICLETA OLVIDAR
+Se me ha olvidado el abrigo en el tren	TREN YO ABRIGO OLVIDAR
+Se me ha olvidado el móvil en el restaurante	RESTAURANTE YO MÓVIL OLVIDAR
+Se me ha olvidado la cámara en casa	CASA YO CÁMARA OLVIDAR
+Se me ha olvidado el paraguas en el tren	TREN YO PARAGUAS OLVIDAR
+Se me ha olvidado la cámara en el tren	TREN YO CÁMARA OLVIDAR
+Se me ha olvidado el ordenador en casa	CASA YO ORDENADOR OLVIDAR
+Se me ha olvidado el libro en casa	CASA YO LIBRO OLVIDAR
+Se me ha olvidado el ordenador en el tren	TREN YO ORDENADOR OLVIDAR
+Se me ha olvidado el paraguas en el autobús	AUTOBÚS YO PARAGUAS OLVIDAR
+Se me ha olvidado el ordenador en el hospital	HOSPITAL YO ORDENADOR OLVIDAR
+Se me ha olvidado el libro en el tren	TREN YO LIBRO OLVIDAR
+Se me ha olvidado el paraguas en casa	CASA YO PARAGUAS OLVIDAR
+Me da miedo nadar de noche	NOCHE NADAR, YO MIEDO
+Me da miedo estudiar	ESTUDIAR, YO MIEDO
+Me da miedo conducir	CONDUCIR, YO MIEDO
+Me da miedo viajar	VIAJAR, YO MIEDO
+Me da miedo nadar	NADAR, YO MIEDO
+Me da miedo bailar de noche	NOCHE BAILAR, YO MIEDO
+Me da miedo trabajar	TRABAJAR, YO MIEDO
+Me da miedo descansar	DESCANSAR, YO MIEDO
+Me da miedo viajar de noche	NOCHE VIAJAR, YO MIEDO
+Me da miedo bailar	BAILAR, YO MIEDO
+Me da miedo estudiar de noche	NOCHE ESTUDIAR, YO MIEDO
+Me da miedo cocinar	COCINAR, YO MIEDO
+Me da miedo cocinar de noche	NOCHE COCINAR, YO MIEDO
+Me da miedo descansar de noche	NOCHE DESCANSAR, YO MIEDO
+Me da miedo conducir de noche	NOCHE CONDUCIR, YO MIEDO
+Me da miedo trabajar de noche	NOCHE TRABAJAR, YO MIEDO
+El avión sale a las siete y media	AVIÓN HORA SIETE Y-MEDIA SALIR
+El autobús sale a las ocho	AUTOBÚS HORA OCHO SALIR
+El tren llega a las nueve y media	TREN HORA NUEVE Y-MEDIA LLEGAR
+El tren llega a las seis y media	TREN HORA SEIS Y-MEDIA LLEGAR
+El tren llega a las tres	TREN HORA TRES LLEGAR
+El autobús sale a las siete	AUTOBÚS HORA SIETE SALIR
+El avión sale a las seis	AVIÓN HORA SEIS SALIR
+El avión sale a las ocho	AVIÓN HORA OCHO SALIR
+El avión sale a las siete	AVIÓN HORA SIETE SALIR
+El autobús llega a las nueve	AUTOBÚS HORA NUEVE LLEGAR
+El avión llega a las diez	AVIÓN HORA DIEZ LLEGAR
+El avión llega a las seis y media	AVIÓN HORA SEIS Y-MEDIA LLEGAR
+El avión sale a las diez y media	AVIÓN HORA DIEZ Y-MEDIA SALIR
+El avión llega a las ocho y media	AVIÓN HORA OCHO Y-MEDIA LLEGAR
+El autobús llega a las seis	AUTOBÚS HORA SEIS LLEGAR
+El tren llega a las diez	TREN HORA DIEZ LLEGAR
+Solo he trabajado seis días	YO TRABAJAR DÍA SEIS SOLO
+Solo he dormido siete horas	YO DORMIR HORA SIETE SOLO
+Solo he estudiado dos días	YO ESTUDIAR DÍA DOS SOLO
+Solo he dormido cinco días	YO DORMIR DÍA CINCO SOLO
+Solo he estudiado cuatro días	YO ESTUDIAR DÍA CUATRO SOLO
+Solo he descansado tres horas	YO DESCANSAR HORA TRES SOLO
+Solo he dormido cuatro horas	YO DORMIR HORA CUATRO SOLO
+Solo he estudiado cuatro horas	YO ESTUDIAR HORA CUATRO SOLO
+Solo he descansado tres días	YO DESCANSAR DÍA TRES SOLO
+Solo he descansado cuatro horas	YO DESCANSAR HORA CUATRO SOLO
+Solo he estudiado seis horas	YO ESTUDIAR HORA SEIS SOLO
+Solo he trabajado seis horas	YO TRABAJAR HORA SEIS SOLO
+Solo he estudiado dos horas	YO ESTUDIAR HORA DOS SOLO
+Solo he dormido tres horas	YO DORMIR HORA TRES SOLO
+Solo he trabajado cuatro horas	YO TRABAJAR HORA CUATRO SOLO
+Solo he estudiado cinco horas	YO ESTUDIAR HORA CINCO SOLO
+Se nos ha acabado el café	CAFÉ ACABAR
+Se nos ha acabado la fruta	FRUTA ACABAR
+Se nos ha acabado el té	TÉ ACABAR
+Se nos ha acabado el pan	PAN ACABAR
+Se nos ha acabado el arroz	ARROZ ACABAR
+Se nos ha acabado el pescado	PESCADO ACABAR
+Se nos ha acabado la leche	LECHE ACABAR
+Se nos ha acabado el agua	AGUA ACABAR
+Se nos ha acabado el queso	QUESO ACABAR
+Se nos ha acabado la sopa	SOPA ACABAR
+Se nos ha acabado la carne	CARNE ACABAR
+Se nos ha acabado la cerveza	CERVEZA ACABAR
+No tengo ni trabajo ni perro	YO TRABAJO NO-TENER, PERRO NO-TENER
+No tengo ni coche ni ordenador	YO COCHE NO-TENER, ORDENADOR NO-TENER
+No tengo ni casa ni dinero	YO CASA NO-TENER, DINERO NO-TENER
+No tengo ni trabajo ni dinero	YO TRABAJO NO-TENER, DINERO NO-TENER
+No tengo ni ordenador ni coche	YO ORDENADOR NO-TENER, COCHE NO-TENER
+No tengo ni ordenador ni dinero	YO ORDENADOR NO-TENER, DINERO NO-TENER
+No tengo ni dinero ni casa	YO DINERO NO-TENER, CASA NO-TENER
+No tengo ni gato ni ordenador	YO GATO NO-TENER, ORDENADOR NO-TENER
+No tengo ni perro ni gato	YO PERRO NO-TENER, GATO NO-TENER
+No tengo ni trabajo ni gato	YO TRABAJO NO-TENER, GATO NO-TENER
+No tengo ni gato ni coche	YO GATO NO-TENER, COCHE NO-TENER
+No tengo ni tiempo ni trabajo	YO TIEMPO NO-TENER, TRABAJO NO-TENER
+No tengo ni móvil ni trabajo	YO MÓVIL NO-TENER, TRABAJO NO-TENER
+No tengo ni trabajo ni ordenador	YO TRABAJO NO-TENER, ORDENADOR NO-TENER
+No tengo ni ordenador ni tiempo	YO ORDENADOR NO-TENER, TIEMPO NO-TENER
+No tengo ni móvil ni coche	YO MÓVIL NO-TENER, COCHE NO-TENER
+Mi hijo está a punto de cumplir diez años	HIJO MI CUMPLEAÑOS EDAD DIEZ PRONTO
+Mi hermano está a punto de cumplir cinco años	HERMANO MI CUMPLEAÑOS EDAD CINCO PRONTO
+Mi hermano está a punto de cumplir treinta años	HERMANO MI CUMPLEAÑOS EDAD TREINTA PRONTO
+Mi hija está a punto de cumplir veinte años	HIJO MUJER MI CUMPLEAÑOS EDAD VEINTE PRONTO
+Mi hermana está a punto de cumplir cinco años	HERMANO MUJER MI CUMPLEAÑOS EDAD CINCO PRONTO
+Mi hermana está a punto de cumplir siete años	HERMANO MUJER MI CUMPLEAÑOS EDAD SIETE PRONTO
+Mi hija está a punto de cumplir nueve años	HIJO MUJER MI CUMPLEAÑOS EDAD NUEVE PRONTO
+Mi hermano está a punto de cumplir veinte años	HERMANO MI CUMPLEAÑOS EDAD VEINTE PRONTO
+Mi hermano está a punto de cumplir nueve años	HERMANO MI CUMPLEAÑOS EDAD NUEVE PRONTO
+Mi hijo está a punto de cumplir seis años	HIJO MI CUMPLEAÑOS EDAD SEIS PRONTO
+Mi hermano está a punto de cumplir diez años	HERMANO MI CUMPLEAÑOS EDAD DIEZ PRONTO
+Mi hija está a punto de cumplir diez años	HIJO MUJER MI CUMPLEAÑOS EDAD DIEZ PRONTO
+Mi hermana está a punto de cumplir nueve años	HERMANO MUJER MI CUMPLEAÑOS EDAD NUEVE PRONTO
+Mi hermana está a punto de cumplir ocho años	HERMANO MUJER MI CUMPLEAÑOS EDAD OCHO PRONTO
+Mi hija está a punto de cumplir seis años	HIJO MUJER MI CUMPLEAÑOS EDAD SEIS PRONTO
+Mi hijo está a punto de cumplir ocho años	HIJO MI CUMPLEAÑOS EDAD OCHO PRONTO
+Me gustaría vivir cerca del mar	YO MAR CERCA VIVIR APETECER
+Me gustaría ser médico	YO SER MÉDICO APETECER
+Me gustaría descansar	YO DESCANSAR APETECER
+Me gustaría aprender italiano	YO ITALIA APRENDER APETECER
+Me gustaría viajar a Portugal	YO PORTUGAL VIAJAR APETECER
+Me gustaría vivir en Madrid	YO MADRID VIVIR APETECER
+Me gustaría viajar a París	YO PARÍS VIAJAR APETECER
+Me gustaría aprender lengua de signos	YO LENGUA-DE-SIGNOS APRENDER APETECER
+Me gustaría vivir en Italia	YO ITALIA VIVIR APETECER
+Me gustaría vivir cerca del parque	YO PARQUE CERCA VIVIR APETECER
+Me gustaría cenar pescado	YO PESCADO CENAR APETECER
+Me gustaría comprar una casa	YO CASA COMPRAR APETECER
+Cuanto más como, más gano	YO COMER MÁS, GANAR MÁS
+Cuanto más aprendo, más gano	YO APRENDER MÁS, GANAR MÁS
+Cuanto más duermo, más aprendo	YO DORMIR MÁS, APRENDER MÁS
+Cuanto más gano, más leo	YO GANAR MÁS, LEER MÁS
+Cuanto más como, más estudio	YO COMER MÁS, ESTUDIAR MÁS
+Cuanto más aprendo, más estudio	YO APRENDER MÁS, ESTUDIAR MÁS
+Cuanto más gano, más duermo	YO GANAR MÁS, DORMIR MÁS
+Cuanto más trabajo, más gano	YO TRABAJAR MÁS, GANAR MÁS
+Cuanto más como, más leo	YO COMER MÁS, LEER MÁS
+Cuanto más como, más aprendo	YO COMER MÁS, APRENDER MÁS
+Cuanto más aprendo, más leo	YO APRENDER MÁS, LEER MÁS
+Cuanto más estudio, más gano	YO ESTUDIAR MÁS, GANAR MÁS
+Cuanto más estudio, más leo	YO ESTUDIAR MÁS, LEER MÁS
+Cuanto más leo, más como	YO LEER MÁS, COMER MÁS
+Cuanto más estudio, más como	YO ESTUDIAR MÁS, COMER MÁS
+Cuanto más aprendo, más como	YO APRENDER MÁS, COMER MÁS
+Este té está demasiado frío	TÉ ESTE FRÍO MUCHO
+Esta sopa está demasiado caliente	SOPA ESTE CALIENTE MUCHO
+Este café está demasiado caliente	CAFÉ ESTE CALIENTE MUCHO
+Esta leche está demasiado caliente	LECHE ESTE CALIENTE MUCHO
+Este té está demasiado caliente	TÉ ESTE CALIENTE MUCHO
+Este agua está demasiado fría	AGUA ESTE FRÍO MUCHO
+Esta sopa está demasiado fría	SOPA ESTE FRÍO MUCHO
+Este hotel es demasiado caro	HOTEL ESTE CARO MUCHO
+Este abrigo es demasiado grande	ABRIGO ESTE GRANDE MUCHO
+Este coche es demasiado caro	COCHE ESTE CARO MUCHO
+Esta casa es demasiado pequeña	CASA ESTE PEQUEÑO MUCHO
+Esta casa es demasiado cara	CASA ESTE CARA MUCHO
+Este coche es demasiado pequeño	COCHE ESTE PEQUEÑO MUCHO
+Antes fumaba, pero ya no	ANTES YO FUMAR, AHORA NO
+Antes trabajaba, pero ya no	ANTES YO TRABAJAR, AHORA NO
+Antes conducía, pero ya no	ANTES YO CONDUCIR, AHORA NO
+Antes cocinaba, pero ya no	ANTES YO COCINAR, AHORA NO
+Antes estudiaba, pero ya no	ANTES YO ESTUDIAR, AHORA NO
+Antes bailaba, pero ya no	ANTES YO BAILAR, AHORA NO
+Antes bebía, pero ya no	ANTES YO BEBER, AHORA NO
+Antes nadaba, pero ya no	ANTES YO NADAR, AHORA NO
+Tengo dos vecinos, uno alto y otro bajo	YO VECINO DOS, UNO ALTO, UNO BAJO
+Tengo dos vecinos, uno sordo y otro oyente	YO VECINO DOS, UNO SORDO, UNO OYENTE
+Tengo dos vecinos, uno grande y otro bajo	YO VECINO DOS, UNO GRANDE, UNO BAJO
+Tengo dos hijos, uno sordo y otro oyente	YO HIJO DOS, UNO SORDO, UNO OYENTE
+Tengo dos hermanos, uno sordo y otro pequeño	YO HERMANO DOS, UNO SORDO, UNO PEQUEÑO
+Tengo dos hermanos, uno sordo y otro oyente	YO HERMANO DOS, UNO SORDO, UNO OYENTE
+Tengo dos hijos, uno alto y otro pequeño	YO HIJO DOS, UNO ALTO, UNO PEQUEÑO
+Tengo dos amigos, uno sordo y otro bajo	YO AMIGOS DOS, UNO SORDO, UNO BAJO
+Tengo dos hijos, uno sordo y otro pequeño	YO HIJO DOS, UNO SORDO, UNO PEQUEÑO
+Tengo dos vecinos, uno sordo y otro bajo	YO VECINO DOS, UNO SORDO, UNO BAJO
+Tengo dos amigos, uno sordo y otro pequeño	YO AMIGOS DOS, UNO SORDO, UNO PEQUEÑO
+Tengo dos amigos, uno alto y otro oyente	YO AMIGOS DOS, UNO ALTO, UNO OYENTE
+Tengo dos hijos, uno grande y otro oyente	YO HIJO DOS, UNO GRANDE, UNO OYENTE
+Tengo dos hermanos, uno alto y otro bajo	YO HERMANO DOS, UNO ALTO, UNO BAJO
+Tengo dos vecinos, uno alto y otro pequeño	YO VECINO DOS, UNO ALTO, UNO PEQUEÑO
+Tengo dos hijos, uno grande y otro bajo	YO HIJO DOS, UNO GRANDE, UNO BAJO
+No hace falta que esperes	TÚ ESPERAR NO-NECESITAR
+No hace falta que conduzcas	TÚ CONDUCIR NO-NECESITAR
+No hace falta que cocines	TÚ COCINAR NO-NECESITAR
+No hace falta que trabajes	TÚ TRABAJAR NO-NECESITAR
+No hace falta que llames	TÚ LLAMAR NO-NECESITAR
+No hace falta que vengas	TÚ VENIR NO-NECESITAR
+No hace falta que pagues	TÚ PAGAR NO-NECESITAR
+No hace falta que estudies	TÚ ESTUDIAR NO-NECESITAR
+Es la primera vez que voy a Madrid	PRIMERO VEZ YO MADRID IR
+Es la primera vez que voy a Londres	PRIMERO VEZ YO LONDRES IR
+Es la primera vez que viajo a Italia	PRIMERO VEZ YO ITALIA VIAJAR
+Es la primera vez que vengo aquí	PRIMERO VEZ YO AQUÍ VENIR
+Es la primera vez que como paella	PRIMERO VEZ YO PAELLA COMER
+Es la primera vez que conduzco	PRIMERO VEZ YO CONDUCIR
+Es la primera vez que bebo cerveza	PRIMERO VEZ YO CERVEZA BEBER
+Es la primera vez que cocino pescado	PRIMERO VEZ YO PESCADO COCINAR
+No voy a la playa porque no tengo dinero	YO PLAYA IR NO, POR-QUÉ, DINERO NO-TENER
+Estoy contento porque tengo hambre	YO CONTENTO, POR-QUÉ, HAMBRE
+Estoy nervioso porque llueve	YO NERVIOSO, POR-QUÉ, LLOVER
+Estudio lengua de signos porque tengo hambre	YO LENGUA-DE-SIGNOS ESTUDIAR, POR-QUÉ, HAMBRE
+No como porque mi novio es sordo	YO COMER NO, POR-QUÉ, MI NOVIO SORDO
+Me voy a casa porque tengo hambre	YO CASA IR, POR-QUÉ, HAMBRE
+No trabajo porque tengo frío	YO TRABAJAR NO, POR-QUÉ, FRÍO
+Voy al médico porque tengo fiebre	YO MÉDICO IR, POR-QUÉ, FIEBRE TENER
+Voy al médico porque mañana trabajo	YO MÉDICO IR, POR-QUÉ, MAÑANA TRABAJAR
+Estoy nervioso porque no tengo dinero	YO NERVIOSO, POR-QUÉ, DINERO NO-TENER
+Me voy a casa porque tengo frío	YO CASA IR, POR-QUÉ, FRÍO
+No trabajo porque tengo fiebre	YO TRABAJAR NO, POR-QUÉ, FIEBRE TENER
+Quiero dormir porque mañana trabajo	YO DORMIR QUERER, POR-QUÉ, MAÑANA TRABAJAR
+Estoy triste porque tengo hambre	YO TRISTE, POR-QUÉ, HAMBRE
+Estoy contento porque llueve	YO CONTENTO, POR-QUÉ, LLOVER
+Voy al médico porque no tengo dinero	YO MÉDICO IR, POR-QUÉ, DINERO NO-TENER
+Estoy triste porque mañana trabajo	YO TRISTE, POR-QUÉ, MAÑANA TRABAJAR
+No trabajo porque mi novio es sordo	YO TRABAJAR NO, POR-QUÉ, MI NOVIO SORDO
+Voy al médico porque estoy cansado	YO MÉDICO IR, POR-QUÉ, CANSADO
+Estoy nervioso porque tengo frío	YO NERVIOSO, POR-QUÉ, FRÍO
+No como porque tengo hambre	YO COMER NO, POR-QUÉ, HAMBRE
+Voy al médico porque mi novio es sordo	YO MÉDICO IR, POR-QUÉ, MI NOVIO SORDO
+Estoy triste porque no tengo dinero	YO TRISTE, POR-QUÉ, DINERO NO-TENER
+Estoy nervioso porque tengo fiebre	YO NERVIOSO, POR-QUÉ, FIEBRE TENER
+No trabajo porque mi hijo está enfermo	YO TRABAJAR NO, POR-QUÉ, MI HIJO ENFERMO
+Estoy contento porque tengo frío	YO CONTENTO, POR-QUÉ, FRÍO
+No voy a la playa porque mañana trabajo	YO PLAYA IR NO, POR-QUÉ, MAÑANA TRABAJAR
+Me voy a casa porque mi hijo está enfermo	YO CASA IR, POR-QUÉ, MI HIJO ENFERMO
+Estudio lengua de signos porque mi hijo está enfermo	YO LENGUA-DE-SIGNOS ESTUDIAR, POR-QUÉ, MI HIJO ENFERMO
+Estoy nervioso porque mi hijo está enfermo	YO NERVIOSO, POR-QUÉ, MI HIJO ENFERMO
+Estoy nervioso porque tengo hambre	YO NERVIOSO, POR-QUÉ, HAMBRE
+Estoy triste porque estoy enfermo	YO TRISTE, POR-QUÉ, ENFERMO
+Mi amiga está contenta porque tiene hambre	MI AMIGO MUJER CONTENTO, POR-QUÉ, HAMBRE
+Mi jefe está cansado porque no tiene trabajo	MI JEFE CANSADO, POR-QUÉ, TRABAJO NO-TENER
+Mi amiga está nerviosa porque no tiene trabajo	MI AMIGO MUJER NERVIOSO, POR-QUÉ, TRABAJO NO-TENER
+Mi hija está nerviosa porque su hijo está enfermo	MI HIJO MUJER NERVIOSO, POR-QUÉ, SU HIJO ENFERMO
+Mi jefe está triste porque tiene hambre	MI JEFE TRISTE, POR-QUÉ, HAMBRE
+Mi abuela está nerviosa porque no tiene trabajo	MI ABUELO MUJER NERVIOSO, POR-QUÉ, TRABAJO NO-TENER
+Mi hermana está cansada porque mañana trabaja	MI HERMANO MUJER CANSADO, POR-QUÉ, MAÑANA TRABAJAR
+Mi profesor está nervioso porque su hijo está enfermo	MI PROFESOR NERVIOSO, POR-QUÉ, SU HIJO ENFERMO
+Mi amigo está contento porque su perro murió	MI AMIGO CONTENTO, POR-QUÉ, SU PERRO MORIR
+Mi vecino está contento porque tiene hambre	MI VECINO CONTENTO, POR-QUÉ, HAMBRE
+Mi hijo está contento porque tiene fiebre	MI HIJO CONTENTO, POR-QUÉ, FIEBRE TENER
+Mi vecino está triste porque su perro murió	MI VECINO TRISTE, POR-QUÉ, SU PERRO MORIR
+Mi jefe está contento porque tiene hambre	MI JEFE CONTENTO, POR-QUÉ, HAMBRE
+Mi hija está triste porque mañana trabaja	MI HIJO MUJER TRISTE, POR-QUÉ, MAÑANA TRABAJAR
+Mi abuela está contenta porque tiene fiebre	MI ABUELO MUJER CONTENTO, POR-QUÉ, FIEBRE TENER
+Mi hermana está triste porque su hijo está enfermo	MI HERMANO MUJER TRISTE, POR-QUÉ, SU HIJO ENFERMO
+Me han dicho que tu hijo está enfermo	TU HIJO ENFERMO, YO SABER YA
+Me han dicho que tu madre está enferma	TU MADRE ENFERMO, YO SABER YA
+Me han dicho que tu hermana está triste	TU HERMANO MUJER TRISTE, YO SABER YA
+Me han dicho que estás triste	TÚ TRISTE, YO SABER YA
+Me han dicho que trabajas en el hospital	TÚ HOSPITAL TRABAJAR, YO SABER YA
+Me han dicho que estás enfermo	TÚ ENFERMO, YO SABER YA
+Me han dicho que vives en Madrid	TÚ MADRID VIVIR, YO SABER YA
+Me han dicho que vives en Sevilla	TÚ SEVILLA VIVIR, YO SABER YA
+Me han dicho que tu hermano está enfermo	TU HERMANO ENFERMO, YO SABER YA
+Me han dicho que tu padre está nervioso	TU PADRE NERVIOSO, YO SABER YA
+Me he equivocado de día	DÍA YO EQUIVOCAR
+Me he equivocado de hora	HORA YO EQUIVOCAR
+Me he equivocado de tren	YO TREN EQUIVOCAR
+Me he equivocado de casa	YO CASA EQUIVOCAR
+Me he equivocado de número	YO NÚMERO EQUIVOCAR
+Me he equivocado de autobús	YO AUTOBÚS EQUIVOCAR
+¿Cuánto tiempo llevas en el hospital?	TÚ HOSPITAL VIVIR CUÁNTO-TIEMPO
+¿Cuánto tiempo llevas en Italia?	TÚ ITALIA VIVIR CUÁNTO-TIEMPO
+¿Cuánto tiempo llevas en España?	TÚ ESPAÑA VIVIR CUÁNTO-TIEMPO
+¿Cuánto tiempo llevas en París?	TÚ PARÍS VIVIR CUÁNTO-TIEMPO
+¿Cuánto tiempo llevas en Valencia?	TÚ VALENCIA VIVIR CUÁNTO-TIEMPO
+¿Cuánto tiempo llevas en Madrid?	TÚ MADRID VIVIR CUÁNTO-TIEMPO
+¿Cuánto tiempo llevas en Barcelona?	TÚ BARCELONA VIVIR CUÁNTO-TIEMPO
+¿Cuánto tiempo llevas en Sevilla?	TÚ SEVILLA VIVIR CUÁNTO-TIEMPO
+¿Cuánto tiempo llevas en Francia?	TÚ FRANCIA VIVIR CUÁNTO-TIEMPO
+¿Cuánto tiempo llevas en Portugal?	TÚ PORTUGAL VIVIR CUÁNTO-TIEMPO
+¿Cuánto tiempo llevas en Londres?	TÚ LONDRES VIVIR CUÁNTO-TIEMPO
+¿Cuánto tiempo llevas estudiando medicina?	TÚ MEDICINA ESTUDIAR CUÁNTO-TIEMPO
+¿Cuánto tiempo llevas estudiando italiano?	TÚ ITALIA ESTUDIAR CUÁNTO-TIEMPO
+¿Cuánto tiempo llevas aprendiendo a cocinar?	TÚ COCINAR APRENDER CUÁNTO-TIEMPO
+¿Cuánto tiempo llevas trabajando en el banco?	TÚ BANCO TRABAJAR CUÁNTO-TIEMPO
+¿Cuánto tiempo llevas buscando trabajo?	TÚ TRABAJO BUSCAR CUÁNTO-TIEMPO
+¿Cuánto tiempo llevas viviendo en Barcelona?	TÚ BARCELONA VIVIR CUÁNTO-TIEMPO
+¿Cuánto tiempo llevas aprendiendo lengua de signos?	TÚ LENGUA-DE-SIGNOS APRENDER CUÁNTO-TIEMPO
+¿Cuánto tiempo llevas viviendo en Madrid?	TÚ MADRID VIVIR CUÁNTO-TIEMPO
+¿Cuánto tiempo llevas trabajando en el hospital?	TÚ HOSPITAL TRABAJAR CUÁNTO-TIEMPO
+La cámara es de mi padre	CÁMARA MI PADRE SUYO
+La cámara es de mi novio	CÁMARA MI NOVIO SUYO
+El paraguas es de mi hermana	PARAGUAS MI HERMANO MUJER SUYO
+El abrigo es de mi profesor	ABRIGO MI PROFESOR SUYO
+El ordenador es de mi madre	ORDENADOR MI MADRE SUYO
+El móvil es de mi abuela	MÓVIL MI ABUELO MUJER SUYO
+La bicicleta es de mi hermana	BICICLETA MI HERMANO MUJER SUYO
+El ordenador es de mi amiga	ORDENADOR MI AMIGO MUJER SUYO
+La silla es de mi madre	SILLA MI MADRE SUYO
+La casa es de mi padre	CASA MI PADRE SUYO
+El coche es de mi hijo	COCHE MI HIJO SUYO
+El ordenador es de mi novio	ORDENADOR MI NOVIO SUYO
+La bicicleta es de mi vecino	BICICLETA MI VECINO SUYO
+El libro es de mi hijo	LIBRO MI HIJO SUYO
+La casa es de mi abuela	CASA MI ABUELO MUJER SUYO
+El libro es de mi amiga	LIBRO MI AMIGO MUJER SUYO
+Estudio de lunes a jueves	LUNES JUEVES YO ESTUDIAR
+Estudio de martes a sábado	MARTES SÁBADO YO ESTUDIAR
+Trabajo de martes a sábado	MARTES SÁBADO YO TRABAJAR
+Estudio de miércoles a domingo	MIÉRCOLES DOMINGO YO ESTUDIAR
+Trabajo de lunes a jueves	LUNES JUEVES YO TRABAJAR
+Estudio de lunes a viernes	LUNES VIERNES YO ESTUDIAR
+Trabajo de lunes a viernes	LUNES VIERNES YO TRABAJAR
+Trabajo de miércoles a domingo	MIÉRCOLES DOMINGO YO TRABAJAR

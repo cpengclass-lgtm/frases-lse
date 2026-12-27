@@ -218,7 +218,9 @@ function conj(inf){
   FUT.forEach((e,i)=>add(inf+e,inf,i));COND.forEach((e,i)=>add(inf+e,inf,i===0||i===2?-1:i));
   add(st+E.ger,inf,-2);['','a','os','as'].forEach(s=>add(st+E.part.slice(0,-1)+(s?s:'o'),inf,-2));
   // spelling changes, pretérito yo
-  if(t==='ar'){if(st.endsWith('c'))add(st.slice(0,-1)+'qué',inf,0);if(st.endsWith('g'))add(st+'ué',inf,0);if(st.endsWith('z'))add(st.slice(0,-1)+'cé',inf,0)}
+  if(t==='ar'){if(st.endsWith('c'))add(st.slice(0,-1)+'qué',inf,0);if(st.endsWith('g'))add(st+'ué',inf,0);if(st.endsWith('z'))add(st.slice(0,-1)+'cé',inf,0);
+    const sj=/c$/.test(st2)?st2.slice(0,-1)+'qu':/g$/.test(st2)?st2+'u':/z$/.test(st2)?st2.slice(0,-1)+'c':null; // subjuntivo: pagues, busques, empieces
+    if(sj)[['e',-1],['es',1],['en',5]].forEach(([e,i])=>add(sj+e,inf,i))}
   add(inf,inf,-2);
 }
 let HEAD=null;const PHR=new Map();
@@ -235,6 +237,7 @@ function init(IDX){IDXREF=IDX;
   for(const v of verbs)if(!['ir','ser','haber','estar'].includes(v))conj(v.replace('ír','ir'));
   for(const [v,fs] of Object.entries(IRR))for(const f of fs.split(' '))if(f)force(f,v==='morir2'?'morir':v,f in PERS_IRR?PERS_IRR[f]:-1);
   for(const v of ['vender','soler']){const keep=new Map(FORMS);FORMS.clear();conj(v);const mine=[...FORMS];FORMS.clear();for(const [k,o] of keep)FORMS.set(k,o);for(const [k,o] of mine)FORMS.set(k,o)}
+  for(const v of ['conducir','traducir','producir'])['zca','zcas','zcamos','zcan'].forEach((e,i)=>force(v.slice(0,-3)+e,v,[-1,1,3,5][i]));
   force('sigo','seguir',0);force('sigues','seguir',1);force('sigue','seguir',2);force('siguen','seguir',5);
   for(const [k,v] of FORMS){const n=nrm(k);if(n!==k&&!FORMS.has(n)&&!NF.has(n))NF.set(n,v)}
   // fixed expressions from DILSE: «buenos días», «¿qué tal?», «de nada»…
@@ -525,6 +528,7 @@ function clean(es,IDX){
 }
 // Sentence patterns voted by Cal (2026-12-27) from A/B/C photo options. Each one builds the sentence from pieces
 // that go through translate() again; anything that doesn't match exactly falls through to the general rules.
+const PERSON=new Set([...FEMP,'padre','madre','mujer','marido','hombre','persona']);
 function voted(raw,IDX){
   const s=raw.replace(/[¿?¡!.]/g,' ').replace(/\s+/g,' ').trim(),l=s.toLowerCase();
   const T=x=>translate(x,IDX,[]).signos,S=(glosa,id,nota)=>({glosa,id,nota:nota||''}),YA=S('YA',2852,'ya pasó');
@@ -572,10 +576,67 @@ function voted(raw,IDX){
   // (cuando A,) X ya estaba durmiendo = A, X DORMIR YA
   if((m=s.match(/^(?:(cuando [^,]+), )?([^,]*?)\s*\bya (?:estaba|estabas|estaban) (\S+(?:ando|iendo|yendo))$/i))&&(!m[2]||isNP(m[2])))
     return [...(m[1]?T(m[1]):[]),...(m[2]?T(m[2]):[]),...T(m[3]),YA];
+  // ---- second vote (2026-12-27) ----
+  // A porque B = A, POR-QUÉ, B (the cause goes last, after a rhetorical «why?»)
+  if(!/\?/.test(raw)&&(m=s.match(/^([^,]+),? porque ([^,]+)$/i))){
+    const PR=/^(YO|TÚ|ÉL|NOSOTROS|VOSOTROS|ELLOS|USTED)$/,a=T(m[1]),b=T(m[2].replace(/^estaba /i,'está ')),k=b.findIndex(x=>PR.test(x.glosa)),f=a.find(x=>PR.test(x.glosa));
+    if(k>=0&&f&&f.glosa===b[k].glosa)b.splice(k,1);
+    return [...a,S('POR-QUÉ',3676,'cejas arriba; pregunta retórica'),...b]}
+  // se me ha olvidado X en Y = Y YO X OLVIDAR
+  if((m=s.match(/^se (me|te|nos) (?:ha|han) olvidado (.+?)(?: en (.+))?$/i))&&isNP(m[2]))
+    return [...(m[3]?N(m[3]):[]),...T({me:'yo',te:'tú',nos:'nosotros'}[m[1].toLowerCase()]),...NP(m[2]),S('OLVIDAR',2465)];
+  // me da miedo + verb = verb, YO MIEDO
+  if((m=s.match(/^(me|te|nos) da(?:ba)? miedo (\p{L}+(?:ar|er|ir))\b(.*)$/iu)))
+    return [...T(m[2]+m[3]),...T({me:'yo',te:'tú',nos:'nosotros'}[m[1].toLowerCase()]),S('MIEDO',9056)];
+  if((m=s.match(/^(me|te|nos) da(?:n)? miedo (.+)$/i))&&isNP(m[2]))return [...NP(m[2]),...T({me:'yo',te:'tú',nos:'nosotros'}[m[1].toLowerCase()]),S('MIEDO',9056)];
+  // solo he dormido cuatro horas = YO DORMIR HORA CUATRO SOLO
+  if((m=s.match(/^solo ((?:he|has|ha|hemos|habéis|han) \S+) (\S+) (horas?|minutos?|días?|semanas?|meses|mes|años?)$/i))&&(NUM.has(m[2].toLowerCase())||NUMJ.test(m[2]))){
+    const u=m[3].toLowerCase();return [...T(m[1]),sign(u==='meses'?'mes':u.replace(/s$/,'')),.../^una?$/i.test(m[2])?[sign('uno')]:T(m[2]),S('SOLO',9885)]}
+  // te ayudo si me ayudas = TÚ AYUDAR, YO AYUDAR
+  if(/^(te ayudo si me ayudas|si me ayudas,? te ayudo)$/.test(l))return [sign('tú'),S('AYUDAR',9072,'hacia mí'),sign('yo'),S('AYUDAR',9072,'hacia ti')];
+  // no tengo ni X ni Y = X NO-TENER, Y NO-TENER
+  if((m=s.match(/^(?:(.+) )?no (tengo|tienes|tiene|tenemos|tenéis|tienen) ni (.+) ni (.+)$/i))&&(!m[1]||isNP(m[1])||SUBJ[m[1].toLowerCase()])){
+    const p=m[1]||{tengo:'yo',tienes:'tú',tenemos:'nosotros','tenéis':'vosotros'}[m[2].toLowerCase()]||'',no=()=>S('NO-TENER',8644);
+    return [...(p?T(p):[]),...N(m[3]),no(),...N(m[4]),no()]}
+  // mi hija está a punto de cumplir diez años = HIJO MUJER MI CUMPLEAÑOS EDAD DIEZ PRONTO (Cal's own words)
+  if((m=s.match(/^(mi|tu|su) (\S+) (?:está|estás) a punto de cumplir (\S+) años$/i)))
+    return [...T('el '+m[2]).filter(x=>x.glosa!=='EL'),...T(m[1]+' '+m[2]).filter(x=>/^(MI|TU|SU)$/.test(x.glosa)),S('CUMPLEAÑOS',949),S('EDAD',12834),...T(m[3]),S('PRONTO',3418)];
+  // me gustaría + verb = … APETECER
+  if((m=s.match(/^(me|te|nos) gustaría (\p{L}+(?:ar|er|ir|ír)) ?(.*)$/iu))){
+    const near=m[3].match(/^cerca (?:del?|de) (.+)$/i),p=T({me:'yo',te:'tú',nos:'nosotros'}[m[1].toLowerCase()]);
+    return [...p,...(near?[...N(near[1].replace(/^(la|el|los|las) /i,'')),S('CERCA',11593),...T(m[2])]:T(m[2]+' '+m[3])),S('APETECER',238,/\?/.test(raw)?'cejas arriba':'')]}
+  // cuanto más A, más B = A MÁS, B MÁS
+  if((m=s.match(/^cuanto más ([^\s,]+),? más ([^\s,]+)$/i))&&FORMS.get(m[1].toLowerCase())&&FORMS.get(m[2].toLowerCase())){
+    const a=T(m[1]),b=T(m[2]),k=b.findIndex(x=>x.glosa===a[0].glosa);if(k===0&&b.length>1)b.shift();
+    return [...a,S('MÁS',2151),...b,S('MÁS',2151)]}
+  // X está demasiado + adjective = X + adjective + MUCHO
+  if((m=s.match(/^(.+) (?:es|son|está|están) demasiado (\S+)$/i))&&isNP(m[1]))return [...NP(m[1]),...N(m[2]).slice(0,1),S('MUCHO',11643)];
+  // antes fumaba, pero ya no = ANTES YO FUMAR, AHORA NO
+  if((m=s.match(/^antes ([^,]+),? pero (?:ahora )?ya no$/i))){
+    const a=T(m[1]);if(!a.some(x=>/^(YO|TÚ|ÉL|NOSOTROS|VOSOTROS|ELLOS)$/.test(x.glosa))&&/^\S+(aba|ía)( |$)/i.test(m[1]))a.unshift(sign('yo'));
+    return [S('ANTES',207),...a,sign('ahora'),S('NO',2400)]}
+  // tengo dos hermanos, uno A y otro B = YO HERMANO DOS, UNO A, UNO B
+  if((m=s.match(/^(tengo|tienes|tenemos) dos ([^\s,]+),? un[oa] (\S+) y (?:el |la )?otr[oa] (\S+)$/i)))
+    return [...T({tengo:'yo',tienes:'tú',tenemos:'nosotros'}[m[1].toLowerCase()]),sign(nounLemma(m[2].toLowerCase())||m[2]),sign('dos'),sign('uno'),...T('es '+m[3]),sign('uno'),...T('es '+m[4])];
+  // no hace falta que vengas = TÚ VENIR NO-NECESITAR
+  if((m=s.match(/^no hace falta (?:que )?(.+)$/i))&&FORMS.get(m[1].split(' ')[0].toLowerCase()))return [...T((/^\S*[^o]s( |$)/i.test(m[1])&&!/^\S+mos( |$)/i.test(m[1])?'tú ':'')+m[1]),S('NO-NECESITAR',7958)];
+  // es la primera vez que vengo = PRIMERA-VEZ YO VENIR
+  if((m=s.match(/^(?:es|era) la primera vez que (.+)$/i)))return [S('PRIMERO',5784),{glosa:'VEZ',id:null,nota:'sin signo propio en el DILSE'},...T(m[1])];
+  // me han dicho que A = A, YO SABER YA
+  if((m=s.match(/^me han dicho que ([^,]+)$/i)))return [...T(m[1]),sign('yo'),S('SABER',3001),YA];
+  // ¿cuánto tiempo tardas en llegar? = … CUÁNTO-TIEMPO
+  if((m=s.match(/^cu[aá]nto tiempo (?!llev)(\S+)( .+)?$/i))&&FORMS.get(m[1].toLowerCase()))return [...T(m[1]+(m[2]||'')),S('CUÁNTO-TIEMPO',5898,'cejas fruncidas')];
+  // ¿cuánto tiempo llevas (viviendo) en X? = TÚ X VIVIR CUÁNTO-TIEMPO
+  if((m=s.match(/^cu[aá]nto tiempo (llevas|lleva|lleváis|llevan) (.+)$/i))){
+    const p={llevas:'tú','lleváis':'vosotros'}[m[1].toLowerCase()]||'';
+    return [...(p?T(p):[]),...T(/^en /i.test(m[2])?m[2].replace(/^en /i,'viviendo en '):m[2]),S('CUÁNTO-TIEMPO',5898,'cejas fruncidas')]}
+  // X es de mi vecino = X MI VECINO SUYO
+  if((m=s.match(/^(.+) (?:es|son) (?:de ((?:mi|mis|tu|tus|su|sus|la|los|las) .+)|del (.+))$/i))&&isNP(m[1])&&(()=>{const w=(m[2]||m[3]).toLowerCase().split(' ');return w.length<=2&&PERSON.has(nounLemma(w[w.length-1]))})())
+    return [...NP(m[1]),...T(m[2]||'el '+m[3]),S('SUYO',8627)];
   // … a las siete = … HORA SIETE + verb
-  if((m=s.match(/^([^,]+) a las? ([^\s,]+)$/i))&&(NUM.has(m[2].toLowerCase())||NUMJ.test(m[2]))){
+  if((m=s.match(/^([^,]+) a las? ([^\s,]+)( y media)?$/i))&&(NUM.has(m[2].toLowerCase())||NUMJ.test(m[2]))){
     const a=T(m[1]),z=a[a.length-1],h=T(m[2]);
-    if(z&&/(AR|ER|IR|ÍR)$/.test(z.glosa)&&!/^(PODER|QUERER|DEBER|NECESITAR|SOLER|SEGUIR|DEJAR|PREFERIR)$/.test(z.glosa))return [...a.slice(0,-1),sign('hora'),...h,z]}
+    if(z&&/(AR|ER|IR|ÍR)$/.test(z.glosa)&&!/^(PODER|QUERER|DEBER|NECESITAR|SOLER|SEGUIR|DEJAR|PREFERIR)$/.test(z.glosa))return [...a.slice(0,-1),sign('hora'),...h,...(m[3]?[S('Y-MEDIA',7869)]:[]),z]}
   // X persigue a Y = X PERSEGUIR Y
   if((m=s.match(/^(.+?) (?:persigue|persiguen|perseguía|perseguían|persiguió|persiguieron|está persiguiendo|están persiguiendo) (?:al|a) (.+)$/i))&&isNP(m[1]))
     return [...NP(m[1]),S('PERSEGUIR',2697),...NP(m[2])];

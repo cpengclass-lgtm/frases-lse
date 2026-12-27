@@ -53,10 +53,10 @@ Cuando termines, avísame	TÚ TERMINAR, TÚ YO AVISAR
 Si estudias, apruebas	SI TÚ ESTUDIAR, TÚ APROBAR
 Si no sabes, pregunta	SI TÚ NO-SABER, TÚ PREGUNTAR
 Si necesitas ayuda, llámame	SI TÚ AYUDAR NECESITAR, TÚ YO LLAMAR
-No fui al trabajo porque estaba enfermo	YO ENFERMO, YO TRABAJO IR NO
-Ayer no fui al trabajo porque estaba muy cansado	AYER YO CANSADO MUCHO, YO TRABAJO IR NO
-Estoy contento porque mañana es sábado	MAÑANA SÁBADO, YO CONTENTO
-Me voy a casa porque es tarde	TARDE, YO CASA IR
+No fui al trabajo porque estaba enfermo	YO TRABAJO IR NO, POR-QUÉ, ENFERMO
+Ayer no fui al trabajo porque estaba muy cansado	AYER YO TRABAJO IR NO, POR-QUÉ, CANSADO MUCHO
+Estoy contento porque mañana es sábado	YO CONTENTO, POR-QUÉ, MAÑANA SÁBADO
+Me voy a casa porque es tarde	YO CASA IR, POR-QUÉ, TARDE
 Quiero ir, pero no puedo	YO IR QUERER, PERO NO-PODER
 Llueve, pero salgo	LLOVER, PERO YO SALIR
 Mi hermano es alto y mi hermana es baja	MI HERMANO ALTO, MI HERMANO MUJER BAJO
