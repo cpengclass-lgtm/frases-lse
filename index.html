@@ -234,7 +234,7 @@ function init(IDX){IDXREF=IDX;
   ['echar','llevar','lavar','cepillar','soler','acordar','madrugar'].forEach(v=>verbs.add(v));
   for(const v of verbs)if(!['ir','ser','haber','estar'].includes(v))conj(v.replace('ír','ir'));
   for(const [v,fs] of Object.entries(IRR))for(const f of fs.split(' '))if(f)force(f,v==='morir2'?'morir':v,f in PERS_IRR?PERS_IRR[f]:-1);
-  for(const v of ['vender','soler']){const keep=new Map(FORMS);FORMS.clear();conj(v);const mine=[...FORMS];FORMS.clear();for(const [k,o] of keep)FORMS.set(k,o);for(const [k,o] of mine)FORMS.set(k,o)}
+  for(const v of ['vender','soler','creer']){const keep=new Map(FORMS);FORMS.clear();conj(v);const mine=[...FORMS];FORMS.clear();for(const [k,o] of keep)FORMS.set(k,o);for(const [k,o] of mine)FORMS.set(k,o)}
   force('sigo','seguir',0);force('sigues','seguir',1);force('sigue','seguir',2);force('siguen','seguir',5);
   for(const [k,v] of FORMS){const n=nrm(k);if(n!==k&&!FORMS.has(n)&&!NF.has(n))NF.set(n,v)}
   // fixed expressions from DILSE: «buenos días», «¿qué tal?», «de nada»…
@@ -290,6 +290,10 @@ const KEEPP={con:'con',sin:'sin',para:'para'};
 const POSS={mi:'mi',mis:'mi',tu:'tu',tus:'tu',su:'SU',sus:'SU',nuestro:'NUESTRO',nuestra:'NUESTRO',nuestros:'NUESTRO',nuestras:'NUESTRO',vuestro:'VUESTRO',vuestra:'VUESTRO'};
 const SUBJ={yo:'yo','tú':'tú',tu:null,'él':'él',ella:'él',nosotros:'NOSOTROS',nosotras:'NOSOTROS',vosotros:'VOSOTROS',vosotras:'VOSOTROS',ellos:'ELLOS',ellas:'ELLOS',usted:'USTED',ustedes:'USTEDES'};
 const CLIT=new Set('me te se nos os le les lo la los las'.split(' '));
+// verbs done to or for a person: the clitic becomes that person's sign before the verb
+const IOBJ=new Set('decir contar explicar preguntar responder contestar dar regalar prestar enviar mandar escribir enseñar mostrar llamar avisar pedir ayudar invitar ofrecer traer devolver pagar presentar informar recomendar prometer mirar ver querer conocer esperar visitar buscar entender escuchar oír besar abrazar felicitar saludar perdonar respetar apoyar criticar proteger cuidar odiar amar engañar mentir obedecer acompañar despertar llevar'.split(' '));
+const SAYV=new Set('decir contar explicar avisar prometer responder contestar pensar creer saber escribir leer oír ver notar sentir esperar parecer imaginar suponer recordar olvidar entender'.split(' '));
+const OBJP={me:'yo',te:'tú',nos:'NOSOTROS',os:'VOSOTROS',le:'ÉL',les:'ELLOS'};
 const PSUBJ=['yo','tú',null,'NOSOTROS','VOSOTROS',null];
 const EXPER=new Set('gustar encantar doler interesar importar molestar apetecer parecer preocupar faltar quedar'.split(' '));
 const MODAL=new Set('querer poder deber saber necesitar soler preferir'.split(' '));
@@ -451,6 +455,8 @@ function clause(toks,isQ,orig){
       if(v==='entrar'&&nx==='en'&&/^vigor/.test((toks[i+2]||'').toLowerCase())){verbs.push({glosa:'EMPEZAR',id:1227,nota:''},{glosa:'CONTINUAR',id:10957,nota:''});i+=2;seenVerb=true;continue} // «entrar en vigor» = EMPEZAR CONTINUAR (manos que ruedan; signantes nativos)
       if(v==='picar'&&clit&&/^(me|te|le|nos|os|les)$/.test(clit)&&!/mosquit|abeja|avispa|pulga|araña|bicho|insecto|serpiente|medusa|chinche|garrapata|piojo|hormiga/i.test(toks.join(' '))){exper=clit;verbs.push({glosa:'PICOR',id:null,nota:'rascarse donde pica (sin foto en DILSE)'});seenVerb=true;continue}
       if(v==='picar'&&/mosquit|abeja|avispa|pulga|araña|bicho|insecto|serpiente|medusa|chinche|garrapata|piojo|hormiga/i.test(toks.join(' '))){verbs.push({glosa:'PICAR',id:null,nota:'picadura de animal, no es el signo de picante (sin foto en DILSE)'});seenVerb=true;continue} // «me pica el ojo» = picor, no picante (signantes nativos)
+      if(clit&&IOBJ.has(v)&&OBJP[clit]&&!({me:0,te:1,nos:3,os:4}[clit]===implied)&&!(/^les?$/.test(clit)&&toks.slice(i+1).some(t=>/^(a|al)$/i.test(t)))){
+        const g=OBJP[clit];other.unshift(g===g.toUpperCase()?gl(g,'señalar'):sign(g))} // «el médico me dijo» = MÉDICO YO DECIR; «te llamo» = YO TÚ LLAMAR
       verbs.push(sign(v));seenVerb=true;continue}
     if(NUM.has(w)&&seenVerb&&(!nx||ART.has(nx)||DROP.has(nx)||PLACEP.has(nx))){adv.push(sign(w));continue}
     // content word
@@ -553,6 +559,7 @@ function translate(es,IDX,examples){
         const finite=f&&!fn&&f.p!==-2&&!/^(ser|estar|haber)$/.test(f.v)&&!nounish&&!(prev==='que'&&/^(tener|haber)$/.test((FORMS.get((T[i-2]||'').toLowerCase())||{}).v||''));
         const queViene=prev==='que'&&/^(viene|vienen)$/.test(w);
         if(finite&&!queViene&&hasVerb&&!['que','a','de'].includes(prev)&&!(f.v==='ir'&&(T[i+1]||'').toLowerCase()==='a')){const cur=segs[segs.length-1],nw=[];while(cur.length&&NEGW.has(cur[cur.length-1].toLowerCase()))nw.unshift(cur.pop());segs.push(nw)}
+        if(w==='que'&&hasVerb&&i+1<T.length&&segs[segs.length-1].some(t=>{const g=FORMS.get(t.toLowerCase());return g&&SAYV.has(g.v)})){segs.push([]);hasVerb=false;continue} // «me dijo que | estoy gordo»
         if(finite&&!queViene)hasVerb=true;segs[segs.length-1].push(T[i])}
       const out=segs.filter(x=>x.length).map(x=>clause(x,isQ,x.join(' ')));
       // time signs from any part go first; the same subject is not repeated
@@ -560,7 +567,7 @@ function translate(es,IDX,examples){
       const times=[];for(const c of out.slice(1))for(let k=c.length-1;k>=0;k--)if(isTime(c[k])){times.unshift(c[k]);c.splice(k,1)}
       if(out.length){let ins=0;while(ins<out[0].length&&(isTime(out[0][ins])||/^(SI|PERO|PORQUE|AUNQUE|MIENTRAS)$/.test(out[0][ins].glosa)))ins++;out[0].splice(ins,0,...times)}
       const subjG=new Set(['YO','TÚ','ÉL','NOSOTROS','VOSOTROS','ELLOS','USTED']);let lastSubj=null;
-      for(const c of out){const k=c.findIndex(x=>subjG.has(x.glosa));if(k>=0){if(c[k].glosa===lastSubj)c.splice(k,1);else lastSubj=c[k].glosa}}
+      for(const c of out){const k=c.findIndex(x=>!isTime(x));if(k<0)continue;if(subjG.has(c[k].glosa)){if(c[k].glosa===lastSubj)c.splice(k,1);else lastSubj=c[k].glosa}else lastSubj=c[k].glosa} // only the clause's first sign is its subject («MÉDICO YO DECIR» | «YO GORDO»)
       cl.push([].concat(...out));
     }
     // condition/time clauses ("si", "cuando") go first
