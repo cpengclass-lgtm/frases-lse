@@ -47,7 +47,12 @@ small{color:var(--soft)}
 
 <section>
   <h2>2. Descargar y cargar la IA</h2>
-  <p><small>La primera vez descarga unos 500-600 MB (usa wifi). Después se queda guardada en el navegador. Pulsa el botón otra vez tras cerrar la página para medir la carga sin descarga.</small></p>
+  <p><small>La primera vez descarga unos 550 MB (usa wifi). Después se queda guardada en el navegador. Pulsa el botón otra vez tras cerrar la página para medir la carga sin descarga.</small></p>
+  <p><label for="opt"><b>Versión:</b></label><br><select id="opt" style="font:inherit;padding:8px;border-radius:8px;max-width:100%">
+    <option value="txt-cpu" selected>Solo texto, con el procesador (la más ligera)</option>
+    <option value="txt-gpu">Solo texto, con la gráfica</option>
+    <option value="vl-gpu">Completa con imágenes, con la gráfica (se colgó en el S22)</option>
+  </select></p>
   <button class="main" id="load">Descargar y cargar la IA</button>
   <button id="del" hidden>Borrar la IA del móvil</button>
   <progress id="bar" max="1" value="0" hidden></progress>
@@ -75,7 +80,8 @@ Ayer no fui al trabajo porque estaba muy cansado</textarea>
 <script type="module">
 const $=id=>document.getElementById(id);
 const LIB='https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.2.0';
-const MODEL='onnx-community/Qwen3.5-0.8B-ONNX-OPT'; // the build Hugging Face's own Qwen3.5 WebGPU demo uses
+const MODEL_VL='onnx-community/Qwen3.5-0.8B-ONNX-OPT'; // Hugging Face's own Qwen3.5 WebGPU demo: also loads an image encoder
+const MODEL_TXT='onnx-community/Qwen3.5-0.8B-Text-ONNX'; // text only: no image encoder, less memory (crashed the S22 while loading)
 const TJS_CACHE='transformers-cache';
 
 // Untrained: it only gets rules and examples in the prompt, like the big Gemma did. Training would come later.
@@ -97,7 +103,7 @@ const im=(r,c)=>`<|im_start|>${r}\n${c}<|im_end|>\n`;
 const PRE=im('system',SYS)+EX.map(([a,b])=>im('user',a)+im('assistant',b)).join('');
 const promptFor=es=>PRE+`<|im_start|>user\n${es}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n`; // no «thinking»: answer straight away
 
-let T=null,processor=null,model=null,device='',lastResults=[],gpuOk=false;
+let T=null,processor=null,model=null,tok=null,device='',lastResults=[],gpuOk=false;
 const gb=n=>(n/1e9).toFixed(2).replace('.',',')+' GB';
 const mb=n=>Math.round(n/1e6)+' MB';
 const row=(k,v,cls)=>`<dt>${k}</dt><dd${cls?` class="${cls}"`:''}>${v}</dd>`;
@@ -135,10 +141,18 @@ $('load').onclick=async()=>{
         let l=0,t=0;for(const [a,b] of files.values()){l+=a;t+=b}$('bar').value=t?l/t:0;
         $('st').textContent='Descargando o leyendo… '+mb(l)+' de '+mb(t)}
       else if(p.status==='ready')$('st').textContent='Preparando la IA en el móvil…'};
-    processor=await T.AutoProcessor.from_pretrained(MODEL,{progress_callback});
-    const tryLoad=dev=>T.Qwen3_5ForConditionalGeneration.from_pretrained(MODEL,{dtype:{embed_tokens:'q4',vision_encoder:'fp16',decoder_model_merged:'q4'},device:dev,progress_callback});
-    if(gpuOk){try{model=await tryLoad('webgpu');device='WebGPU (gráfica)'}catch(e){console.warn(e);$('st').textContent='La gráfica falló ('+(e?.message||e)+'); probando con el procesador…'}}
-    if(!model){model=await tryLoad('wasm');device='procesador (WASM)'}
+    const opt=$('opt').value;$('opt').disabled=true;
+    if(opt==='vl-gpu'){
+      processor=await T.AutoProcessor.from_pretrained(MODEL_VL,{progress_callback});tok=null;
+      const tryLoad=dev=>T.Qwen3_5ForConditionalGeneration.from_pretrained(MODEL_VL,{dtype:{embed_tokens:'q4',vision_encoder:'fp16',decoder_model_merged:'q4'},device:dev,progress_callback});
+      if(gpuOk){try{model=await tryLoad('webgpu');device='WebGPU (gráfica)'}catch(e){console.warn(e);$('st').textContent='La gráfica falló ('+(e?.message||e)+'); probando con el procesador…'}}
+      if(!model){model=await tryLoad('wasm');device='procesador (WASM)'}
+    }else{
+      tok=await T.AutoTokenizer.from_pretrained(MODEL_TXT,{progress_callback});processor=null;
+      const gpu=opt==='txt-gpu'&&gpuOk,f16=gpu&&(await navigator.gpu.requestAdapter())?.features.has('shader-f16');
+      model=await T.AutoModelForCausalLM.from_pretrained(MODEL_TXT,{dtype:f16?'q4f16':'q4',device:gpu?'webgpu':'wasm',progress_callback});
+      device=(gpu?'WebGPU (gráfica)':'procesador (WASM)')+', solo texto, '+(f16?'q4f16':'q4');
+    }
     const tLoad=(performance.now()-t0)/1000;
     // first answer warms up the graphics chip: time it separately
     $('st').textContent='Primera respuesta de calentamiento…';
@@ -154,15 +168,16 @@ $('load').onclick=async()=>{
 };
 
 async function gen(es){
-  const inputs=await processor(promptFor(es));
+  const enc=tok||processor;
+  const inputs=tok?tok(promptFor(es),{add_special_tokens:false}):await processor(promptFor(es));
   const out=await model.generate({...inputs,max_new_tokens:48,do_sample:false});
   const n=inputs.input_ids.dims[1];
-  return processor.batch_decode(out.slice(null,[n,null]),{skip_special_tokens:true})[0].split('\n')[0].trim();
+  return enc.batch_decode(out.slice(null,[n,null]),{skip_special_tokens:true})[0].split('\n')[0].trim();
 }
 
 $('del').onclick=async()=>{
   try{await model?.dispose?.()}catch{}model=null;$('run').disabled=true;
-  try{await caches.delete(TJS_CACHE);$('st').className='status';$('st').textContent='IA borrada del móvil.';$('del').hidden=true;$('load').textContent='Descargar y cargar la IA';$('load').disabled=false}
+  try{await caches.delete(TJS_CACHE);$('st').className='status';$('st').textContent='IA borrada del móvil.';$('del').hidden=true;$('load').textContent='Descargar y cargar la IA';$('load').disabled=false;$('opt').disabled=false}
   catch(e){$('st').className='status err';$('st').textContent='No se pudo borrar: '+e.message}
 };
 
@@ -186,7 +201,7 @@ $('run').onclick=async()=>{
 
 $('copy').onclick=async()=>{
   const dev=[...$('dev').querySelectorAll('dt')].map(dt=>dt.textContent+': '+dt.nextElementSibling.textContent).join('\n');
-  const txt=`Prueba Qwen3.5 0.8B\n${dev}\n${$('st').textContent}\n\n${lastResults.join('\n\n')}`;
+  const txt=`Prueba Qwen3.5 0.8B (${$('opt').selectedOptions[0].text})\n${dev}\n${$('st').textContent}\n\n${lastResults.join('\n\n')}`;
   try{await navigator.clipboard.writeText(txt);$('st2').textContent='Copiado.'}
   catch{$('st2').textContent='No se pudo copiar; selecciona el texto a mano.'}
 };
