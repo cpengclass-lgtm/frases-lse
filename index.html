@@ -765,6 +765,7 @@ Object.assign(XP,{
   angry:{label:'enfado',color:'#9b2c2c',emoji:'😠'},surprise:{label:'sorpresa',color:'#b0447a',emoji:'😲'},
   tired:{label:'cansancio',color:'#6d6a5f',emoji:'🥱'},happy:{label:'alegría',color:'#2e8a3e',emoji:'😊'},
   cond:{label:'condición: cejas arriba',color:'#a8620a',emoji:'🤨'},
+  why:{label:'cejas arriba',color:'#c27c0e',emoji:'🤔'},
   topic:{label:'tema: cejas arriba, pausa',color:'#8a6d0b',emoji:'🧐'},
   nod:{label:'asentir con la cabeza',color:'#1f7a6a',emoji:'🙂‍↕️'},
   big:{label:'mucho / muy: mejillas infladas',color:'#c4561b',emoji:'😮'},
@@ -785,6 +786,7 @@ function xpSpans(){
   let from=0;
   marks.forEach((m,i)=>{
     if(m==='neg'){const g=seq[i].g;const a=(g==='NO'||g==='NUNCA')&&i>0&&!k[i-1]?i-1:i;for(let j=a;j<=i;j++)k[j]='neg';from=i+1;return}
+    if(m==='up'&&/ret[oó]rica/i.test(seq[i].n||'')){k[i]='why';from=i+1;return} // «A, POR-QUÉ, B»: the eyebrows go up on POR-QUÉ only
     if(m==='up'){const pause=/pausa/i.test(seq[i].n||'');let st=from;
       if(pause){const si=seq.findIndex((t,j)=>j>=from&&j<=i&&t.g==='SI');const kind=si>=0?'cond':'topic';if(si>=0)st=si;for(let j=st;j<=i;j++)if(!k[j])k[j]=kind;from=i+1;return}
       for(let j=from;j<=i;j++)if(!k[j]||k[j]==='neg')k[j]=k[j]==='neg'?'neg':'up';from=i+1;return}
@@ -802,7 +804,11 @@ function xpSpans(){
     if(/^(mucho|muchisimo|enorme|gigante|grandisimo|muy)$/.test(n)||(bigNext.size&&stemOK(t.g,bigNext)))k[i]='big';
     else if(/^(un poco|poco|pequeno|poquito|pequenito)$/.test(n)||(smallNext.size&&stemOK(t.g,smallNext)))k[i]='small'});
   // the mood covers the rest of the sentence
-  const md=moodOf();if(md&&seq.length)for(let i=0;i<k.length;i++)if(!k[i])k[i]=md;
+  const md=moodOf(),why=k.indexOf('why');let a=0,b=k.length;
+  if(md&&why>=0){ // with «porque», only the half that has the mood word: YO CANSADO | POR-QUÉ | YO TRABAJAR MUCHO
+    const re=MOODS.find(x=>x[0]===md)[1],[pre,...post]=sentence().split(/\bporque\b/i),inA=re.test(pre),inB=re.test(post.join(' '));
+    if(inA&&!inB)b=why;else if(inB&&!inA)a=why+1}
+  if(md)for(let i=a;i<b;i++)if(!k[i])k[i]=md;
   return k;
 }
 
