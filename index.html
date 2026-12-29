@@ -233,7 +233,7 @@ function init(IDX){IDXREF=IDX;
   const verbs=new Set([...HEAD.keys()].filter(k=>/^[a-záéíóúñü]+(ar|er|ir|ír)(se)?$/.test(k)).map(k=>k.replace(/se$/,'')));
   for(const v of Object.keys(IRR))if(v!=='morir2')verbs.add(v);
   ['ser','estar','haber','ir','tener','gustar','encantar','doler','necesitar','vivir','trabajar','estudiar','comer','beber'].forEach(v=>verbs.add(v));
-  ['echar','llevar','lavar','cepillar','soler','acordar','madrugar'].forEach(v=>verbs.add(v));
+  ['echar','llevar','lavar','cepillar','soler','acordar','madrugar','recibir'].forEach(v=>verbs.add(v));
   for(const v of verbs)if(!['ir','ser','haber','estar'].includes(v))conj(v.replace('ír','ir'));
   for(const [v,fs] of Object.entries(IRR))for(const f of fs.split(' '))if(f)force(f,v==='morir2'?'morir':v,f in PERS_IRR?PERS_IRR[f]:-1);
   for(const v of ['vender','soler']){const keep=new Map(FORMS);FORMS.clear();conj(v);const mine=[...FORMS];FORMS.clear();for(const [k,o] of keep)FORMS.set(k,o);for(const [k,o] of mine)FORMS.set(k,o)}
@@ -291,10 +291,12 @@ const DROP=new Set('de a en que y e o u ni también muy pues entonces bueno'.spl
 const PLACEP=new Set(['en','a','al','desde','hasta','hacia','por']);
 const KEEPP={con:'con',sin:'sin',para:'para'};
 const POSS={mi:'mi',mis:'mi',tu:'tu',tus:'tu',su:'SU',sus:'SU',nuestro:'NUESTRO',nuestra:'NUESTRO',nuestros:'NUESTRO',nuestras:'NUESTRO',vuestro:'VUESTRO',vuestra:'VUESTRO'};
-const SUBJ={yo:'yo','tú':'tú',tu:null,'él':'él',ella:'él',nosotros:'NOSOTROS',nosotras:'NOSOTROS',vosotros:'VOSOTROS',vosotras:'VOSOTROS',ellos:'ELLOS',ellas:'ELLOS',usted:'USTED',ustedes:'USTEDES'};
+const SUBJ={yo:'yo','tú':'tú',tu:null,'él':'él',ella:'ELLA',nosotros:'NOSOTROS',nosotras:'NOSOTROS',vosotros:'VOSOTROS',vosotras:'VOSOTROS',ellos:'ELLOS',ellas:'ELLAS',usted:'USTED',ustedes:'USTEDES'};
+const FEM3={ELLA:7173,ELLAS:7231}; // same sign as ÉL / ELLOS, labelled with the word that was typed
 const CLIT=new Set('me te se nos os le les lo la los las'.split(' '));
 const PSUBJ=['yo','tú',null,'NOSOTROS','VOSOTROS',null];
 const EXPER=new Set('gustar encantar doler interesar importar molestar apetecer parecer preocupar faltar quedar'.split(' '));
+const ENCL=/^(.+(?:ar|er|ir|ír))(?:me|te|se|nos|os|lo|la|le|los|las|les)$/; // «no pueden curarla» = CURAR NO-PODER
 const MODAL=new Set('querer poder deber saber necesitar soler preferir'.split(' '));
 const TIME=new Set('hoy mañana ayer anteayer ahora luego después antes pronto temprano siempre lunes martes miércoles jueves viernes sábado domingo semana mes año día noche tarde mediodía madrugada enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre verano invierno primavera otoño navidad hora horas ya todavía'.split(' '));
 const WH={'qué':'qué','quién':'quién','quiénes':'quién','dónde':'dónde','adónde':'dónde','cuándo':'cuándo','cómo':'cómo','cuánto':'CUÁNTO','cuánta':'CUÁNTO','cuántos':'CUÁNTO','cuántas':'CUÁNTO','cuál':'cuál','cuáles':'cuál'};
@@ -379,6 +381,41 @@ function mwv(toks,i,clit){
 function sign(w,note,pref){const x=best(w,pref||DEF_PREF[w]);return {glosa:w.toUpperCase(),id:x?x.id:null,nota:note||''}}
 function gl(g,note){return {glosa:g,id:null,nota:note||''}}
 
+// Hard medical terms with no DILSE sign are explained in simple signs, as to a small child (Cal, 2026-12-29).
+const PALI=/^paliativ[oa]s?$/;
+const EASY=()=>[{glosa:'CUIDAR',id:943,nota:''},{glosa:'DOLOR',id:10842,nota:''},{glosa:'NO-HAY',id:1636,nota:'negación con la cabeza'},{glosa:'TRANQUILO',id:3536,nota:''}];
+// «ayuda», «cuidados», «limpia» look like verb forms. After the sentence's verb, with nothing joining a new clause,
+// they are its object or an adjective: «necesita ayuda», «compra ropa limpia». An article marks them as such for
+// clause() and for the split into clauses (it is never signed).
+const NOOBJ=new Set('ser estar haber poder deber saber soler ir venir llegar salir entrar volver vivir trabajar dormir hacer dar tener echar gustar encantar doler parecer llamar'.split(' '));
+const QUANT=/^(más|menos|otr[oa]s?|algun[oa]s?|algún|ningún|ninguna|buen|buen[oa]s|buena|mal|mala|gran|nuev[oa]s?|tant[oa]s?|demasiad[oa]s?)$/;
+const strip=t=>(t||'').toLowerCase().replace(/[^\p{L}]/gu,'');
+const inHead=w=>HEAD.has(w)&&best(w);
+const asNoun=w=>[w,w.replace(/s$/,''),w.replace(/es$/,'')].find(x=>x.length>2&&inHead(x)&&!FORMS.get(x.replace(/(ar|er|ir)$/,'$1'))?.v?.match(new RegExp('^'+x+'$')));
+const asAdj=w=>{const s=w.replace(/s$/,'');if(/^calientes?$/.test(w))return 'caliente';
+  return [s,s.replace(/a$/,'o')].find(x=>(HEAD.get(x)||[]).some(e=>!e.s&&/^\S+o, \S*a$/.test(e.e)))};
+function markNouns(text){
+  const T=text.split(/\s+/).filter(Boolean),out=[];let verb=null,obj=false; // verb: the clause's verb so far; obj: a noun came after it
+  for(let i=0;i<T.length;i++){
+    const w=strip(T[i]),pv=strip(T[i-1]),f=FORMS.get(w),end=/[,.;:!?]$/.test(T[i]);
+    if(/^(y|e|o|u|ni|que|pero|porque|aunque|si|cuando|mientras|como)$/.test(w)){verb=null;obj=false;out.push(T[i]);continue}
+    const fn=ART.has(w)||DROP.has(w)||PLACEP.has(w)||KEEPP[w]||POSS[w]||(w in SUBJ)||CLIT.has(w)||WH[w]||NEGW.has(w)||TIME.has(w)||NUM.has(w);
+    const inf=/(ar|er|ir|ír|ando|iendo)$/.test(w);
+    const after=ART.has(pv)||POSS[pv]||NUM.has(pv)||/^(en|de|a|para|por|sin|con|desde|hasta)$/.test(pv);
+    if(f&&!fn&&!inf&&!after&&verb){
+      const direct=(pv===verb.w||(QUANT.test(pv)&&strip(T[i-2])===verb.w))&&!NOOBJ.has(verb.v);
+      if(direct&&asNoun(w)){out.push('el',T[i]);obj=true;continue}
+      const a=(obj||pv===verb.w)&&!/^(ser|estar|haber)$/.test(verb.v)&&asAdj(w);
+      if(a){out.push('el',a+T[i].replace(/^[\p{L}]+/u,''));continue}
+    }
+    out.push(T[i]);
+    if(f&&!fn&&(!after||(inf&&/^(a|de|para|por|sin)$/.test(pv)))){verb={v:f.v,w};obj=false}
+    else if(fn)obj=false;
+    else if(verb)obj=!!nounLemma(w);
+    if(end){verb=null;obj=false}
+  }
+  return out.join(' ');
+}
 function clause(toks,isQ,orig){
   toks=toks.flatMap(t=>{const l=t.toLowerCase();if(!SPEC[l])return [t];const r=SPEC[l].split(' ');return r.length===1&&FEMP.has(r[0])&&/as?$/.test(l)&&!/as?$/.test(r[0])?[t]:r});
   const time=[],subj=[],place=[],other=[],verbs=[],modals=[],neg=[],wh=[],conj=[];
@@ -429,7 +466,7 @@ function clause(toks,isQ,orig){
       if(w==='por')mode=null;continue}
     if(KEEPP[w]){const s=sign(KEEPP[w]);if(s.id!=null&&w!=='para')other.push(s);mode='with';continue}
     if(POSS[w]){poss=POSS[w];continue}
-    if(w in SUBJ&&SUBJ[w]){const g=SUBJ[w];subj.push(g===g.toUpperCase()?gl(g,'señalar'):sign(g));continue}
+    if(w in SUBJ&&SUBJ[w]){const g=SUBJ[w];subj.push(FEM3[g]?{glosa:g,id:FEM3[g],nota:'señalar'}:g===g.toUpperCase()?gl(g,'señalar'):sign(g));continue}
     if(CLIT.has(w)&&!afterArt){clit=w;continue}
     if(DROP.has(w)){if(w==='de')mode=mode;continue}
     // verb with enclitic (llamarme, levantarse, decirle)
@@ -450,20 +487,23 @@ function clause(toks,isQ,orig){
       if(v==='hacer'&&f.p===2&&/^(frío|calor|sol|viento|buen|mal|fresco)$/.test(nx)){seenVerb=true;continue}
       if(f.p>=0&&implied==null)implied=f.p;
       if(EXPER.has(v)&&clit){exper=clit}
-      if(MODAL.has(v)&&/(ar|er|ir)$/.test(nx)&&FORMS.get(nx)){modals.push(sign(v));seenVerb=true;continue}
+      if(MODAL.has(v)&&/(ar|er|ir|ír)$/.test(nx.replace(ENCL,'$1'))&&FORMS.get(nx.replace(ENCL,'$1'))){modals.push(sign(v));seenVerb=true;continue}
       if(v==='llamar'&&clit&&/^(me|te|se|nos|os)$/.test(clit)&&(isQ||/^[A-ZÁÉÍÓÚÑ]/.test(toks[i+1]||''))){other.push({glosa:'NOMBRE',id:11670,nota:''});nameQ=true;seenVerb=true;continue} // «me llamo Paco» = YO NOMBRE P-A-C-O (Eugenio)
       if(v==='entrar'&&nx==='en'&&/^vigor/.test((toks[i+2]||'').toLowerCase())){verbs.push({glosa:'EMPEZAR',id:1227,nota:''},{glosa:'CONTINUAR',id:10957,nota:''});i+=2;seenVerb=true;continue} // «entrar en vigor» = EMPEZAR CONTINUAR (manos que ruedan; signantes nativos)
       if(v==='picar'&&clit&&/^(me|te|le|nos|os|les)$/.test(clit)&&!/mosquit|abeja|avispa|pulga|araña|bicho|insecto|serpiente|medusa|chinche|garrapata|piojo|hormiga/i.test(toks.join(' '))){exper=clit;verbs.push({glosa:'PICOR',id:null,nota:'rascarse donde pica (sin foto en DILSE)'});seenVerb=true;continue}
       if(v==='picar'&&/mosquit|abeja|avispa|pulga|araña|bicho|insecto|serpiente|medusa|chinche|garrapata|piojo|hormiga/i.test(toks.join(' '))){verbs.push({glosa:'PICAR',id:null,nota:'picadura de animal, no es el signo de picante (sin foto en DILSE)'});seenVerb=true;continue} // «me pica el ojo» = picor, no picante (signantes nativos)
       verbs.push(sign(v));seenVerb=true;continue}
     if(NUM.has(w)&&seenVerb&&(!nx||ART.has(nx)||DROP.has(nx)||PLACEP.has(nx))){adv.push(sign(w));continue}
+    if(PALI.test(w)||(/^cuidados?$/.test(w)&&PALI.test(nx))){if(!PALI.test(w))i++;
+      (mode==='place'?place:!seenVerb&&!subj.length?subj:other).push(...EASY());afterArt=false;mode=null;continue}
     // content word
     let lem=isHead,s;
-    if(lem)s=sign(lem);else{const cap=/^[A-ZÁÉÍÓÚÑ]/.test(raw)&&i>0;s=NAT[raw.toLowerCase()]?gl(NAT[raw.toLowerCase()].toUpperCase(),'país: deletrear o signo local'):gl(raw.toUpperCase(),cap?'nombre: deletrear':'')}
+    if(lem)s=sign(lem,'',lem==='solo'&&afterArt?/Sin compañía/:undefined);else{ // «vive sola»: alone, not «only»
+      const cap=/^[A-ZÁÉÍÓÚÑ]/.test(raw)&&i>0;s=NAT[raw.toLowerCase()]?gl(NAT[raw.toLowerCase()].toUpperCase(),'país: deletrear o signo local'):gl(raw.toUpperCase(),cap?'nombre: deletrear':'')}
     const grp=[];if(poss){grp.push(poss===poss.toUpperCase()?gl(poss,'señalar'):sign(poss));poss=null}
     if(whNoun===1){s.nota='cejas fruncidas (pregunta)';whNoun=2}
     grp.push(s);afterArt=false;
-    if(lem&&FEMP.has(lem)){const sg=w.replace(/s$/,'');if(sg!==lem&&sg.endsWith('a'))grp.push({glosa:'MUJER',id:2330,nota:''})}
+    if(lem&&FEMP.has(lem)&&!(/^médicas?$/.test(w)&&pv&&!ART.has(pv)&&!FORMS.get(pv.replace(/^sido$/,'ser'))?.v?.match(/^(ser|estar)$/)&&HEAD.has(nounLemma(pv)||'')&&!FEMP.has(nounLemma(pv)))){const sg=w.replace(/s$/,'');if(sg!==lem&&sg.endsWith('a'))grp.push({glosa:'MUJER',id:2330,nota:''})}
     // numbers/quantifiers before a noun go after it
     const prevArr=mode==='place'?place:(!seenVerb&&!subj.length&&mode!=='with'&&!exper?subj:other);
     if(NUM.has(w)&&toks[i+1]&&!NUM.has(nx)&&!ART.has(nx)&&!DROP.has(nx)){ // hold quantity until next noun
@@ -537,6 +577,10 @@ function voted(raw,IDX){
   const NP=x=>{const d=x.match(DEM);return d?[...N(d[2]),/^est/i.test(d[1])?S('ESTE',7580):sign('ese')]:T(x)};
   const isNP=x=>x&&x.split(' ').length<=4&&(/^(el|la|los|las|un|una|unos|unas|mi|mis|tu|tus|su|sus|este|esta|estos|estas|ese|esa|esos|esas|nuestro|nuestra)\s/i.test(x)||/^\p{Lu}\p{L}+$/u.test(x));
   let m;
+  // X necesita / recibe / está en cuidados paliativos: what it means, in simple signs
+  if(!/[?¿]/.test(raw)&&!l.split(' ').some(w=>NEGW.has(w))&&(m=s.match(/^(?:(.+?) )?(?:(necesito|recibo|estoy)|(?:necesitas|recibes|estás)|(?:va a |van a )?(?:necesita|necesitan|necesitar|recibe|reciben|recibir|está|están|estar))(?: recibiendo)?(?: en| con)?(?: el| los| unos)? (?:cuidados )?paliativos$/i))&&(!m[1]||isNP(m[1])||(SUBJ[m[1].toLowerCase()]&&!/ /.test(m[1])))){
+    const who=()=>m[1]?T(m[1]):m[2]?[sign('yo')]:/^(necesitas|recibes|estás) /i.test(s)?[sign('tú')]:[S('ÉL',7173,'señalar')];
+    return [...who(),S('ENFERMO',6594),S('MUCHO',11643),S('MÉDICO',2198),S('CURAR',955),S('NO-PODER',8325,'negación con la cabeza'),S('MÉDICO',2198),...who(),...EASY()]}
   // cada día / todos los días = TODOS-LOS-DÍAS, first
   if(/(^|\s)(cada día|todos los días)(?=$|[\s,])/.test(l)){const rest=s.replace(/(^|\s)(cada día|todos los días)(?=$|[\s,]),?/i,' ').trim();
     return [S('TODOS-LOS-DÍAS',1099),...(rest?T(/\?/.test(raw)?'¿'+rest+'?':rest):[])]}
@@ -579,7 +623,7 @@ function voted(raw,IDX){
   // ---- second vote (2026-12-27) ----
   // A porque B = A, POR-QUÉ, B (the cause goes last, after a rhetorical «why?»)
   if(!/\?/.test(raw)&&(m=s.match(/^([^,]+),? porque ([^,]+)$/i))){
-    const PR=/^(YO|TÚ|ÉL|NOSOTROS|VOSOTROS|ELLOS|USTED)$/,a=T(m[1]),b=T(m[2].replace(/^estaba /i,'está ')),k=b.findIndex(x=>PR.test(x.glosa)),f=a.find(x=>PR.test(x.glosa));
+    const PR=/^(YO|TÚ|ÉL|ELLA|NOSOTROS|VOSOTROS|ELLOS|ELLAS|USTED)$/,a=T(m[1]),b=T(m[2].replace(/^estaba /i,'está ')),k=b.findIndex(x=>PR.test(x.glosa)),f=a.find(x=>PR.test(x.glosa));
     if(k>=0&&f&&f.glosa===b[k].glosa)b.splice(k,1);
     return [...a,S('POR-QUÉ',3676,'cejas arriba; pregunta retórica'),...b]}
   // se me ha olvidado X en Y = Y YO X OLVIDAR
@@ -614,7 +658,7 @@ function voted(raw,IDX){
   if((m=s.match(/^(.+) (?:es|son|está|están) demasiado (\S+)$/i))&&isNP(m[1]))return [...NP(m[1]),...N(m[2]).slice(0,1),S('MUCHO',11643)];
   // antes fumaba, pero ya no = ANTES YO FUMAR, AHORA NO
   if((m=s.match(/^antes ([^,]+),? pero (?:ahora )?ya no$/i))){
-    const a=T(m[1]);if(!a.some(x=>/^(YO|TÚ|ÉL|NOSOTROS|VOSOTROS|ELLOS)$/.test(x.glosa))&&/^\S+(aba|ía)( |$)/i.test(m[1]))a.unshift(sign('yo'));
+    const a=T(m[1]);if(!a.some(x=>/^(YO|TÚ|ÉL|ELLA|NOSOTROS|VOSOTROS|ELLOS|ELLAS)$/.test(x.glosa))&&/^\S+(aba|ía)( |$)/i.test(m[1]))a.unshift(sign('yo'));
     return [S('ANTES',207),...a,sign('ahora'),S('NO',2400)]}
   // tengo dos hermanos, uno A y otro B = YO HERMANO DOS, UNO A, UNO B
   if((m=s.match(/^(tengo|tienes|tenemos) dos ([^\s,]+),? un[oa] (\S+) y (?:el |la )?otr[oa] (\S+)$/i)))
@@ -660,6 +704,7 @@ function translate(es,IDX,examples){
   for(let sRaw of sentences){
     // «quiero vino», «bebo vino»: after another verb it's the drink, not «venir»
     sRaw=sRaw.replace(/(\p{L}+) vino(?=$|[\s,.!?])/giu,(m,v)=>FORMS.get(v.toLowerCase())&&!nounLemma(v.toLowerCase())?v+' el vino':m);
+    sRaw=markNouns(sRaw);
     const isQ=/[?¿]/.test(sRaw);
     {const v=voted(sRaw,IDX);if(v){signos=signos.concat(v);continue}}
     if(isQ){ // quick typing: «donde vives?» -> «dónde vives?»
@@ -689,7 +734,7 @@ function translate(es,IDX,examples){
       const isTime=x=>TIME.has(x.glosa.toLowerCase())||/^(PRÓXIMO|PASADO-MAÑANA)$/.test(x.glosa);
       const times=[];for(const c of out.slice(1))for(let k=c.length-1;k>=0;k--)if(isTime(c[k])){times.unshift(c[k]);c.splice(k,1)}
       if(out.length){let ins=0;while(ins<out[0].length&&(isTime(out[0][ins])||/^(SI|PERO|PORQUE|AUNQUE|MIENTRAS)$/.test(out[0][ins].glosa)))ins++;out[0].splice(ins,0,...times)}
-      const subjG=new Set(['YO','TÚ','ÉL','NOSOTROS','VOSOTROS','ELLOS','USTED']);let lastSubj=null;
+      const subjG=new Set(['YO','TÚ','ÉL','ELLA','NOSOTROS','VOSOTROS','ELLOS','ELLAS','USTED']);let lastSubj=null;
       for(const c of out){const k=c.findIndex(x=>subjG.has(x.glosa));if(k>=0){if(c[k].glosa===lastSubj)c.splice(k,1);else lastSubj=c[k].glosa}}
       cl.push([].concat(...out));
     }
@@ -699,6 +744,7 @@ function translate(es,IDX,examples){
   }
   // doler + cabeza has its own sign in DILSE
   for(let k=signos.length-2;k>=0;k--)if(signos[k].glosa==='CABEZA'&&signos[k+1].glosa==='DOLER')signos.splice(k,2,{glosa:'DOLER-CABEZA',id:7150,nota:signos[k+1].nota||''});
+  if(/(^|[^\p{L}])paliativ[oa]s?(?![\p{L}])/iu.test(es))return {signos,facil:true,explicacion:'«Paliativos» no tiene signo en el DILSE: se explica con signos sencillos (cuidar, sin dolor, tranquilo). Quita los que no hagan falta.'};
   return {signos,explicacion:'Traducción automática por reglas (tiempo, sujeto, lugar, objeto, verbo, negación, pregunta). Revisa el orden y los signos.'};
 }
 return {translate,clean,FEMP,NUMJ,_forms:()=>FORMS};
@@ -944,7 +990,7 @@ async function aiSession(){
 async function aiTranslate(es){
   // The rules choose the signs; the small model may only change their order (it cannot drop or invent signs).
   const draft=RT.translate(es,IDX,examples);
-  if(/^Frase igual/.test(draft.explicacion)||draft.signos.length<3)return draft;
+  if(draft.facil||/^Frase igual/.test(draft.explicacion)||draft.signos.length<3)return draft;
   const n=draft.signos.length;
   const base=await aiSession();const s=typeof base.clone==='function'?await base.clone():await LanguageModel.create({...LM_OPTS,initialPrompts:[{role:'system',content:AI_SYS}]});
   const ex=[...AI_EX,...examples.slice(-10).map(x=>[x.es,String(x.lse||'').replace(/\[\d+\]/g,'').replace(/\s*\([^)]*\)/g,'')])].map(([a,b])=>`Español: ${a}\nLSE: ${b}`).join('\n');
@@ -1101,7 +1147,7 @@ function gmInSentence(g,es){
 }
 async function gmTranslate(es){
   const draft=RT.translate(es,IDX,examples);
-  if(/^Frase igual/.test(draft.explicacion))return draft;
+  if(draft.facil||/^Frase igual/.test(draft.explicacion))return draft;
   if(!gmEngine)await gmLoad(p=>{$('st').textContent='Cargando la IA del móvil… '+(p.totalBytes?Math.round(100*p.loadedBytes/p.totalBytes)+'%':'')});
   $('st').textContent='Traduciendo con la IA del móvil…';
   const ex=[...AI_EX,...GM_EX,...examples.slice(-10).map(x=>[x.es,String(x.lse||'').replace(/\[\d+\]/g,'').replace(/\s*\([^)]*\)/g,'')])];
@@ -1113,6 +1159,8 @@ async function gmTranslate(es){
     txt=(r.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('');
   }finally{try{await conv.close()}catch{}}
   let raw=gmTokens(txt);
+  {const dg=new Set(draft.signos.map(x=>x.glosa)),same={'ÉL':'ELLA',ELLA:'ÉL',ELLOS:'ELLAS',ELLAS:'ELLOS'}; // same sign, the rules' label
+    raw=raw.map(t=>same[t]&&!dg.has(t)&&dg.has(same[t])?same[t]:t)}
   if(raw.length&&gmReason(draft)){raw=raw.map(t=>t==='PORQUE'?'POR-QUÉ':t); // same sign, one label
     if(!gmMid(raw))return {...draft,explicacion:'La IA no puso POR-QUÉ delante de la causa; se usan las reglas. '+draft.explicacion}}
   const toks=gmFixOrder(raw,draft);if(!toks.length)throw new Error('respuesta vacía');
