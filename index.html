@@ -82,6 +82,7 @@ footer a{color:inherit}
 <section class="compose">
 <label for="txt" class="status">Frase en español</label>
 <textarea id="txt" placeholder="Mañana voy al médico con mi madre."></textarea>
+<p class="status" style="margin:.3rem 0">Para deletrear cualquier palabra (nombres, apellidos, palabras sin signo), ponla entre paréntesis. Por ejemplo: «(Clara) es estupenda».</p>
 <div class="row">
 <button class="main" id="go">Pasar a LSE</button>
 <button id="addBtn">Añadir signo a mano</button>
@@ -779,6 +780,66 @@ function voted(raw,IDX){
 // «tumor» is signed CÁNCER, except when the sentence says it's benign: then CÁNCER must never appear as if it were true.
 let BENIGN=false;
 const isBenign=s=>/(^|[^\p{L}])tumor(es)?(?![\p{L}])/iu.test(s)&&/(^|[^\p{L}])(benign[oa]s?|no (es|son|era|eran|parece) (un )?(tumor )?malignos?)(?![\p{L}])/iu.test(s);
+// ---- People's names are fingerspelled, also when the name is an ordinary word (Clara, Rosa, Pilar, Luz) ----
+// «(Clara)» or «Clara (nombre)»: the hint always wins and is never signed. Without it: a known first name with a capital, unless
+// the sentence shows that it is the word («la Rosa», «Clara de huevo», «el Domingo»).
+const NAMESET=new Set('aaron abel abril adela adrian adriana agustin ahmed ainhoa aitana aitor alba alberto alegria alejandra alejandro alex alfonso alfredo alicia alma almudena alvaro amador amalia amaya amelia amparo ana andrea andres angel angela angeles anna anselmo antonia antonio araceli ariadna arturo asier asuncion aurora azucena barbara beatriz begoña belen benito bernardo berta blanca borja bruno cal camilo candela carla carlos carlota carmen carolina catalina cayetano cecilia celeste celia cesar charo ciro clara claudia claudio clemente concepcion concha conchi consuelo cosme cristian cristina cristobal damian daniel daniela dario david diana diego dolores domingo edgar eduardo efren elena elias elisa eloisa eloy elsa emilia emiliano emilio emma encarnacion enrique eric erik ernesto esperanza esteban estela ester esther estrella eugenia eugenio eva ezequiel fabian fabio fatima fatou faustino federico felipe felix fermin fernanda fernando fidel flora florencio francesc francisca francisco franco froilan gabriel gabriela gael gema gemma gerardo german gloria gonzalo gregorio guadalupe guillermo gustavo hector helena herminia hugo ignacio iker ines inmaculada irene iris isaac isabel isidro ismael israel ivan izan jacinto jacobo jaime javier jazmin jessica jesus jimena joan joaquin john jon jonathan jordi jorge jose josefa josefina josema josep juan juana juanjo juanma julia julian julio justo kevin lara laura lazaro leandro leire leo leon leonardo leonor leticia leyla lidia linda lola lorena lorenzo lourdes luca lucas lucia luis luisa luna luz macarena magdalena maite manolo manuel manuela mar marc marco marcos margarita mari maria mariano maribel marina mario marisa marisol marta martin martina mary mateo matias matilde mauricio maximiliano maximo mercedes mia miguel milagros miranda mireia miriam modesto mohamed moises monica montserrat nacho nadia naiara narciso natalia nerea nestor nicolas nieves noa noe noelia noemi nuria octavio olga olivia omar oriol oscar pablo paco pamela paqui pascual patricia pau paula paz pedro pepa pepe perla peter petra pilar pol quim quique rafael rafaela ramiro ramon ramona raquel raul rebeca regina remedios rene ricardo rita roberto rocio rodrigo rogelio roque rosa rosario ruben ruth salome salvador samanta samuel sandra santi santiago sara saul sebastian selena sergio severo silvia simon socorro sofia sofie sol soledad sonia susana tamara tania telmo teodoro teresa thiago tobias tomas toni triana trinidad ulises unai ursula valentin valentina valeria vanesa vanessa vega vera veronica vicente victor victoria violeta virginia wenceslao xavier yolanda zacarias zaira zoe'.split(' '));
+const HINT=/([\p{L}\p{M}'’-]+)([,;:]?)\s*[(\[]\s*(?:es\s+)?(?:un\s+|el\s+)?(?:nombre(?:\s+propio|\s+de\s+(?:una?\s+)?(?:persona|mujer|hombre|chic[oa]|niñ[oa]))?|name)\s*[)\]]/giu;
+const HINT_ALONE=/\s*[(\[]\s*(?:nombre(?:\s+propio)?|name)\s*[)\]]/giu;
+// «(Clara) es estupenda»: a word in parentheses is always fingerspelled (Cal's idea). Only one word, or a full name with
+// capitals: a longer aside («(si puedo)») is left alone.
+const PAREN=/[(\[]\s*(\p{L}[\p{L}\p{M}'’-]*|\p{Lu}[\p{L}\p{M}'’-]*(?:\s+\p{Lu}[\p{L}\p{M}'’-]*){1,3})\s*[)\]]/gu;
+const noHint=es=>es.replace(HINT,'$1$2').replace(HINT_ALONE,'');
+const plain=es=>noHint(es).replace(PAREN,'$1');
+const WORDY=new Set('mia linda severo modesto clemente franco vera amparo socorro remedios cal perla rosario jazmin azucena narciso jacinto concepcion mercedes vega gloria consuelo'.split(' ')); // ordinary words the dictionary doesn't have
+const NOTPERSON=/^(julio|abril|domingo|leon)$/; // months, a day, a city: they need a stronger clue
+function findNames(es){
+  const hinted=new Set([...es.matchAll(HINT)].map(m=>nrm(m[1]))),src=noHint(es),text=plain(es),forced=[];let cut=0;
+  for(const m of src.matchAll(PAREN)){const a=m.index-cut;forced.push([a,a+m[1].length]);cut+=m[0].length-m[1].length}
+  const shout=!/\p{Ll}/u.test(text);
+  const W=[...text.matchAll(/[\p{L}\p{M}]+/gu)].map(m=>({t:m[0],i:m.index,l:m[0].toLowerCase(),n:nrm(m[0]),cap:/^\p{Lu}/u.test(m[0])}));
+  const between=k=>text.slice(W[k].i+W[k].t.length,W[k+1]?W[k+1].i:text.length);
+  const used=new Set(),guess=new Set();
+  W.forEach((w,k)=>{
+    if(forced.some(([a,b])=>w.i>=a&&w.i<b))return used.add(k);
+    if(hinted.has(w.n)){if(w.cap||!W.some(z=>z.cap&&z.n===w.n))used.add(k);return} // «Clara (nombre) tiene la voz clara»
+    const pv=W[k-1],gap=k?between(k-1):'',start=!k||/[.!?¿¡\n]/.test(gap),p=start||/[,;:]/.test(gap)?'':pv.l;
+    const nx=W[k+1],ng=between(k),adj=nx&&/^\s+$/.test(ng);
+    if(!NAMESET.has(w.n)){ // surname: «Clara Torres»
+      if(p&&used.has(k-1)&&/^\s+$/.test(gap)&&w.cap&&!shout&&!TIME.has(w.l)&&!NOTNAME.test(w.l))used.add(k);return}
+    const vf=FORMS.get(w.l)||NF.get(w.l),word=!!(nounLemma(w.l)||(vf&&vf.v!=='mar')||WORDY.has(w.n)); // «mar» looks like a verb: María is not «mar» + ía
+    const called=/^llam(o|as|a|an|aba|abas|amos)$/.test(p)&&k>1&&/^(me|te|se|nos)$/.test(W[k-2].l);
+    if(called||!word)return used.add(k); // «me llamo rosa», «maria»
+    if(!w.cap||shout)return;
+    if(!start){
+      if(ART.has(p)||POSS[p]||NUM.has(p)||/^(en|desde|hasta|color|colores|este|esta|ese|esa|ciudad|mes|día)$/.test(p)||/^(hacer|haber)$/.test((FORMS.get(p)||{}).v||''))return; // «la Rosa», «hace Sol»
+      if(NOTPERSON.test(w.n)&&!/^(con|para|soy|y)$/.test(p)&&!PERSON.has(nounLemma(p)||'')&&!(p==='a'&&w.n!=='leon'))return;
+      used.add(k);guess.add(w.t);return}
+    if(w.n==='leon'||/(^|[^\p{L}])(color(es)?|mes|días?|calor|flor(es)?)(?![\p{L}])/iu.test(text))return;
+    // first word of the sentence: a capital says nothing, so look at what follows
+    let yes=false;
+    if(/^\s*,/.test(ng))yes=!FORMS.get(w.l)&&!NOTPERSON.test(w.n)&&!/^(claro|justo)$/.test(w.l);
+    else if(adj&&nx.cap&&!NOTNAME.test(nx.l))yes=true;
+    else if(adj&&/^(y|e)$/.test(nx.l)&&W[k+2]&&W[k+2].cap)yes=true;
+    else if(adj){let j=k+1;while(W[j]&&j<k+4&&/^(no|me|te|se|le|les|nos|os|lo|la|ya|nunca|siempre|también|tampoco|solo)$/.test(W[j].l))j++;
+      const v=W[j]&&!DROP.has(W[j].l)&&!PLACEP.has(W[j].l)&&(FORMS.get(W[j].l)||NF.get(W[j].l));
+      yes=!!v&&(v.p===2||v.p===-1)&&!/^(hay|llena)$/.test(W[j].l)&&!/(ar|er|ir|ír|ando|iendo)$/.test(W[j].l)}
+    if(yes){used.add(k);guess.add(w.t)}});
+  if(!used.size)return {text,list:[],guess:[]};
+  // Each name becomes a made-up word while the rules run, so that no rule can read it as «claro» or «pilar».
+  const list=[],code=n=>'Xq'+n.toString(5).replace(/\d/g,d=>'bdfgk'[d])+'k';let out='',at=0;
+  W.forEach((w,k)=>{if(!used.has(k))return;let x=list.find(y=>y.g===w.t.toUpperCase());if(!x)list.push(x={g:w.t.toUpperCase(),code:code(list.length),lema:(nounLemma(w.l)||w.l).toUpperCase()});
+    out+=text.slice(at,w.i)+x.code;at=w.i+w.t.length});
+  return {text:out+text.slice(at),list,guess:[...guess]}}
+let NAMING=false;
+function withNames(es,IDX){
+  const N=findNames(es);NAMING=true;
+  try{const r=translate(N.text,IDX,[]);if(!N.list.length)return r;
+    for(const s of r.signos){const x=N.list.find(y=>y.code.toUpperCase()===s.glosa);if(!x)continue;
+      s.glosa=x.g;s.id=null;s.nota='nombre: deletrear'+(s.nota&&!/^nombre: deletrear/.test(s.nota)?'; '+s.nota:s.nota.replace(/^nombre: deletrear/,''))}
+    r.nombres=N.list.map(({g,lema})=>({g,lema}));
+    if(N.guess.length)r.explicacion=N.guess.map(g=>'«'+g+'»').join(', ')+(N.guess.length>1?' se deletrean porque parecen nombres':' se deletrea porque parece un nombre')+' de persona. Si no lo es, escríbelo en minúscula. '+r.explicacion;
+    return r}finally{NAMING=false}}
 function translate(es,IDX,examples){
   if(!BENIGN&&isBenign(es)){BENIGN=true;try{return translate(es,IDX,examples)}finally{BENIGN=false}}
   init(IDX);es=clean(es,IDX);
@@ -786,6 +847,7 @@ function translate(es,IDX,examples){
   for(const ex of examples||[]){if(nrm(ex.es||'').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim()===key){
     const signos=[];const re=/([^\s\[(]+)(?:\[(\d+)\])?(?:\s*\(([^)]*)\))?/g;let m;while((m=re.exec(ex.lse))){signos.push({glosa:m[1],id:m[2]?Number(m[2]):null,nota:m[3]||''})}
     return {signos,explicacion:'Frase igual a un ejemplo guardado por el signante nativo.'}}}
+  if(!NAMING)return withNames(es,IDX);
   const sentences=es.match(/[^.!?¿¡]+[.!?]*|[¿¡][^?!]+[?!]?/g)||[es];
   let signos=[];
   for(let sRaw of sentences){
@@ -836,7 +898,7 @@ function translate(es,IDX,examples){
   if(/(^|[^\p{L}])paliativ[oa]s?(?![\p{L}])/iu.test(es))return {signos,facil:true,explicacion:'«Paliativos» no tiene signo en el DILSE: se explica con signos sencillos (cuidar, sin dolor, tranquilo). Quita los que no hagan falta.'};
   return {signos,explicacion:'Traducción automática por reglas (tiempo, sujeto, lugar, objeto, verbo, negación, pregunta). Revisa el orden y los signos.'};
 }
-return {translate,clean,FEMP,NUMJ,_forms:()=>FORMS};
+return {translate,clean,plain,FEMP,NUMJ,_forms:()=>FORMS};
 })();
 
 // ---------- standalone mode (opened from a downloaded folder, outside Claude) ----------
@@ -1244,12 +1306,15 @@ async function gmTranslate(es){
     sessionConfig:{maxOutputTokens:64,samplerParams:{temperature:0}}});
   let txt='';
   try{
-    const r=await Promise.race([conv.sendMessage(gmAccent(RT.clean(es,IDX).split(' ').map(t=>RT.NUMJ.test(t.replace(/[^\p{L}-]/gu,'').toLowerCase())?t.replace(/-/g,' '):t).join(' '))),new Promise((_,ko)=>setTimeout(()=>ko(new Error('tiempo')),60000))]);
+    const r=await Promise.race([conv.sendMessage(gmAccent(RT.clean(RT.plain(es),IDX).split(' ').map(t=>RT.NUMJ.test(t.replace(/[^\p{L}-]/gu,'').toLowerCase())?t.replace(/-/g,' '):t).join(' '))),new Promise((_,ko)=>setTimeout(()=>ko(new Error('tiempo')),60000))]);
     txt=(r.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('');
   }finally{try{await conv.close()}catch{}}
   let raw=gmTokens(txt);
   {const dg=new Set(draft.signos.map(x=>x.glosa)),same={'ÉL':'ELLA',ELLA:'ÉL',ELLOS:'ELLAS',ELLAS:'ELLOS'}; // same sign, the rules' label
     raw=raw.map(t=>same[t]&&!dg.has(t)&&dg.has(same[t])?same[t]:t)}
+  // A name the AI read as a word (CLARO) or spelled out (C-L-A-R-A) is the rules' fingerspelled name.
+  for(const x of draft.nombres||[]){const has=draft.signos.some(y=>y.glosa===x.lema);
+    raw=raw.map(t=>norm(t.replace(/-/g,''))===norm(x.g)||(!has&&t===x.lema)?x.g:t)}
   if(raw.length&&gmReason(draft)){raw=raw.map(t=>t==='PORQUE'?'POR-QUÉ':t); // same sign, one label
     if(!gmMid(raw))return {...draft,explicacion:'La IA no puso POR-QUÉ delante de la causa; se usan las reglas. '+draft.explicacion}}
   const toks=gmFixOrder(raw,draft);if(!toks.length)throw new Error('respuesta vacía');
@@ -1282,13 +1347,15 @@ function applyAnswer(txt){
   if(!j){const line=txt.split('\n').map(l=>l.trim()).find(l=>/^[A-ZÁÉÍÓÚÜÑ0-9()\-\[\] ]{2,}$/.test(l)&&/[A-ZÁÉÍÓÚÑ]{2}/.test(l));
     if(!line)throw new Error('sin glosa');j={signos:line.replace(/\[[^\]]*\]/g,'').split(/\s+/).filter(Boolean).map(g=>({glosa:g,id:null}))}}
   seq=(j.signos||[]).map(s=>{const g=String(s.glosa||'').toUpperCase();let id=Number(s.id);
-    if(!BYID.has(id)){const hit=search(g,5).find(x=>x.h===norm(g)||norm(x.e)===norm(g));id=hit?hit.id:null}
+    if(!BYID.has(id)&&/^nombre: deletrear/.test(s.nota||''))id=null; // «Rosa»: never the dictionary's ROSA
+    else if(!BYID.has(id)){const hit=search(g,5).find(x=>x.h===norm(g)||norm(x.e)===norm(g));id=hit?hit.id:null}
     return {g,id,n:String(s.nota||'')}});
   // names: fingerspell them letter by letter
   seq=seq.flatMap(t=>{if(t.id!=null||!/deletrear/.test(t.n))return [t];
     const L=spellLetters(t.g);
-    if(!L.length||L.length>12)return [t];
-    return L.map((ch,k)=>({g:ch.toUpperCase(),id:letterId(ch),n:k===0?'dactilología: '+t.g:''}))});
+    if(!L.length||L.length>30)return [t];
+    const xp=t.n.replace(/^[^;]*deletrear[^;]*;?\s*/,''); // the face expression stays on every letter
+    return L.map((ch,k)=>({g:ch.toUpperCase(),id:letterId(ch),n:[k===0?'dactilología: '+t.g:'',xp].filter(Boolean).join('; ')}))});
   seq=mergeFem(seq);
   if(!seq.length)throw new Error('vacío');
   $('why').textContent=j.explicacion||'';
