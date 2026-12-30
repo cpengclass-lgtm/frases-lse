@@ -41,6 +41,8 @@ Algunos móviles (por ejemplo, Samsung con gráfica Xclipse, como el S22 europeo
 
 Las fotos de los signos son del [DILSE, Diccionario de Lengua de Signos Española](https://fundacioncnse-dilse.org/), Fundación CNSE, con licencia [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/es/): uso sin ánimo de lucro, con este crédito. Esta app no está afiliada a la Fundación CNSE.
 
+La foto de HERNIA (`data/p/264.json`) es de un signante, publicada con su permiso solo para esta app. No tiene licencia libre: no se puede reutilizar.
+
 Herramienta creada por Cal Pierce.
 
 ## Licencia
