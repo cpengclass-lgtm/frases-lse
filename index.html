@@ -80,6 +80,7 @@ footer a{color:inherit}
 </div></header>
 <main>
 <section class="compose">
+<p id="newV" class="status" style="display:none">Hay una versión nueva de la app. <button id="newVb">Actualizar</button></p>
 <label for="txt" class="status">Frase en español</label>
 <textarea id="txt" placeholder="Mañana voy al médico con mi madre."></textarea>
 <p class="status" style="margin:.3rem 0">Para deletrear cualquier palabra (nombres, apellidos, palabras sin signo), ponla entre paréntesis. Por ejemplo: «(Clara) es estupenda».</p>
@@ -808,16 +809,41 @@ const noHint=es=>es.replace(HINT,'$1$2').replace(HINT_ALONE,'');
 const plain=es=>noHint(es).replace(PAREN,'$1');
 const WORDY=new Set('mia linda severo modesto clemente franco vera amparo socorro remedios cal perla rosario jazmin azucena narciso jacinto concepcion mercedes vega gloria consuelo'.split(' ')); // ordinary words the dictionary doesn't have
 const NOTPERSON=/^(julio|abril|domingo|leon)$/; // months, a day, a city: they need a stronger clue
+// Countries the DILSE has no sign for are fingerspelled as one word, and so are their people («peruana» = P-E-R-Ú).
+// Without this, Cuba read as «cubo», Irán as «ir», Reino Unido as REINO UNIR, and «chileno» as DILSE's football kick.
+const MORE='reino unido|países bajos|arabia saudí|arabia saudita|emiratos árabes|nueva zelanda|costa de marfil|sri lanka|cabo verde|burkina faso|corea del norte|corea del sur|siria|líbano|jordania|jamaica|haití|ghana|etiopía|kenia|angola|eslovaquia|eslovenia|bosnia|albania|macedonia|kosovo|malta|chipre|bielorrusia|moldavia|armenia|mongolia|nepal|bangladés|indonesia|malasia|singapur|taiwán|camboya|palestina|afganistán|yemen|kuwait|qatar|catar|libia|sudán|gambia|guinea ecuatorial|guinea|camerún|congo|mozambique'.split('|');
+const DEMSIGN={egipto:11166}; // the DILSE's «egipcio» is the nationality: same sign for the country
+let LANDS=null;
+function lands(){ // written form -> {c: country, alt: ways the AI may write it}
+  if(LANDS)return LANDS;LANDS=new Map();
+  const all=[...Object.entries(NAT0).map(([m,c])=>[c,m]),...MORE.map(c=>[c,null])];
+  for(const [c,m] of all){if(HEAD.has(c)&&best(c))continue;const F=[c,...(m?natForms(m):[])];
+    for(const f of F){const k=nrm(f);if(!LANDS.has(k))LANDS.set(k,{c,alt:new Set()})}
+    for(const f of F){const e=LANDS.get(nrm(f));for(const g of F)e.alt.add(nrm(g))}}
+  return LANDS}
+const LAND_CAP=/^(chile|cuba|macedonia|iran|guinea|congo|malta)$/; // also ordinary words: only with a capital or after «a», «en», «de»
+function findLands(text,W,taken){
+  const M=lands(),out=[];
+  for(let k=0;k<W.length;k++)for(let n=3;n>=1;n--){
+    const w=W.slice(k,k+n);if(w.length<n||w.some((x,j)=>taken.has(k+j)))continue;
+    if(w.some((x,j)=>j&&!/^\s+$/.test(text.slice(w[j-1].i+w[j-1].t.length,x.i))))continue;
+    const key=w.map(x=>x.n).join(' '),e=M.get(key);if(!e)continue;
+    const p=k?W[k-1].l:'',place=/^(a|en|de|desde|hasta|con|por|y)$/.test(p);
+    if(n>1&&nrm(e.c)===key&&!w[0].cap&&!w[n-1].cap&&!place)continue;
+    if(key==='el salvador'&&!w[1].cap)continue;
+    if(LAND_CAP.test(key)&&!place&&(!w[0].cap||(key==='iran'&&/^(a|al|en|de|con|y|todos|juntos)$/.test((W[k+1]||{}).l||'a'))))continue;
+    out.push({k,n,e});k+=n-1;break}
+  return out}
 function findNames(es){
   const hinted=new Set([...es.matchAll(HINT)].map(m=>nrm(m[1]))),src=noHint(es),text=plain(es),forced=[];let cut=0;
   for(const m of src.matchAll(PAREN)){const a=m.index-cut;forced.push([a,a+m[1].length]);cut+=m[0].length-m[1].length}
   const shout=!/\p{Ll}/u.test(text);
   const W=[...text.matchAll(/[\p{L}\p{M}]+/gu)].map(m=>({t:m[0],i:m.index,l:m[0].toLowerCase(),n:nrm(m[0]),cap:/^\p{Lu}/u.test(m[0])}));
   const between=k=>text.slice(W[k].i+W[k].t.length,W[k+1]?W[k+1].i:text.length);
-  const used=new Set(),guess=new Set();
+  const used=new Set(),guess=new Set(),sure=new Set(); // sure: marked by the person
   W.forEach((w,k)=>{
-    if(forced.some(([a,b])=>w.i>=a&&w.i<b))return used.add(k);
-    if(hinted.has(w.n)){if(w.cap||!W.some(z=>z.cap&&z.n===w.n))used.add(k);return} // «Clara (nombre) tiene la voz clara»
+    if(forced.some(([a,b])=>w.i>=a&&w.i<b)){sure.add(k);return used.add(k)}
+    if(hinted.has(w.n)){if(w.cap||!W.some(z=>z.cap&&z.n===w.n)){used.add(k);sure.add(k)}return} // «Clara (nombre) tiene la voz clara»
     const pv=W[k-1],gap=k?between(k-1):'',start=!k||/[.!?¿¡\n]/.test(gap),p=start||/[,;:]/.test(gap)?'':pv.l;
     const nx=W[k+1],ng=between(k),adj=nx&&/^\s+$/.test(ng);
     if(!NAMESET.has(w.n)){ // surname: «Clara Torres»
@@ -840,10 +866,15 @@ function findNames(es){
       const v=W[j]&&!DROP.has(W[j].l)&&!PLACEP.has(W[j].l)&&(FORMS.get(W[j].l)||NF.get(W[j].l));
       yes=!!v&&(v.p===2||v.p===-1)&&!/^(hay|llena)$/.test(W[j].l)&&!/(ar|er|ir|ír|ando|iendo)$/.test(W[j].l)}
     if(yes){used.add(k);guess.add(w.t)}});
-  if(!used.size)return {text,list:[],guess:[]};
+  const L=findLands(text,W,sure);
+  if(!used.size&&!L.length)return {text,list:[],guess:[]};
   // Each name becomes a made-up word while the rules run, so that no rule can read it as «claro» or «pilar».
   const list=[],code=n=>'Xq'+n.toString(5).replace(/\d/g,d=>'bdfgk'[d])+'k';let out='',at=0;
-  W.forEach((w,k)=>{if(!used.has(k))return;let x=list.find(y=>y.g===w.t.toUpperCase());if(!x)list.push(x={g:w.t.toUpperCase(),code:code(list.length),lema:(nounLemma(w.l)||w.l).toUpperCase()});
+  let skip=0;
+  W.forEach((w,k)=>{if(k<skip)return;const c=L.find(y=>y.k===k);
+    if(c){const g=c.e.c.toUpperCase(),z=W[k+c.n-1];let x=list.find(y=>y.g===g);if(!x)list.push(x={g,code:code(list.length).toLowerCase(),lema:g,alt:[...c.e.alt],land:true,id:DEMSIGN[c.e.c]});
+      out+=text.slice(at,w.i)+x.code;at=z.i+z.t.length;skip=k+c.n;return}
+    if(!used.has(k))return;let x=list.find(y=>y.g===w.t.toUpperCase());if(!x)list.push(x={g:w.t.toUpperCase(),code:code(list.length),lema:(nounLemma(w.l)||w.l).toUpperCase()});
     out+=text.slice(at,w.i)+x.code;at=w.i+w.t.length});
   return {text:out+text.slice(at),list,guess:[...guess]}}
 let NAMING=false;
@@ -851,8 +882,11 @@ function withNames(es,IDX){
   const N=findNames(es);NAMING=true;
   try{const r=translate(N.text,IDX,[]);if(!N.list.length)return r;
     for(const s of r.signos){const x=N.list.find(y=>y.code.toUpperCase()===s.glosa);if(!x)continue;
+      if(x.id){s.glosa=x.g;s.id=x.id;continue}
       s.glosa=x.g;s.id=null;s.nota='nombre: deletrear'+(s.nota&&!/^nombre: deletrear/.test(s.nota)?'; '+s.nota:s.nota.replace(/^nombre: deletrear/,''))}
-    r.nombres=N.list.map(({g,lema})=>({g,lema}));
+    r.nombres=N.list.map(({g,lema,alt})=>({g,lema,alt:alt||[]}));
+    const lost=N.list.filter(x=>x.land&&!x.id).map(x=>'«'+x.g+'»');
+    if(lost.length)r.explicacion=lost.join(', ')+(lost.length>1?' no tienen':' no tiene')+' signo en el DILSE: se deletrea. Si conoces el signo local, úsalo. '+r.explicacion;
     if(N.guess.length)r.explicacion=N.guess.map(g=>'«'+g+'»').join(', ')+(N.guess.length>1?' se deletrean porque parecen nombres':' se deletrea porque parece un nombre')+' de persona. Si no lo es, escríbelo en minúscula. '+r.explicacion;
     return r}finally{NAMING=false}}
 function translate(es,IDX,examples){
@@ -955,6 +989,19 @@ function search(t,limit=12){
 const LETTER={a:11570,b:11582,c:11587,ch:11595,d:11604,e:11613,f:11616,g:11620,h:11622,i:1734,j:11683,k:11681,l:11687,ll:11685,m:11689,n:11690,'ñ':11691,o:2430,p:2509,q:3284,r:3153,rr:3741,s:3000,t:3504,u:2868,v:11232,w:2846,x:2849,y:2851,z:2860};
 const letterId=ch=>{if(BYID.has(LETTER[ch]))return LETTER[ch];const L=IDX.filter(x=>!x.s&&x.w.toLowerCase()===ch&&/letra|d[ií]grafo|combinaci[oó]n/i.test(x.d));return L.length?L[0].id:null};
 const spellLetters=w=>(w.toLowerCase().normalize('NFC').replace(/[áàä]/g,'a').replace(/[éèë]/g,'e').replace(/[íìï]/g,'i').replace(/[óòö]/g,'o').replace(/[úùü]/g,'u').replace(/[^a-zñ]/g,'').match(/ch|ll|rr|[a-zñ]/g)||[]);
+// One tile per letter; the first letter of each word says which word it is.
+const spellTiles=(txt,xp)=>txt.split(/[\s-]+/).flatMap(w=>spellLetters(w).map((ch,k)=>({g:ch.toUpperCase(),id:letterId(ch),n:[k===0?'dactilología: '+w:'',xp].filter(Boolean).join('; ')})));
+const LETTER_IDS=new Set(Object.values(LETTER));
+// The gloss as words: the letters of a spelled word are joined (P-E-R-Ú), without the explanation in the middle.
+function glossWords(){
+  const out=[];
+  for(let i=0;i<seq.length;i++){const t=seq[i],m=(t.n||'').match(/^dactilología: ([^;]+)(?:;\s*)?(.*)$/);
+    if(!m){out.push({g:t.g,n:t.n||''});continue}
+    const L=spellLetters(m[1]),run=[t];while(run.length<L.length){const x=seq[i+run.length];if(!x||!LETTER_IDS.has(x.id)||/^dactilología/.test(x.n||''))break;run.push(x)}
+    let g=run.map(x=>x.g);
+    if(g.join()===L.join().toUpperCase()){let rest=m[1].replace(/[^\p{L}]/gu,'');g=L.map(ch=>{const c=rest.slice(0,ch.length);rest=rest.slice(ch.length);return c.toUpperCase()})} // keep the accent: Ú
+    out.push({g:g.join('-'),n:m[2]});i+=run.length-1}
+  return out}
 
 // ---------- facial expressions (non-manual signs) ----------
 const XP={
@@ -1032,7 +1079,7 @@ function render(){
     <button data-a="c" data-i="${i}" aria-label="Cambiar signo">Cambiar</button><button data-a="n" data-i="${i}" aria-label="Nota">Nota</button><button data-a="x" data-i="${i}" aria-label="Quitar">✕</button></div>
     ${x?`<a class="def" href="https://fundacioncnse-dilse.org/termino/${encodeURI(x.u)}">Ver vídeo en DILSE</a>`:''}</div>`}).join('');
   seq.forEach(async(t,i)=>{const p=await tphoto(t);const el=s.querySelector(`[data-ph="${i}"]`);if(p&&el){const im=new Image();im.alt=t.g;im.src=p;el.replaceChildren(im)}});
-  $('gloss').textContent=seq.map(t=>t.g+(t.n?` (${t.n})`:'')).join('  ');
+  $('gloss').textContent=glossWords().map(t=>t.g+(t.n?` (${t.n})`:'')).join('  ');
   for(const b of ['mk','mkGif','cpTxt','save'])$(b).disabled=!seq.length;
 }
 $('strip').addEventListener('click',e=>{
@@ -1071,7 +1118,7 @@ $('res').addEventListener('click',e=>{
   if(e.target.closest('#okNote')){seq[picking.note].n=$('q').value.trim();$('panel').classList.remove('on');picking=null;render();return}
   const b=e.target.closest('button');if(!b)return;let items=[];const w=$('q').value.trim();
   if(b.dataset.id){const x=BYID.get(+b.dataset.id);items=[{g:(x.s?x.e.replace(/^.*\(#\s*/,'').replace(/\)\s*$/,''):x.w).toUpperCase(),id:x.id,n:''}]}
-  else if(b.dataset.sp){items=spellLetters(w).map(ch=>({g:ch.toUpperCase(),id:letterId(ch),n:'dactilología'}))}
+  else if(b.dataset.sp){items=spellTiles(w.toUpperCase(),'')}
   else if(b.dataset.tx){items=[{g:w.toUpperCase(),id:null,n:''}]}
   if(picking==null)seq.push(...items);else seq.splice(picking,1,...items);
   $('panel').classList.remove('on');picking=null;render();
@@ -1329,7 +1376,8 @@ async function gmTranslate(es){
     raw=raw.map(t=>same[t]&&!dg.has(t)&&dg.has(same[t])?same[t]:t)}
   // A name the AI read as a word (CLARO) or spelled out (C-L-A-R-A) is the rules' fingerspelled name.
   for(const x of draft.nombres||[]){const has=draft.signos.some(y=>y.glosa===x.lema);
-    raw=raw.map(t=>norm(t.replace(/-/g,''))===norm(x.g)||(!has&&t===x.lema)?x.g:t)}
+    if(/ /.test(x.g)){const w=x.g.split(' ').map(norm);for(let i=0;i+w.length<=raw.length;i++)if(w.every((y,j)=>norm(raw[i+j])===y))raw.splice(i,w.length,x.g)} // COSTA RICA
+    raw=raw.map(t=>norm(t.replace(/-/g,''))===norm(x.g)||(!has&&t===x.lema)||(x.alt||[]).includes(norm(t))?x.g:t)}
   if(raw.length&&gmReason(draft)){raw=raw.map(t=>t==='PORQUE'?'POR-QUÉ':t); // same sign, one label
     if(!gmMid(raw))return {...draft,explicacion:'La IA no puso POR-QUÉ delante de la causa; se usan las reglas. '+draft.explicacion}}
   const toks=gmFixOrder(raw,draft);if(!toks.length)throw new Error('respuesta vacía');
@@ -1368,9 +1416,9 @@ function applyAnswer(txt){
   // names: fingerspell them letter by letter
   seq=seq.flatMap(t=>{if(t.id!=null||!/deletrear/.test(t.n))return [t];
     const L=spellLetters(t.g);
-    if(!L.length||L.length>30)return [t];
+    if(!L.length||L.length>40)return [t];
     const xp=t.n.replace(/^[^;]*deletrear[^;]*;?\s*/,''); // the face expression stays on every letter
-    return L.map((ch,k)=>({g:ch.toUpperCase(),id:letterId(ch),n:[k===0?'dactilología: '+t.g:'',xp].filter(Boolean).join('; ')}))});
+    return spellTiles(t.g,xp)});
   seq=mergeFem(seq);
   if(!seq.length)throw new Error('vacío');
   $('why').textContent=j.explicacion||'';
@@ -1460,7 +1508,7 @@ async function makeGif(){
     const W=480,H=460,PH=290,K=xpSpans(),ms=+$('gifSp').value||1200;
     const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});
     const enc=GIFEncoder();const font='"Atkinson Hyperlegible",sans-serif',emo='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
-    const glossAll=seq.map(t=>t.g).join(' ');
+    const glossAll=glossWords().map(t=>t.g).join(' ');
     const frame=(delay)=>{const d=g.getImageData(0,0,W,H).data;const pal=quantize(d,256);enc.writeFrame(applyPalette(d,pal),W,H,{palette:pal,delay})};
     for(let i=0;i<seq.length;i++){
       const t=seq[i],kk=K[i];
@@ -1483,7 +1531,7 @@ async function makeGif(){
     // last frame: the whole sentence
     g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#0f6b55';g.textAlign='center';g.font='bold 18px '+font;g.fillText('Frase en LSE',W/2,60);
     g.fillStyle='#13201b';g.font='bold 30px '+font;const words=glossAll.split(' ');let line='',y=130;
-    for(const w of words){const tl=line?line+' '+w:w;if(g.measureText(tl).width>W-40&&line){g.fillText(line,W/2,y);y+=42;line=w}else line=tl}if(line)g.fillText(line,W/2,y);
+    for(const w of words){const tl=line?line+' '+w:w;if(g.measureText(tl).width>W-40&&line){g.fillText(line,W/2,y);y+=42;line=w}else line=tl}if(line)g.fillText(line,W/2,y,W-30);
     const es=($('txt').value||'').trim();if(es){g.fillStyle='#5a6a63';g.font='italic 18px '+font;g.fillText(es.length>48?es.slice(0,47)+'…':es,W/2,Math.min(y+60,H-60),W-30)}
     g.fillStyle='#5a6a63';g.font='10px '+font;g.fillText('Signos: DILSE, Fundación CNSE. CC BY-NC-SA 3.0 · Herramienta creada por Cal Pierce',W/2,H-8,W-20);
     frame(2500);
@@ -1546,6 +1594,14 @@ if(STANDALONE){
   aiCheck().then(st=>new Promise(r=>setTimeout(()=>r(st),1500))).then(st=>{if($('gmWrap').style.display!=='none'){if(st!=='unavailable')$('aiWrap').style.display='';$('st').textContent='Listo. Traducción con la IA del móvil y los signos del DILSE.';return}if(st!=='unavailable'){$('aiWrap').style.display='';$('st').textContent='Listo. Traducción con la IA de Chrome'+(st==='available'?'':' (se descarga la primera vez)')+' y las reglas de LSE.'}else $('st').textContent='Listo. Traducción con las reglas de LSE.'});
   gmInit().catch(()=>{});
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+  // New versions arrive on their own: a phone keeps an open tab for days, so look for one whenever the app comes back to the screen.
+  if(!FILE_MODE){const mine=[...document.scripts].map(x=>x.textContent).sort((a,b)=>b.length-a.length)[0];let last=0,ready=false;
+    const check=async()=>{if(document.visibilityState!=='visible'||ready||Date.now()-last<60000)return;last=Date.now();
+      try{const r=await fetch('index.html',{cache:'no-cache'});if(!r.ok)return;const h=await r.text();if(!/<\/html>|loadIndex\(\)/.test(h)||h.includes(mine))return;
+        const tag=h.length+':'+[...h].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7);let tried=null;try{tried=sessionStorage.getItem('lse-version');sessionStorage.setItem('lse-version',tag)}catch{}
+        ready=true;if(!$('txt').value.trim()&&!seq.length&&tried!==tag&&!gmLoading)location.reload();else $('newV').style.display=''}catch{}};
+    document.addEventListener('visibilitychange',check);addEventListener('pageshow',check);setInterval(check,30*60000);setTimeout(check,3000);
+    $('newVb').onclick=()=>location.reload()}
   let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('instBtn').style.display=''});
   $('instBtn').onclick=async()=>{if(!instEv)return;instEv.prompt();await instEv.userChoice;instEv=null;$('instBtn').style.display='none'};
   const PH='lse-fotos-v1';

@@ -12,6 +12,6 @@ self.addEventListener('fetch',e=>{
   if(u.pathname.includes('/data/ia/'))return; // small AI model parts: the page keeps them in its own cache
   if(u.pathname.includes('/data/p/')){ // sign photos: cache first, keep what was fetched
     e.respondWith(caches.open(PH).then(async c=>{const hit=await c.match(e.request);if(hit)return hit;const r=await fetch(e.request);if(r.ok)c.put(e.request,r.clone());return r}));return}
-  // app files: network first so updates arrive, cache when offline
-  e.respondWith(fetch(e.request).then(r=>{if(r.ok){const cl=r.clone();caches.open(SHELL).then(c=>c.put(e.request,cl))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('index.html'))));
+  // app files: network first so updates arrive («no-cache»: ask the server, never the browser's old copy), cache when offline
+  e.respondWith(fetch(e.request,{cache:'no-cache'}).then(r=>{if(r.ok){const cl=r.clone();caches.open(SHELL).then(c=>c.put(e.request,cl))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('index.html'))));
 });
