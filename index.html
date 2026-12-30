@@ -384,6 +384,71 @@ function gl(g,note){return {glosa:g,id:null,nota:note||''}}
 // Hard medical terms with no DILSE sign are explained in simple signs, as to a small child (Cal, 2026-12-29).
 const PALI=/^paliativ[oa]s?$/;
 const EASY=()=>[{glosa:'CUIDAR',id:943,nota:''},{glosa:'DOLOR',id:10842,nota:''},{glosa:'NO-HAY',id:1636,nota:'negación con la cabeza'},{glosa:'TRANQUILO',id:3536,nota:''}];
+// The other terms Cal approved on 2026-12-30. short: what replaces the word inside any sentence; the full
+// explanations (medical(), below) are for «X tiene / necesita… TERM», where we know who it is about.
+const XS={ENFERMO:6594,ENFERMEDAD:9674,'MÉDICO':2198,CURAR:955,'NO-PODER':8325,PODER:3660,DOLOR:10842,'NO-HAY':1636,TRANQUILO:3536,MORIR:11713,MEDICINA:2197,DAR:965,DORMIR:1175,DESPERTAR:1062,NO:2400,SENTIR:3057,OPERAR:12548,'DESPUÉS':1070,'CÁNCER':12087,TENER:2956,CUERPO:11227,EXTENDER:1390,POCO:11194,QUITAR:11558,MICROSCOPIO:8975,MIRAR:2266,SABER:3001,PENSAR:11698,MEJORAR:2211,EMPEORAR:1226,SEGURO:8720,SIEMPRE:3483,SUFRIR:3136,MUCHO:11643,QUERER:3304,PEDIR:2611,AYUDAR:10902,PELIGROSO:5748,'OTRA-VEZ':8908,ANTES:207,AHORA:628};
+const X=s=>s.split(' ').map(g=>({glosa:g,id:XS[g],nota:/^NO/.test(g)?'negación con la cabeza':''}));
+const LOCAL=/^(local|epidural|raquídea|tópica)$/;
+const HARD=[
+  [/^sedaci[oó]n$|^sedad[oa]s?$/,'MEDICINA DORMIR TRANQUILO',/^(paliativa|terminal|profunda)$/],
+  [/^anestesia$|^anestesiad[oa]s?$/,'MEDICINA DORMIR',/^general$/],
+  [/^biopsias?$/,'CUERPO POCO QUITAR MICROSCOPIO MIRAR'],
+  [/^met[aá]stasis$/,'CÁNCER CUERPO EXTENDER'],
+  [/^malign[oa]s?$/,'PELIGROSO'],
+  [/^reca[ií]das?$/,'ENFERMO OTRA-VEZ'],
+  [/^pron[oó]stico$/,'MÉDICO DESPUÉS PENSAR'],
+  [/^incurables?$/,'CURAR NO-PODER'],
+  [/^eutanasia$/,'MÉDICO AYUDAR MORIR']];
+const WEATHER=/pron[oó]stico.*(tiempo|meteorol|lluvia)/i;
+const hardWord=s=>WEATHER.test(s)?null:s.toLowerCase().split(/[^\p{L}]+/u).find(w=>HARD.some(h=>h[0].test(w))||/^(sedar(l[ao]s?)?|anestesiar(l[ao]s?)?|recaído)$/.test(w));
+const TIMEX='(?:hoy|mañana|ayer|pasado mañana|esta (?:mañana|tarde|noche|semana)|el (?:lunes|martes|miércoles|jueves|viernes|sábado|domingo)|la semana que viene)';
+function medical(s,isNP,T){
+  let t=null,m;
+  if((m=s.match(new RegExp('^('+TIMEX+') (.+)$','i')))){t=m[1];s=m[2]}
+  else if((m=s.match(new RegExp('^(.+) ('+TIMEX+')$','i')))){t=m[2];s=m[1]}
+  const P={yo:()=>[sign('yo')],tu:()=>[sign('tú')],nos:()=>[gl('NOSOTROS','señalar')],el:()=>[{glosa:'ÉL',id:7173,nota:'señalar'}],ella:()=>[{glosa:'ELLA',id:7173,nota:'señalar'}],ellas:()=>[{glosa:'ELLAS',id:7231,nota:'señalar'}],ellos:()=>[{glosa:'ELLOS',id:7231,nota:'señalar'}]};
+  const CL={me:'yo',te:'tu',nos:'nos',le:'el',lo:'el',la:'ella',les:'ellos',los:'ellos',las:'ellas'};
+  const okX=x=>isNP(x)||SUBJ[x.toLowerCase()];
+  const person=v=>/^(tengo|necesito|recibo|estoy|quiero|pido|he|voy)$/.test(v)?'yo':/s$/.test(v)&&!/mos$/.test(v)?'tu':/mos$/.test(v)?'nos':/n$/.test(v)?'ellos':'el';
+  // W(): the person, in full; W2(): pointing at them the next times
+  const mk=(x,k)=>{const fem=x&&/(^(la|las|ellas?) )|a$|madre$|mujer$/i.test(x),noun=x&&!SUBJ[x.toLowerCase()];
+    return [()=>x?T(x):P[k](),()=>!x?P[k]():!noun?T(x):[{glosa:fem?'ELLA':'ÉL',id:7173,nota:'señalar'}]]};
+  const wrap=a=>[...(t?T(t):[]),...a];
+  const WORD={sed:(W,W2,end)=>[...X('MÉDICO MEDICINA DAR'),...W(),...X('DORMIR DOLOR NO-HAY TRANQUILO'),...(end?[...W2(),...X('DESPERTAR NO')]:[])],
+    ane:(W,W2)=>[...X('MÉDICO MEDICINA DAR'),...W(),...X('DORMIR DOLOR SENTIR NO MÉDICO OPERAR DESPUÉS'),...W2(),...X('DESPERTAR')],
+    bio:W=>[...X('MÉDICO'),...W(),...X('CUERPO POCO QUITAR MICROSCOPIO MIRAR DESPUÉS ENFERMEDAD SABER')],
+    met:W=>[...W(),...X('CÁNCER TENER CÁNCER CUERPO EXTENDER')],
+    mal:W=>[...W(),...X('CÁNCER PELIGROSO CUERPO EXTENDER PODER')],
+    rec:W=>[...X('ANTES'),...W(),...X('ENFERMO DESPUÉS MEJORAR AHORA ENFERMO OTRA-VEZ')],
+    inc:W=>[...X('MÉDICO ENFERMEDAD CURAR NO-PODER'),...W(),...X('ENFERMEDAD SIEMPRE TENER')],
+    eut:(W,W2)=>[...W(),...X('ENFERMO SUFRIR MUCHO'),...W2(),...X('MORIR QUERER PEDIR MÉDICO AYUDAR'),...W2(),...X('MORIR DOLOR NO-HAY')]};
+  const AUX='(?:(?:he|has|ha|hemos|han|voy a|vas a|va a|vamos a|van a) )?',ARTX='(?:el |la |un |una |unas |unos )*';
+  const HAVE='(?:tengo|tienes|tiene|tenemos|tienen|tenido|tener)',NEED='(?:necesito|necesitas|necesita|necesitamos|necesitan|necesitado|necesitar|recibo|recibes|recibe|recibimos|reciben|recibido|recibir)',WANT='(?:quiero|quieres|quiere|queremos|quieren|pido|pides|pide|pedimos|piden|pedido|pedir)',BE='(?:estoy|estás|está|estamos|están)';
+  const END='( paliativa| terminal| al final de la vida)?';
+  const PAT=[
+    ['sed','(?:'+AUX+NEED+'|'+BE+' (?:con|bajo|en)) '+ARTX+'sedaci[oó]n'+END],['sed',BE+' sedad[oa]s?'+END],
+    ['ane',AUX+'(?:'+NEED+'|'+HAVE+') '+ARTX+'anestesia(?: general)?'],['ane',BE+' anestesiad[oa]s?'],
+    ['bio',AUX+'(?:'+NEED+'|'+HAVE+') '+ARTX+'biopsia'],
+    ['met',HAVE+' '+ARTX+'met[aá]stasis'],
+    ['mal',HAVE+' '+ARTX+'(?:tumor|tumores|cáncer) malignos?'],
+    ['rec','(?:(?:he|has|ha|hemos|han) tenido|'+HAVE+'|tuvo) '+ARTX+'reca[ií]da'],['rec','(?:he|has|ha|hemos|han) recaído'],
+    ['inc',HAVE+' '+ARTX+'enfermedad incurable'],
+    ['eut',AUX+WANT+' '+ARTX+'eutanasia']];
+  for(const [k,re] of PAT)if((m=s.match(new RegExp('^(?:(.+?) )??('+re+')$','iu')))&&(!m[1]||okX(m[1])))
+    return wrap(WORD[k](...mk(m[1],person(m[2].split(' ')[0].toLowerCase())),m[3]));
+  // «le van a hacer una biopsia (a mi madre)», «a mi padre le ponen anestesia», «van a sedar a mi madre»
+  if((m=s.match(/^(?:a (.+?) )?(me|te|le|nos|les) (?:van a (?:hacer|poner|dar)|hacen|ponen|dan|harán|pondrán|han (?:hecho|puesto|dado)|hicieron|pusieron|dieron) (?:el |la |un |una )*(biopsia|anestesia(?: general)?|sedaci[oó]n)(?: a (.+))?$/iu))){
+    const x=m[1]||m[4];if(!x||okX(x))return wrap(WORD[m[3].slice(0,3).toLowerCase()](...mk(/^(mí|ti)$/i.test(x||'')?null:x,CL[m[2].toLowerCase()])))}
+  if((m=s.match(/^(?:(?:el|los) médicos? )?(?:(me|te|lo|la|le|nos|los|las|les) )?(?:va|van) a (sedar|anestesiar)(me|te|lo|la|le|nos|los|las|les)?(?: a (.+))?$/iu))&&(m[1]||m[3]||m[4])&&(!m[4]||okX(m[4])))
+    return wrap(WORD[m[2].slice(0,3).toLowerCase()](...mk(m[4],CL[(m[1]||m[3]||'le').toLowerCase()])));
+  const OWN='(el|la|mi|tu|su|este|esta|ese|esa)',DE='(?: de ((?:mi|tu|su) \\S+|él|ella|\\p{Lu}\\p{L}+))?';
+  const own=(a,x)=>x?mk(x,'el')[0]:({mi:P.yo,tu:P.tu,su:P.el}[a.toLowerCase()]||(()=>[]));
+  if((m=s.match(new RegExp('^'+OWN+' (?:tumor|cáncer)'+DE+' es maligno$','iu'))))return wrap(WORD.mal(own(m[1],m[2])));
+  if((m=s.match(new RegExp('^'+OWN+' enfermedad'+DE+' es incurable$','iu'))))return wrap(WORD.inc(own(m[1],m[2])));
+  if((m=s.match(new RegExp('^'+OWN+' pron[oó]stico'+DE+' es (?:muy )?(bueno|malo|grave|reservado|incierto)$','iu')))){
+    const w=own(m[1],m[2])();return wrap([...X('MÉDICO DESPUÉS PENSAR'),...w,...X(m[3]==='bueno'?'MEJORAR':/^(malo|grave)$/.test(m[3])?'EMPEORAR':'MEJORAR EMPEORAR SEGURO NO')])}
+  return null;
+}
 // «ayuda», «cuidados», «limpia» look like verb forms. After the sentence's verb, with nothing joining a new clause,
 // they are its object or an adjective: «necesita ayuda», «compra ropa limpia». An article marks them as such for
 // clause() and for the split into clauses (it is never signed).
@@ -419,7 +484,7 @@ function markNouns(text){
 function clause(toks,isQ,orig){
   toks=toks.flatMap(t=>{const l=t.toLowerCase();if(!SPEC[l])return [t];const r=SPEC[l].split(' ');return r.length===1&&FEMP.has(r[0])&&/as?$/.test(l)&&!/as?$/.test(r[0])?[t]:r});
   const time=[],subj=[],place=[],other=[],verbs=[],modals=[],neg=[],wh=[],conj=[];
-  let fixed=false,nameQ=false,whNoun=0,copula=false,subjNoun=false,adv=[],mode=null,seenVerb=false,implied=null,exper=null,clit=null,group=null,afterArt=false,poss=null,negVerb=false;
+  let hard=false,fixed=false,nameQ=false,whNoun=0,copula=false,subjNoun=false,adv=[],mode=null,seenVerb=false,implied=null,exper=null,clit=null,group=null,afterArt=false,poss=null,negVerb=false;
   const push=(arr,s)=>{arr.push(s)};
   for(let i=0;i<toks.length;i++){
     const raw=toks[i],nx=(toks[i+1]||'').toLowerCase(),pv=(toks[i-1]||'').toLowerCase();let w=raw.toLowerCase();if(SYN[w]&&!(BENIGN&&/^tumor/.test(w)))w=SYN[w];else if(NAT[w])w=NAT[w];
@@ -496,6 +561,9 @@ function clause(toks,isQ,orig){
     if(NUM.has(w)&&seenVerb&&(!nx||ART.has(nx)||DROP.has(nx)||PLACEP.has(nx))){adv.push(sign(w));continue}
     if(PALI.test(w)||(/^cuidados?$/.test(w)&&PALI.test(nx))){if(!PALI.test(w))i++;
       (mode==='place'?place:!seenVerb&&!subj.length?subj:other).push(...EASY());afterArt=false;mode=null;continue}
+    {const h=!WEATHER.test(orig||'')&&HARD.find(h=>h[0].test(w));
+     if(h){const local=/^anest/.test(w)&&LOCAL.test(nx);if(local||(h[2]&&h[2].test(nx)))i++;
+      (mode==='place'?place:!seenVerb&&!subj.length?subj:other).push(...X(local?'MEDICINA DOLOR SENTIR NO':h[1]));hard=true;afterArt=false;mode=null;continue}}
     // content word
     let lem=isHead,s;
     if(lem)s=sign(lem,'',lem==='solo'&&afterArt?/Sin compañía/:undefined);else{ // «vive sola»: alone, not «only»
@@ -521,6 +589,8 @@ function clause(toks,isQ,orig){
     const x=v==='tener'?{id:1636}:sub(v,'no '+v);if(x){last.id=x.id;last.glosa=(v==='tener'||v==='haber')?'NO-HAY':'NO-'+last.glosa;last.nota='verbo negativo';const k=neg.findIndex(n=>n.glosa==='NO');if(k>=0)neg.splice(k,1)}
   }
   if(nameQ){const k=wh.findIndex(x=>x.glosa==='CÓMO');if(k>=0)wh[k]=sign('qué','cejas fruncidas')}
+  if(hard){for(const a of [verbs,other])for(let k=a.length-1;k>=0;k--)if(/^(TENER|HACER|RECIBIR|PONER)$/.test(a[k].glosa)&&!(a===other&&a[k].id==null))a.splice(k,1); // the explanation already says it
+    const c={me:()=>sign('yo'),te:()=>sign('tú'),nos:()=>gl('NOSOTROS','señalar'),le:()=>gl('ÉL','señalar'),les:()=>gl('ELLOS','señalar')}[clit];if(c&&!subj.length)subj.push(c())}
   const out=[...conj,...time,...subj,...place,...other,...verbs,...modals,...adv,...neg,...wh];
   // «enfermera de oncología», «enfermera oncológica»: keep ENFERMERO CÁNCER together
   {const m=(orig||'').toLowerCase().match(/(enfermer[oa]s?|médic[oa]s?|doctor[a]?)\s+(?:de\s+(?:la\s+|el\s+)?|del\s+)?(\S+)/);
@@ -568,6 +638,8 @@ function clean(es,IDX){
 }
 // Sentence patterns voted by Cal (2026-12-27) from A/B/C photo options. Each one builds the sentence from pieces
 // that go through translate() again; anything that doesn't match exactly falls through to the general rules.
+// a capital at the start of the sentence doesn't make these a person's name
+const NOTNAME=/^(ya|también|tampoco|quizás?|si|cuando|siempre|nunca|no|ahora|hoy|ayer|mañana|después|luego|antes|porque|pero|solo|entonces|además|todavía|aún|aunque|se|me|te|le|nos|les|que|y|o)$/i;
 const PERSON=new Set([...FEMP,'padre','madre','mujer','marido','hombre','persona']);
 function voted(raw,IDX){
   const s=raw.replace(/[¿?¡!.]/g,' ').replace(/\s+/g,' ').trim(),l=s.toLowerCase();
@@ -575,7 +647,7 @@ function voted(raw,IDX){
   const N=x=>T(/^\p{Ll}+$/u.test(x)?'el '+x:x); // a bare noun: «casa» is not «casar»
   const DEM=/^(este|esta|estos|estas|ese|esa|esos|esas)\s+(.+)$/i;
   const NP=x=>{const d=x.match(DEM);return d?[...N(d[2]),/^est/i.test(d[1])?S('ESTE',7580):sign('ese')]:T(x)};
-  const isNP=x=>x&&x.split(' ').length<=4&&(/^(el|la|los|las|un|una|unos|unas|mi|mis|tu|tus|su|sus|este|esta|estos|estas|ese|esa|esos|esas|nuestro|nuestra)\s/i.test(x)||/^\p{Lu}\p{L}+$/u.test(x));
+  const isNP=x=>x&&x.split(' ').length<=4&&(/^(el|la|los|las|un|una|unos|unas|mi|mis|tu|tus|su|sus|este|esta|estos|estas|ese|esa|esos|esas|nuestro|nuestra)\s/i.test(x)||(/^\p{Lu}\p{L}+$/u.test(x)&&!NOTNAME.test(x)&&!FORMS.get(x.toLowerCase())));
   let m;
   // tumor benigno = CÁNCER NO. Questions, negations and doubts don't match: they keep TUMOR and BENIGNO as words.
   if(!/[?¿]/.test(raw)&&!l.split(' ').some(w=>NEGW.has(w))){const no=[S('CÁNCER',12087),S('NO',2400,'negación con la cabeza')];
@@ -583,7 +655,11 @@ function voted(raw,IDX){
       const p={tengo:'yo',tienes:'tú',tenemos:'nosotros'}[m[2].toLowerCase()];return [...(m[1]?T(m[1]):p?T(p):[]),...no]}
     if((m=s.match(/^(el|los|mi|tu|su|este|ese) tumor(?:es)?(?: de ((?:mi|tu|su) \S+|él|ella|\p{Lu}\p{L}+))? (?:es|son) benignos?$/iu)))
       return [...(m[2]?T(m[2]):{mi:[sign('yo')],tu:[sign('tú')],su:[S('ÉL',7173,'señalar')]}[m[1].toLowerCase()]||[]),...no];
-    if(/^es un tumor benigno$/i.test(s))return no}
+    if(/^es un tumor benigno$/i.test(s))return no;
+    if(hardWord(s)){const r=medical(s,isNP,T);if(r)return r}}
+  if((m=s.match(/^(el|mi|tu|su|este|ese) tumor(?: de ((?:mi|tu|su) \S+|él|ella|\p{Lu}\p{L}+))? no es maligno$/iu))&&!/[?¿]/.test(raw))
+    return voted((m[1]+' tumor'+(m[2]?' de '+m[2]:'')+' es benigno'),IDX);
+  if((m=s.match(/^(la|mi|tu|su|esta|esa) enfermedad no es incurable$/i))&&!/[?¿]/.test(raw))return X('MÉDICO ENFERMEDAD CURAR PODER');
   // X necesita / recibe / está en cuidados paliativos: what it means, in simple signs
   if(!/[?¿]/.test(raw)&&!l.split(' ').some(w=>NEGW.has(w))&&(m=s.match(/^(?:(.+?) )?(?:(necesito|recibo|estoy)|(?:necesitas|recibes|estás)|(?:va a |van a )?(?:necesita|necesitan|necesitar|recibe|reciben|recibir|está|están|estar))(?: recibiendo)?(?: en| con)?(?: el| los| unos)? (?:cuidados )?paliativos$/i))&&(!m[1]||isNP(m[1])||(SUBJ[m[1].toLowerCase()]&&!/ /.test(m[1])))){
     const who=()=>m[1]?T(m[1]):m[2]?[sign('yo')]:/^(necesitas|recibes|estás) /i.test(s)?[sign('tú')]:[S('ÉL',7173,'señalar')];
@@ -702,7 +778,7 @@ function voted(raw,IDX){
 }
 // «tumor» is signed CÁNCER, except when the sentence says it's benign: then CÁNCER must never appear as if it were true.
 let BENIGN=false;
-const isBenign=s=>/(^|[^\p{L}])tumor(es)?(?![\p{L}])/iu.test(s)&&/(^|[^\p{L}])benign[oa]s?(?![\p{L}])/iu.test(s);
+const isBenign=s=>/(^|[^\p{L}])tumor(es)?(?![\p{L}])/iu.test(s)&&/(^|[^\p{L}])(benign[oa]s?|no (es|son|era|eran|parece) (un )?(tumor )?malignos?)(?![\p{L}])/iu.test(s);
 function translate(es,IDX,examples){
   if(!BENIGN&&isBenign(es)){BENIGN=true;try{return translate(es,IDX,examples)}finally{BENIGN=false}}
   init(IDX);es=clean(es,IDX);
@@ -755,6 +831,7 @@ function translate(es,IDX,examples){
   }
   // doler + cabeza has its own sign in DILSE
   for(let k=signos.length-2;k>=0;k--)if(signos[k].glosa==='CABEZA'&&signos[k+1].glosa==='DOLER')signos.splice(k,2,{glosa:'DOLER-CABEZA',id:7150,nota:signos[k+1].nota||''});
+  if(!BENIGN){const w=hardWord(es);if(w)return {signos,facil:true,explicacion:'«'+w[0].toUpperCase()+w.slice(1)+'» no tiene signo en el DILSE: se explica con signos sencillos. Quita los que no hagan falta.'}}
   if(BENIGN)return {signos,facil:true,explicacion:signos.some(x=>x.glosa==='CÁNCER')?'«Benigno» no tiene signo en el DILSE. Quiere decir que no es cáncer.':'«Tumor benigno» no tiene signo en el DILSE. Benigno quiere decir que no es cáncer: explícalo con cuidado.'};
   if(/(^|[^\p{L}])paliativ[oa]s?(?![\p{L}])/iu.test(es))return {signos,facil:true,explicacion:'«Paliativos» no tiene signo en el DILSE: se explica con signos sencillos (cuidar, sin dolor, tranquilo). Quita los que no hagan falta.'};
   return {signos,explicacion:'Traducción automática por reglas (tiempo, sujeto, lugar, objeto, verbo, negación, pregunta). Revisa el orden y los signos.'};
