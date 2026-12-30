@@ -153,7 +153,7 @@ footer a{color:inherit}
 <p><b>En iPhone</b> todavía no funciona: Safari no puede cargar un modelo tan grande.</p>
 <p>Si sigue sin funcionar, tu móvil no puede usar esta IA: la app sigue funcionando con las reglas.</p></details></section>
 </main>
-<footer>Fotos de los signos: <a href="https://fundacioncnse-dilse.org/">DILSE, Diccionario de Lengua de Signos Española</a>, Fundación CNSE. Licencia CC BY-NC-SA 3.0: uso sin ánimo de lucro, con este crédito. La foto de HERNIA es de un signante, publicada con su permiso: no está incluida en esa licencia ni se puede reutilizar. La imagen de PERÚ está creada con inteligencia artificial: no es una foto de un signante ni del DILSE. La glosa automática es un borrador: revísala siempre.<br>Herramienta creada por Cal Pierce.</footer>
+<footer>Fotos de los signos: <a href="https://fundacioncnse-dilse.org/">DILSE, Diccionario de Lengua de Signos Española</a>, Fundación CNSE. Licencia CC BY-NC-SA 3.0: uso sin ánimo de lucro, con este crédito. La foto de HERNIA es de un signante, publicada con su permiso: no está incluida en esa licencia ni se puede reutilizar. Las imágenes de Perú, Rumanía, Ucrania, Polonia, Suiza, Bélgica, Venezuela, Ecuador, México, Cuba, Brasil, Marruecos, Argelia, Senegal, Pakistán y Filipinas están creadas con inteligencia artificial: no son fotos de un signante ni del DILSE. La glosa automática es un borrador: revísala siempre.<br>Herramienta creada por Cal Pierce.</footer>
 
 <script src="vendor/gifenc.js"></script>
 <script>
@@ -808,23 +808,26 @@ const HINT_ALONE=/\s*[(\[]\s*(?:nombre(?:\s+propio)?|name)\s*[)\]]/giu;
 // «(Clara) es estupenda»: a word in parentheses is always fingerspelled (Cal's idea). Only one word, or a full name with
 // capitals: a longer aside («(si puedo)») is left alone.
 const PAREN=/[(\[]\s*(\p{L}[\p{L}\p{M}'’-]*|\p{Lu}[\p{L}\p{M}'’-]*(?:\s+\p{Lu}[\p{L}\p{M}'’-]*){1,3})\s*[)\]]/gu;
-const noHint=es=>es.replace(HINT,'$1$2').replace(HINT_ALONE,'');
+const noHint=es=>es.replace(/(?<!\p{L})EE\.?\s?UU(?!\p{L})\.?/gu,'Estados Unidos').replace(HINT,'$1$2').replace(HINT_ALONE,'');
 const plain=es=>noHint(es).replace(PAREN,'$1');
 const WORDY=new Set('mia linda severo modesto clemente franco vera amparo socorro remedios cal perla rosario jazmin azucena narciso jacinto concepcion mercedes vega gloria consuelo'.split(' ')); // ordinary words the dictionary doesn't have
 const NOTPERSON=/^(julio|abril|domingo|leon)$/; // months, a day, a city: they need a stronger clue
 // Countries the DILSE has no sign for are fingerspelled as one word, and so are their people («peruana» = P-E-R-Ú).
 // Without this, Cuba read as «cubo», Irán as «ir», Reino Unido as REINO UNIR, and «chileno» as DILSE's football kick.
-const MORE='reino unido|países bajos|arabia saudí|arabia saudita|emiratos árabes|nueva zelanda|costa de marfil|sri lanka|cabo verde|burkina faso|corea del norte|corea del sur|siria|líbano|jordania|jamaica|haití|ghana|etiopía|kenia|angola|eslovaquia|eslovenia|bosnia|albania|macedonia|kosovo|malta|chipre|bielorrusia|moldavia|armenia|mongolia|nepal|bangladés|indonesia|malasia|singapur|taiwán|camboya|palestina|afganistán|yemen|kuwait|qatar|catar|libia|sudán|gambia|guinea ecuatorial|guinea|camerún|congo|mozambique'.split('|');
-const DEMSIGN={egipto:11166,'perú':900002}; // the DILSE's «egipcio» is the nationality: same sign for the country. Perú: sign confirmed by Cal, AI image
+const MORE={"afgano":"afganistán","albanés":"albania","angoleño":"angola","armenio":"armenia","azerbaiyano":"azerbaiyán","bangladesí":"bangladés","beliceño":"belice","beninés":"benín","bielorruso":"bielorrusia","birmano":"birmania","bosnio":"bosnia","botsuano":"botsuana","burkinés":"burkina faso","caboverdiano":"cabo verde","camboyano":"camboya","camerunés":"camerún","catarí":"catar","chadiano":"chad","chipriota":"chipre","congoleño":"congo","eritreo":"eritrea","eslovaco":"eslovaquia","esloveno":"eslovenia","etíope":"etiopía","gabonés":"gabón","gambiano":"gambia","georgiano":"georgia","ghanés":"ghana","groenlandés":"groenlandia","guineano":"guinea","ecuatoguineano":"guinea ecuatorial","guyanés":"guyana","haitiano":"haití","indonesio":"indonesia","jamaicano":"jamaica","jordano":"jordania","kazajo":"kazajistán","keniano":"kenia","keniata":"kenia","kosovar":"kosovo","kuwaití":"kuwait","laosiano":"laos","libanés":"líbano","liberiano":"liberia","libio":"libia","macedonio":"macedonia","malasio":"malasia","malgache":"madagascar","maliense":"mali","maltés":"malta","marfileño":"costa de marfil","mauritano":"mauritania","moldavo":"moldavia","monegasco":"mónaco","mongol":"mongolia","montenegrino":"montenegro","mozambiqueño":"mozambique","namibio":"namibia","neozelandés":"nueva zelanda","nepalí":"nepal","nigerino":"níger","omaní":"omán","palestino":"palestina","ruandés":"ruanda","saudí":"arabia saudí","singapurense":"singapur","sirio":"siria","somalí":"somalia","sudanés":"sudán","surinamés":"surinam","taiwanés":"taiwán","tanzano":"tanzania","tibetano":"tíbet","togolés":"togo","ugandés":"uganda","uzbeko":"uzbekistán","yemení":"yemen","zambiano":"zambia","zimbabuense":"zimbabue"};
+const MORE2='antigua y barbuda|bahamas|barbados|baréin|brunéi|burundi|bután|chequia|comoras|dominica|esuatini|fiyi|gran bretaña|holanda|kirguistán|lesoto|liechtenstein|malaui|maldivas|micronesia|papúa nueva guinea|países bajos|samoa|san marino|sierra leona|sri lanka|timor oriental|trinidad y tobago|turkmenistán|vaticano|yibuti|emiratos árabes'.split('|');
+const LAND_ALIAS={'ciudad del vaticano':'vaticano','emiratos árabes unidos':'emiratos árabes','bosnia y herzegovina':'bosnia','arabia saudita':'arabia saudí',bangladesh:'bangladés',qatar:'catar',eeuu:'estados unidos'};
+const NOT_LAND_SIGN=/^(ecuador|catar)$/; // in the DILSE these are the line around the Earth and «to taste», not the countries
+const DEMSIGN={egipto:11166,'estados unidos':8090,'perú':900002,'rumanía':900003,ucrania:900004,polonia:900005,suiza:900006,'bélgica':900007,venezuela:900008,ecuador:900009,'méxico':900010,cuba:900011,brasil:900012,marruecos:900013,argelia:900014,senegal:900015,'pakistán':900016,filipinas:900017}; // the DILSE's «egipcio» is the nationality: same sign for the country. From 900002: AI images made by Cal
 let LANDS=null;
 function lands(){ // written form -> {c: country, alt: ways the AI may write it}
   if(LANDS)return LANDS;LANDS=new Map();
-  const all=[...Object.entries(NAT0).map(([m,c])=>[c,m]),...MORE.map(c=>[c,null])];
-  for(const [c,m] of all){if(!DEMSIGN[c]&&HEAD.has(c)&&best(c))continue;const F=[c,...(m?natForms(m):[])];
+  const all=[...Object.entries(NAT0).map(([m,c])=>[c,m]),...Object.entries(MORE).map(([m,c])=>[c,m]),...MORE2.map(c=>[c,null])];
+  for(const [c,m] of all){if(!DEMSIGN[c]&&!NOT_LAND_SIGN.test(c)&&HEAD.has(c)&&best(c))continue;const F=[c,...Object.keys(LAND_ALIAS).filter(k=>LAND_ALIAS[k]===c),...(m?natForms(m):[])];
     for(const f of F){const k=nrm(f);if(!LANDS.has(k))LANDS.set(k,{c,alt:new Set()})}
     for(const f of F){const e=LANDS.get(nrm(f));for(const g of F)e.alt.add(nrm(g))}}
   return LANDS}
-const LAND_CAP=/^(chile|cuba|macedonia|iran|guinea|congo|malta)$/; // also ordinary words: only with a capital or after «a», «en», «de»
+const LAND_CAP=/^(chile|cuba|macedonia|iran|guinea|congo|malta|ecuador|catar|dominica)$/; // also ordinary words: only with a capital or after «a», «en», «de»
 function findLands(text,W,taken){
   const M=lands(),out=[];
   for(let k=0;k<W.length;k++)for(let n=3;n>=1;n--){
@@ -832,7 +835,9 @@ function findLands(text,W,taken){
     if(w.some((x,j)=>j&&!/^\s+$/.test(text.slice(w[j-1].i+w[j-1].t.length,x.i))))continue;
     const key=w.map(x=>x.n).join(' '),e=M.get(key);if(!e)continue;
     const p=k?W[k-1].l:'',place=/^(a|en|de|desde|hasta|con|por|y)$/.test(p);
-    if(n>1&&nrm(e.c)===key&&!w[0].cap&&!w[n-1].cap&&!place)continue;
+    if(/^(costa rica|puerto rico|costa de marfil|cabo verde|sierra leona|el salvador)$/.test(key)&&!w[0].cap&&!w[n-1].cap&&!place)continue; // «una costa rica en peces»
+    if(key==='ecuador'&&/l[ií]nea|hemisferio|polos?(?!\p{L})|la tierra/iu.test(text))continue; // «la línea del ecuador»
+    if(key==='catar'&&(!w[0].cap||(!p&&!/^(es|está|tiene|fue|era|será|queda)$/.test((W[k+1]||{}).l))))continue; // «catar vino»
     if(key==='el salvador'&&!w[1].cap)continue;
     if(LAND_CAP.test(key)&&!place&&(!w[0].cap||(key==='iran'&&/^(a|al|en|de|con|y|todos|juntos)$/.test((W[k+1]||{}).l||'a'))))continue;
     out.push({k,n,e});k+=n-1;break}
@@ -978,7 +983,7 @@ let learned='',IDX=[],BYID=new Map(),chunks=new Map(),seq=[],picking=null,exampl
 // ---------- data ----------
 // ids from here up are not DILSE's: photos of signers who gave their permission, or images made with AI. They get their own credit
 const OWN_PHOTO=900000;
-const AI_IMAGE=new Set([900002]); // made with AI, no real person: say so
+const AI_IMAGE=new Set(Array.from({length:16},(_,i)=>900002+i)); // made with AI, no real person: say so
 const ownCredit=()=>{const own=[...new Map(seq.filter(t=>t.id>=OWN_PHOTO).map(t=>[t.id,t.g]))],g=ai=>own.filter(([id])=>AI_IMAGE.has(id)===ai).map(x=>x[1]).join(', ');
   return (g(false)?' · '+g(false)+': foto de un signante, con su permiso':'')+(g(true)?' · '+g(true)+': imagen creada con IA':'')};
 async function loadIndex(){
