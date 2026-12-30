@@ -422,7 +422,7 @@ function clause(toks,isQ,orig){
   let fixed=false,nameQ=false,whNoun=0,copula=false,subjNoun=false,adv=[],mode=null,seenVerb=false,implied=null,exper=null,clit=null,group=null,afterArt=false,poss=null,negVerb=false;
   const push=(arr,s)=>{arr.push(s)};
   for(let i=0;i<toks.length;i++){
-    const raw=toks[i],nx=(toks[i+1]||'').toLowerCase(),pv=(toks[i-1]||'').toLowerCase();let w=raw.toLowerCase();if(SYN[w])w=SYN[w];else if(NAT[w])w=NAT[w];
+    const raw=toks[i],nx=(toks[i+1]||'').toLowerCase(),pv=(toks[i-1]||'').toLowerCase();let w=raw.toLowerCase();if(SYN[w]&&!(BENIGN&&/^tumor/.test(w)))w=SYN[w];else if(NAT[w])w=NAT[w];
     // missing accents: «no se donde» -> «no sé dónde», «tu estas» -> «tú estás»
     if(w==='se'&&pv==='no'&&/^(que|qué|donde|dónde|cuando|cuándo|como|cómo|quien|quién|nada|si)$/.test(nx))w='sé';
     if(/^(esta|estas)$/.test(w)&&((i===0&&isQ)||/^(en|a|al|con|muy|bien|mal|el|la|los|las|un|una|aquí|allí|ahí)$/.test(nx)||/^(yo|tu|tú|él|ella|usted|no|qué|que|dónde|donde|cómo|como|porque|ya|también|quién|cuándo|qué)$/.test(pv)))w=w==='esta'?'está':'estás';
@@ -577,6 +577,13 @@ function voted(raw,IDX){
   const NP=x=>{const d=x.match(DEM);return d?[...N(d[2]),/^est/i.test(d[1])?S('ESTE',7580):sign('ese')]:T(x)};
   const isNP=x=>x&&x.split(' ').length<=4&&(/^(el|la|los|las|un|una|unos|unas|mi|mis|tu|tus|su|sus|este|esta|estos|estas|ese|esa|esos|esas|nuestro|nuestra)\s/i.test(x)||/^\p{Lu}\p{L}+$/u.test(x));
   let m;
+  // tumor benigno = CÁNCER NO. Questions, negations and doubts don't match: they keep TUMOR and BENIGNO as words.
+  if(!/[?¿]/.test(raw)&&!l.split(' ').some(w=>NEGW.has(w))){const no=[S('CÁNCER',12087),S('NO',2400,'negación con la cabeza')];
+    if((m=s.match(/^(?:(.+) )?(tengo|tienes|tiene|tenemos|tienen) (?:un |unos )?tumor(?:es)? benignos?$/i))&&(!m[1]||isNP(m[1])||SUBJ[m[1].toLowerCase()])){
+      const p={tengo:'yo',tienes:'tú',tenemos:'nosotros'}[m[2].toLowerCase()];return [...(m[1]?T(m[1]):p?T(p):[]),...no]}
+    if((m=s.match(/^(el|los|mi|tu|su|este|ese) tumor(?:es)?(?: de ((?:mi|tu|su) \S+|él|ella|\p{Lu}\p{L}+))? (?:es|son) benignos?$/iu)))
+      return [...(m[2]?T(m[2]):{mi:[sign('yo')],tu:[sign('tú')],su:[S('ÉL',7173,'señalar')]}[m[1].toLowerCase()]||[]),...no];
+    if(/^es un tumor benigno$/i.test(s))return no}
   // X necesita / recibe / está en cuidados paliativos: what it means, in simple signs
   if(!/[?¿]/.test(raw)&&!l.split(' ').some(w=>NEGW.has(w))&&(m=s.match(/^(?:(.+?) )?(?:(necesito|recibo|estoy)|(?:necesitas|recibes|estás)|(?:va a |van a )?(?:necesita|necesitan|necesitar|recibe|reciben|recibir|está|están|estar))(?: recibiendo)?(?: en| con)?(?: el| los| unos)? (?:cuidados )?paliativos$/i))&&(!m[1]||isNP(m[1])||(SUBJ[m[1].toLowerCase()]&&!/ /.test(m[1])))){
     const who=()=>m[1]?T(m[1]):m[2]?[sign('yo')]:/^(necesitas|recibes|estás) /i.test(s)?[sign('tú')]:[S('ÉL',7173,'señalar')];
@@ -693,7 +700,11 @@ function voted(raw,IDX){
     return [...NP(m[1]),...T(m[2]),S('DAR',965,'hacia mí')];
   return null;
 }
+// «tumor» is signed CÁNCER, except when the sentence says it's benign: then CÁNCER must never appear as if it were true.
+let BENIGN=false;
+const isBenign=s=>/(^|[^\p{L}])tumor(es)?(?![\p{L}])/iu.test(s)&&/(^|[^\p{L}])benign[oa]s?(?![\p{L}])/iu.test(s);
 function translate(es,IDX,examples){
+  if(!BENIGN&&isBenign(es)){BENIGN=true;try{return translate(es,IDX,examples)}finally{BENIGN=false}}
   init(IDX);es=clean(es,IDX);
   const key=nrm(es).replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
   for(const ex of examples||[]){if(nrm(ex.es||'').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim()===key){
@@ -744,6 +755,7 @@ function translate(es,IDX,examples){
   }
   // doler + cabeza has its own sign in DILSE
   for(let k=signos.length-2;k>=0;k--)if(signos[k].glosa==='CABEZA'&&signos[k+1].glosa==='DOLER')signos.splice(k,2,{glosa:'DOLER-CABEZA',id:7150,nota:signos[k+1].nota||''});
+  if(BENIGN)return {signos,facil:true,explicacion:signos.some(x=>x.glosa==='CÁNCER')?'«Benigno» no tiene signo en el DILSE. Quiere decir que no es cáncer.':'«Tumor benigno» no tiene signo en el DILSE. Benigno quiere decir que no es cáncer: explícalo con cuidado.'};
   if(/(^|[^\p{L}])paliativ[oa]s?(?![\p{L}])/iu.test(es))return {signos,facil:true,explicacion:'«Paliativos» no tiene signo en el DILSE: se explica con signos sencillos (cuidar, sin dolor, tranquilo). Quita los que no hagan falta.'};
   return {signos,explicacion:'Traducción automática por reglas (tiempo, sujeto, lugar, objeto, verbo, negación, pregunta). Revisa el orden y los signos.'};
 }
