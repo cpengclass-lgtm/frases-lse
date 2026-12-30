@@ -43,6 +43,8 @@ Las fotos de los signos son del [DILSE, Diccionario de Lengua de Signos Español
 
 La foto de HERNIA (`data/p/264.json`) es de un signante, publicada con su permiso solo para esta app. No tiene licencia libre: no se puede reutilizar.
 
+La imagen de PERÚ (`data/p/265.json`) está creada con inteligencia artificial por Cal Pierce: no es una foto de un signante ni del DILSE.
+
 Herramienta creada por Cal Pierce.
 
 ## Licencia

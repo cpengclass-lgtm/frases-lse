@@ -153,7 +153,7 @@ footer a{color:inherit}
 <p><b>En iPhone</b> todavía no funciona: Safari no puede cargar un modelo tan grande.</p>
 <p>Si sigue sin funcionar, tu móvil no puede usar esta IA: la app sigue funcionando con las reglas.</p></details></section>
 </main>
-<footer>Fotos de los signos: <a href="https://fundacioncnse-dilse.org/">DILSE, Diccionario de Lengua de Signos Española</a>, Fundación CNSE. Licencia CC BY-NC-SA 3.0: uso sin ánimo de lucro, con este crédito. La foto de HERNIA es de un signante, publicada con su permiso: no está incluida en esa licencia ni se puede reutilizar. La glosa automática es un borrador: revísala siempre.<br>Herramienta creada por Cal Pierce.</footer>
+<footer>Fotos de los signos: <a href="https://fundacioncnse-dilse.org/">DILSE, Diccionario de Lengua de Signos Española</a>, Fundación CNSE. Licencia CC BY-NC-SA 3.0: uso sin ánimo de lucro, con este crédito. La foto de HERNIA es de un signante, publicada con su permiso: no está incluida en esa licencia ni se puede reutilizar. La imagen de PERÚ está creada con inteligencia artificial: no es una foto de un signante ni del DILSE. La glosa automática es un borrador: revísala siempre.<br>Herramienta creada por Cal Pierce.</footer>
 
 <script src="vendor/gifenc.js"></script>
 <script>
@@ -815,12 +815,12 @@ const NOTPERSON=/^(julio|abril|domingo|leon)$/; // months, a day, a city: they n
 // Countries the DILSE has no sign for are fingerspelled as one word, and so are their people («peruana» = P-E-R-Ú).
 // Without this, Cuba read as «cubo», Irán as «ir», Reino Unido as REINO UNIR, and «chileno» as DILSE's football kick.
 const MORE='reino unido|países bajos|arabia saudí|arabia saudita|emiratos árabes|nueva zelanda|costa de marfil|sri lanka|cabo verde|burkina faso|corea del norte|corea del sur|siria|líbano|jordania|jamaica|haití|ghana|etiopía|kenia|angola|eslovaquia|eslovenia|bosnia|albania|macedonia|kosovo|malta|chipre|bielorrusia|moldavia|armenia|mongolia|nepal|bangladés|indonesia|malasia|singapur|taiwán|camboya|palestina|afganistán|yemen|kuwait|qatar|catar|libia|sudán|gambia|guinea ecuatorial|guinea|camerún|congo|mozambique'.split('|');
-const DEMSIGN={egipto:11166}; // the DILSE's «egipcio» is the nationality: same sign for the country
+const DEMSIGN={egipto:11166,'perú':900002}; // the DILSE's «egipcio» is the nationality: same sign for the country. Perú: sign confirmed by Cal, AI image
 let LANDS=null;
 function lands(){ // written form -> {c: country, alt: ways the AI may write it}
   if(LANDS)return LANDS;LANDS=new Map();
   const all=[...Object.entries(NAT0).map(([m,c])=>[c,m]),...MORE.map(c=>[c,null])];
-  for(const [c,m] of all){if(HEAD.has(c)&&best(c))continue;const F=[c,...(m?natForms(m):[])];
+  for(const [c,m] of all){if(!DEMSIGN[c]&&HEAD.has(c)&&best(c))continue;const F=[c,...(m?natForms(m):[])];
     for(const f of F){const k=nrm(f);if(!LANDS.has(k))LANDS.set(k,{c,alt:new Set()})}
     for(const f of F){const e=LANDS.get(nrm(f));for(const g of F)e.alt.add(nrm(g))}}
   return LANDS}
@@ -976,9 +976,11 @@ const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''
 let learned='',IDX=[],BYID=new Map(),chunks=new Map(),seq=[],picking=null,examples=[],sample=null,db=null,lastEs='';
 
 // ---------- data ----------
-// ids from here up are photos of signers who gave their permission, not DILSE's: they get their own credit
+// ids from here up are not DILSE's: photos of signers who gave their permission, or images made with AI. They get their own credit
 const OWN_PHOTO=900000;
-const ownCredit=()=>{const g=[...new Set(seq.filter(t=>t.id>=OWN_PHOTO).map(t=>t.g))];return g.length?' · '+g.join(', ')+': foto de un signante, con su permiso':''};
+const AI_IMAGE=new Set([900002]); // made with AI, no real person: say so
+const ownCredit=()=>{const own=[...new Map(seq.filter(t=>t.id>=OWN_PHOTO).map(t=>[t.id,t.g]))],g=ai=>own.filter(([id])=>AI_IMAGE.has(id)===ai).map(x=>x[1]).join(', ');
+  return (g(false)?' · '+g(false)+': foto de un signante, con su permiso':'')+(g(true)?' · '+g(true)+': imagen creada con IA':'')};
 async function loadIndex(){
   let raw;if(FILE_MODE){await loadScript('data/index.js');raw=window.LSE_INDEX}else{const r=await fetch('data/index.json');raw=await r.json()}IDX=raw.map(a=>({id:a[0],e:a[1],d:a[2],s:a[3],u:a[4],c:a[5]}));
   for(const x of IDX){x.w=x.e.replace(/\s*\(.*$/,'').split(',')[0].trim();x.h=norm(x.w);x.n=norm(x.e);BYID.set(x.id,x)}
