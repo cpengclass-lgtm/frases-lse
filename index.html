@@ -796,7 +796,7 @@ function voted(raw,IDX){
 let BENIGN=false;
 // Whole sentences with a gloss sent by Cal, kept exactly as written. Keys: lower case, no accents or punctuation.
 const GIVEN={
-  'no puedo coger la caja porque me duele la hernia':[['CAJA',9826],['COGER',737],['PODER',3660],['NO',2400,'negación con la cabeza'],['POR',3676],['HERNIA',null,'sin foto en DILSE'],['YO',null],['DOLOR',10842]]}; // Cal, 2026-12-30
+  'no puedo coger la caja porque me duele la hernia':[['CAJA',9826],['COGER',737],['NO-PODER',8325,'negación con la cabeza'],['POR',3676],['HERNIA',null,'sin foto en DILSE'],['YO',null],['DOLOR',10842]]}; // Cal, 2026-12-30
 const isBenign=s=>/(^|[^\p{L}])tumor(es)?(?![\p{L}])/iu.test(s)&&/(^|[^\p{L}])(benign[oa]s?|no (es|son|era|eran|parece) (un )?(tumor )?malignos?)(?![\p{L}])/iu.test(s);
 // ---- People's names are fingerspelled, also when the name is an ordinary word (Clara, Rosa, Pilar, Luz) ----
 // «(Clara)» or «Clara (nombre)»: the hint always wins and is never signed. Without it: a known first name with a capital, unless
