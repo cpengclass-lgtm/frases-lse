@@ -153,7 +153,7 @@ footer a{color:inherit}
 <p><b>En iPhone</b> todavía no funciona: Safari no puede cargar un modelo tan grande.</p>
 <p>Si sigue sin funcionar, tu móvil no puede usar esta IA: la app sigue funcionando con las reglas.</p></details></section>
 </main>
-<footer>Fotos de los signos: <a href="https://fundacioncnse-dilse.org/">DILSE, Diccionario de Lengua de Signos Española</a>, Fundación CNSE. Licencia CC BY-NC-SA 3.0: uso sin ánimo de lucro, con este crédito. La foto de HERNIA es de un signante, publicada con su permiso: no está incluida en esa licencia ni se puede reutilizar. La imagen de PERÚ está creada con inteligencia artificial: no es una foto de un signante ni del DILSE. La glosa automática es un borrador: revísala siempre.<br>Herramienta creada por Cal Pierce.</footer>
+<footer>Fotos de los signos: <a href="https://fundacioncnse-dilse.org/">DILSE, Diccionario de Lengua de Signos Española</a>, Fundación CNSE. Licencia CC BY-NC-SA 3.0: uso sin ánimo de lucro, con este crédito. La foto de HERNIA es de un signante, publicada con su permiso: no está incluida en esa licencia ni se puede reutilizar. Las imágenes de Perú, Rumanía, Ucrania, Polonia, Suiza, Bélgica, Venezuela, Ecuador, México, Cuba, Brasil, Marruecos, Argelia, Senegal, Pakistán y Filipinas están creadas con inteligencia artificial: no son fotos de un signante ni del DILSE. La glosa automática es un borrador: revísala siempre.<br>Herramienta creada por Cal Pierce.</footer>
 
 <script src="vendor/gifenc.js"></script>
 <script>
@@ -818,7 +818,7 @@ const MORE={"afgano":"afganistán","albanés":"albania","angoleño":"angola","ar
 const MORE2='antigua y barbuda|bahamas|barbados|baréin|brunéi|burundi|bután|chequia|comoras|dominica|esuatini|fiyi|gran bretaña|holanda|kirguistán|lesoto|liechtenstein|malaui|maldivas|micronesia|papúa nueva guinea|países bajos|samoa|san marino|sierra leona|sri lanka|timor oriental|trinidad y tobago|turkmenistán|vaticano|yibuti|emiratos árabes'.split('|');
 const LAND_ALIAS={'ciudad del vaticano':'vaticano','emiratos árabes unidos':'emiratos árabes','bosnia y herzegovina':'bosnia','arabia saudita':'arabia saudí',bangladesh:'bangladés',qatar:'catar',eeuu:'estados unidos'};
 const NOT_LAND_SIGN=/^(ecuador|catar)$/; // in the DILSE these are the line around the Earth and «to taste», not the countries
-const DEMSIGN={egipto:11166,'estados unidos':8090,'perú':900002}; // the DILSE's «egipcio» is the nationality: same sign for the country. Perú: sign confirmed by Cal, AI image
+const DEMSIGN={egipto:11166,'estados unidos':8090,'perú':900002,'rumanía':900003,ucrania:900004,polonia:900005,suiza:900006,'bélgica':900007,venezuela:900008,ecuador:900009,'méxico':900010,cuba:900011,brasil:900012,marruecos:900013,argelia:900014,senegal:900015,'pakistán':900016,filipinas:900017}; // the DILSE's «egipcio» is the nationality: same sign for the country. From 900002: AI images made by Cal
 let LANDS=null;
 function lands(){ // written form -> {c: country, alt: ways the AI may write it}
   if(LANDS)return LANDS;LANDS=new Map();
@@ -983,7 +983,7 @@ let learned='',IDX=[],BYID=new Map(),chunks=new Map(),seq=[],picking=null,exampl
 // ---------- data ----------
 // ids from here up are not DILSE's: photos of signers who gave their permission, or images made with AI. They get their own credit
 const OWN_PHOTO=900000;
-const AI_IMAGE=new Set([900002]); // made with AI, no real person: say so
+const AI_IMAGE=new Set(Array.from({length:16},(_,i)=>900002+i)); // made with AI, no real person: say so
 const ownCredit=()=>{const own=[...new Map(seq.filter(t=>t.id>=OWN_PHOTO).map(t=>[t.id,t.g]))],g=ai=>own.filter(([id])=>AI_IMAGE.has(id)===ai).map(x=>x[1]).join(', ');
   return (g(false)?' · '+g(false)+': foto de un signante, con su permiso':'')+(g(true)?' · '+g(true)+': imagen creada con IA':'')};
 async function loadIndex(){
