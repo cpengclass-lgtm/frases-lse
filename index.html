@@ -387,7 +387,8 @@ const PALI=/^paliativ[oa]s?$/;
 const EASY=()=>[{glosa:'CUIDAR',id:943,nota:''},{glosa:'DOLOR',id:10842,nota:''},{glosa:'NO-HAY',id:1636,nota:'negación con la cabeza'},{glosa:'TRANQUILO',id:3536,nota:''}];
 // The other terms Cal approved on 2026-12-30. short: what replaces the word inside any sentence; the full
 // explanations (medical(), below) are for «X tiene / necesita… TERM», where we know who it is about.
-const XS={ENFERMO:6594,ENFERMEDAD:9674,'MÉDICO':2198,CURAR:955,'NO-PODER':8325,PODER:3660,DOLOR:10842,'NO-HAY':1636,TRANQUILO:3536,MORIR:11713,MEDICINA:2197,DAR:965,DORMIR:1175,DESPERTAR:1062,NO:2400,SENTIR:3057,OPERAR:12548,'DESPUÉS':1070,'CÁNCER':12087,TENER:2956,CUERPO:11227,EXTENDER:1390,POCO:11194,QUITAR:11558,MICROSCOPIO:8975,MIRAR:2266,SABER:3001,PENSAR:11698,MEJORAR:2211,EMPEORAR:1226,SEGURO:8720,SIEMPRE:3483,SUFRIR:3136,MUCHO:11643,QUERER:3304,PEDIR:2611,AYUDAR:10902,PELIGROSO:5748,'OTRA-VEZ':8908,ANTES:207,AHORA:628};
+const XS={ENFERMO:6594,ENFERMEDAD:9674,'MÉDICO':2198,CURAR:955,'NO-PODER':8325,PODER:3660,DOLOR:10842,'NO-HAY':1636,TRANQUILO:3536,MORIR:11713,MEDICINA:2197,DAR:965,DORMIR:1175,DESPERTAR:1062,NO:2400,SENTIR:3057,OPERAR:12548,'DESPUÉS':1070,'CÁNCER':12087,TENER:2956,CUERPO:11227,EXTENDER:1390,POCO:11194,QUITAR:11558,MICROSCOPIO:8975,MIRAR:2266,SABER:3001,PENSAR:11698,MEJORAR:2211,EMPEORAR:1226,SEGURO:8720,SIEMPRE:3483,SUFRIR:3136,MUCHO:11643,QUERER:3304,PEDIR:2611,AYUDAR:10902,PELIGROSO:5748,'OTRA-VEZ':8908,ANTES:207,AHORA:628,
+ 'PULMÓN':8229,'INFECCIÓN':12485,FIEBRE:12086,TOSER:2996,RESPIRAR:10510,'DIFÍCIL':1114,'OÍDO':2449,'ARTICULACIÓN':12451,INFLAMAR:1800,DESGASTAR:7126,'POCO-A-POCO':3657,MOVER:12090,SANGRE:12522,'DÉBIL':10918,CANSADO:3398,HIERRO:5961,FALTAR:1414};
 const X=s=>s.split(' ').map(g=>({glosa:g,id:XS[g],nota:/^NO/.test(g)?'negación con la cabeza':''}));
 const LOCAL=/^(local|epidural|raquídea|tópica)$/;
 const HARD=[
@@ -399,7 +400,13 @@ const HARD=[
   [/^reca[ií]das?$/,'ENFERMO OTRA-VEZ'],
   [/^pron[oó]stico$/,'MÉDICO DESPUÉS PENSAR'],
   [/^incurables?$/,'CURAR NO-PODER'],
-  [/^eutanasia$/,'MÉDICO AYUDAR MORIR']];
+  [/^eutanasia$/,'MÉDICO AYUDAR MORIR'],
+  // common illnesses (Cal, 2026-12-30)
+  [/^neumon[ií]as?$|^pulmon[ií]as?$/,'PULMÓN INFECCIÓN'],
+  [/^otitis$/,'OÍDO INFECCIÓN'],
+  [/^artritis$/,'ARTICULACIÓN INFLAMAR'],
+  [/^artrosis$/,'ARTICULACIÓN DESGASTAR'],
+  [/^anemias?$/,'SANGRE DÉBIL']];
 const WEATHER=/pron[oó]stico.*(tiempo|meteorol|lluvia)/i;
 const hardWord=s=>WEATHER.test(s)?null:s.toLowerCase().split(/[^\p{L}]+/u).find(w=>HARD.some(h=>h[0].test(w))||/^(sedar(l[ao]s?)?|anestesiar(l[ao]s?)?|recaído)$/.test(w));
 const TIMEX='(?:hoy|mañana|ayer|pasado mañana|esta (?:mañana|tarde|noche|semana)|el (?:lunes|martes|miércoles|jueves|viernes|sábado|domingo)|la semana que viene)';
@@ -422,6 +429,11 @@ function medical(s,isNP,T){
     mal:W=>[...W(),...X('CÁNCER PELIGROSO CUERPO EXTENDER PODER')],
     rec:W=>[...X('ANTES'),...W(),...X('ENFERMO DESPUÉS MEJORAR AHORA ENFERMO OTRA-VEZ')],
     inc:W=>[...X('MÉDICO ENFERMEDAD CURAR NO-PODER'),...W(),...X('ENFERMEDAD SIEMPRE TENER')],
+    neu:W=>[...W(),...X('PULMÓN INFECCIÓN TENER FIEBRE TOSER RESPIRAR DIFÍCIL')],
+    oti:W=>[...W(),...X('OÍDO INFECCIÓN TENER OÍDO DOLOR MÉDICO MEDICINA DAR')],
+    art:W=>[...W(),...X('ARTICULACIÓN INFLAMAR DOLOR MOVER DIFÍCIL')],
+    aro:W=>[...W(),...X('ARTICULACIÓN POCO-A-POCO DESGASTAR DOLOR MOVER DIFÍCIL')],
+    anm:(W,W2,iron)=>[...W(),...X('SANGRE DÉBIL'),...W2(),...X('CANSADO MUCHO'),...(iron?X('HIERRO FALTAR'):[])],
     eut:(W,W2)=>[...W(),...X('ENFERMO SUFRIR MUCHO'),...W2(),...X('MORIR QUERER PEDIR MÉDICO AYUDAR'),...W2(),...X('MORIR DOLOR NO-HAY')]};
   const AUX='(?:(?:he|has|ha|hemos|han|voy a|vas a|va a|vamos a|van a) )?',ARTX='(?:el |la |un |una |unas |unos )*';
   const HAVE='(?:tengo|tienes|tiene|tenemos|tienen|tenido|tener)',NEED='(?:necesito|necesitas|necesita|necesitamos|necesitan|necesitado|necesitar|recibo|recibes|recibe|recibimos|reciben|recibido|recibir)',WANT='(?:quiero|quieres|quiere|queremos|quieren|pido|pides|pide|pedimos|piden|pedido|pedir)',BE='(?:estoy|estás|está|estamos|están)';
@@ -434,6 +446,9 @@ function medical(s,isNP,T){
     ['mal',HAVE+' '+ARTX+'(?:tumor|tumores|cáncer) malignos?'],
     ['rec','(?:(?:he|has|ha|hemos|han) tenido|'+HAVE+'|tuvo) '+ARTX+'reca[ií]da'],['rec','(?:he|has|ha|hemos|han) recaído'],
     ['inc',HAVE+' '+ARTX+'enfermedad incurable'],
+    ['neu',HAVE+' '+ARTX+'(?:neumon[ií]a|pulmon[ií]a)'],['oti',HAVE+' '+ARTX+'otitis'],
+    ['art',HAVE+' '+ARTX+'artritis'],['aro',HAVE+' '+ARTX+'artrosis'],
+    ['anm',HAVE+' '+ARTX+'anemia( ferropénica| por falta de hierro)?'],
     ['eut',AUX+WANT+' '+ARTX+'eutanasia']];
   for(const [k,re] of PAT)if((m=s.match(new RegExp('^(?:(.+?) )??('+re+')$','iu')))&&(!m[1]||okX(m[1])))
     return wrap(WORD[k](...mk(m[1],person(m[2].split(' ')[0].toLowerCase())),m[3]));
