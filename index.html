@@ -794,6 +794,9 @@ function voted(raw,IDX){
 }
 // «tumor» is signed CÁNCER, except when the sentence says it's benign: then CÁNCER must never appear as if it were true.
 let BENIGN=false;
+// Whole sentences with a gloss sent by Cal, kept exactly as written. Keys: lower case, no accents or punctuation.
+const GIVEN={
+  'no puedo coger la caja porque me duele la hernia':[['CAJA',9826],['COGER',737],['PODER',3660],['NO',2400,'negación con la cabeza'],['POR',3676],['HERNIA',null,'sin foto en DILSE'],['YO',null],['DOLOR',10842]]}; // Cal, 2026-12-30
 const isBenign=s=>/(^|[^\p{L}])tumor(es)?(?![\p{L}])/iu.test(s)&&/(^|[^\p{L}])(benign[oa]s?|no (es|son|era|eran|parece) (un )?(tumor )?malignos?)(?![\p{L}])/iu.test(s);
 // ---- People's names are fingerspelled, also when the name is an ordinary word (Clara, Rosa, Pilar, Luz) ----
 // «(Clara)» or «Clara (nombre)»: the hint always wins and is never signed. Without it: a known first name with a capital, unless
@@ -862,6 +865,7 @@ function translate(es,IDX,examples){
   for(const ex of examples||[]){if(nrm(ex.es||'').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim()===key){
     const signos=[];const re=/([^\s\[(]+)(?:\[(\d+)\])?(?:\s*\(([^)]*)\))?/g;let m;while((m=re.exec(ex.lse))){signos.push({glosa:m[1],id:m[2]?Number(m[2]):null,nota:m[3]||''})}
     return {signos,explicacion:'Frase igual a un ejemplo guardado por el signante nativo.'}}}
+  if(GIVEN[key])return {signos:GIVEN[key].map(([glosa,id,nota])=>(id==null&&!nota?sign(glosa.toLowerCase()):{glosa,id,nota:nota||''})),facil:true,explicacion:'Glosa escrita a mano para esta frase: no la cambian ni las reglas ni la IA.'};
   if(!NAMING)return withNames(es,IDX);
   const sentences=es.match(/[^.!?¿¡]+[.!?]*|[¿¡][^?!]+[?!]?/g)||[es];
   let signos=[];
