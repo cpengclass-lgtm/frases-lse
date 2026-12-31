@@ -29,6 +29,8 @@ En el móvil la app usa reglas de gramática de LSE. En **Chrome de ordenador** 
 3. La primera vez Chrome descarga el modelo (varios GB). Puede tardar unos minutos; mientras tanto la app usa las reglas.
 4. Para ver si el modelo está listo, escribe `chrome://on-device-internals` en la barra de direcciones.
 
+[comparar.html](https://cpengclass-lgtm.github.io/frases-lse/comparar.html) compara en tu Chrome la IA pequeña (beta) y la IA de Chrome con 20 frases.
+
 Si la casilla no aparece, el equipo o la versión de Chrome todavía no lo admite: la app sigue funcionando con las reglas. Si el disco baja de 10 GB libres, Chrome borra el modelo y lo vuelve a descargar más tarde.
 
 ## IA en el móvil (Gemma)

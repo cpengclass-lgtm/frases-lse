@@ -1246,12 +1246,32 @@ const AI_EX=[
 ['Si llueve, no vamos a la playa','SI LLOVER, NOSOTROS PLAYA IR NO'],
 ['La Constitución española entra en vigor','CONSTITUCIÓN ESPAÑA EMPEZAR CONTINUAR'],
 ['Me pica el ojo','YO OJO PICOR']];
+// Chrome's AI only reorders the rules' signs. It copies whole lines of signs much more reliably than it returns lists of
+// positions, so its examples have the shape of its task: sentence, provisional signs, right order. Mostly Cal's voted sentences.
+const AI_ORDER_SYS=AI_SYS.split('Te doy los signos')[0]+'Te doy los signos de una frase en un orden provisional, que casi siempre ya es correcto. Escribe los mismos signos en el orden correcto de LSE, sin añadir, quitar ni cambiar ninguno. Si dudas, deja el orden provisional. Responde solo con los signos, en una línea.';
+const AI_ORDER_EX=[ // [español, provisional = right] or [español, provisional, right]
+['El perro persigue al gato','PERRO PERSEGUIR GATO'],
+['Mi madre me dio un libro','MI MADRE LIBRO DAR'],
+['Nunca he estado en París','YO PARÍS IR NUNCA'],
+['Cuando llegué a casa, mi hijo ya estaba durmiendo','YO CASA LLEGAR MI HIJO DORMIR YA'],
+['Este restaurante es el mejor de la ciudad','RESTAURANTE ESTE CIUDAD MEJOR'],
+['¿De quién es este coche?','COCHE ESTE DUEÑO QUIÉN'],
+['No quiero café, sino té','YO CAFÉ NO TÉ SÍ'],
+['¿Prefieres ir en tren o en coche?','TÚ TREN COCHE PREFERIR CUÁL'],
+['Me gustaría vivir cerca del mar','YO MAR CERCA VIVIR APETECER'],
+['Solo he dormido cuatro horas','YO DORMIR HORA CUATRO SOLO'],
+['El niño está llorando porque tiene hambre','NIÑO LLORAR POR-QUÉ HAMBRE'],
+['Se me ha olvidado el móvil en casa','CASA YO MÓVIL OLVIDAR'],
+['Cada día me levanto a las siete','TODOS-LOS-DÍAS YO HORA SIETE LEVANTARSE'],
+['Hay muchos estudiantes en el colegio','COLEGIO ESTUDIANTE MUCHO HABER'],
+['Me gusta mucho el chocolate','YO MUCHO CHOCOLATE GUSTAR','YO CHOCOLATE GUSTAR MUCHO'],
+['Mi padre no come carne','MI PADRE CARNE COMER NO']];
 const AI_SCHEMA={type:'object',properties:{signos:{type:'array',items:{type:'object',properties:{glosa:{type:'string'},id:{type:['integer','null']},nota:{type:'string'}},required:['glosa','id']}}},required:['signos']};
 let lmBase=null,aiState='unavailable';
 async function aiCheck(){if(!('LanguageModel' in self))return 'unavailable';try{aiState=await LanguageModel.availability(LM_OPTS)}catch{aiState='unavailable'}return aiState}
 async function aiSession(){
   if(lmBase)return lmBase;
-  lmBase=await LanguageModel.create({...LM_OPTS,initialPrompts:[{role:'system',content:AI_SYS}],
+  lmBase=await LanguageModel.create({...LM_OPTS,initialPrompts:[{role:'system',content:AI_ORDER_SYS}],
     monitor(m){m.addEventListener('downloadprogress',e=>{$('st').className='status';$('st').textContent='Descargando la IA de Chrome (solo la primera vez)… '+Math.round(e.loaded*100)+'%'})}});
   aiState='available';return lmBase;
 }
@@ -1259,22 +1279,26 @@ async function aiTranslate(es){
   // The rules choose the signs; the small model may only change their order (it cannot drop or invent signs).
   const draft=RT.translate(es,IDX,examples);
   if(draft.facil||draft.signos.some(x=>x.glosa==='DE-CABECERA')||/^Frase igual/.test(draft.explicacion)||draft.signos.length<3)return draft;
-  const n=draft.signos.length;
-  const base=await aiSession();const s=typeof base.clone==='function'?await base.clone():await LanguageModel.create({...LM_OPTS,initialPrompts:[{role:'system',content:AI_SYS}]});
-  const ex=[...AI_EX,...examples.slice(-10).map(x=>[x.es,String(x.lse||'').replace(/\[\d+\]/g,'').replace(/\s*\([^)]*\)/g,'')])].map(([a,b])=>`Español: ${a}\nLSE: ${b}`).join('\n');
-  const list=draft.signos.map((x,i)=>`${i+1}. ${x.glosa}`).join('\n');
-  const prompt=`Ejemplos de orden correcto en LSE:\n${ex}\n\nFrase: ${es}\nSignos (en un orden provisional):\n${list}\n\nDevuelve el orden correcto en LSE como lista de números, usando cada número del 1 al ${n} una sola vez. Ejemplo de respuesta: {"orden":[${[...Array(n).keys()].map(i=>i+1).join(',')}]}`;
-  const sch={type:'object',properties:{orden:{type:'array',items:{type:'integer',minimum:1,maximum:n},minItems:n,maxItems:n}},required:['orden']};
+  const n=draft.signos.length,key=g=>String(g).toUpperCase().replace(/[\s,]+/g,'-');
+  const base=await aiSession();const s=typeof base.clone==='function'?await base.clone():await LanguageModel.create({...LM_OPTS,initialPrompts:[{role:'system',content:AI_ORDER_SYS}]});
+  const mine=examples.slice(-10).map(x=>[x.es,String(x.lse||'').replace(/\[\d+\]/g,'').replace(/\s*\([^)]*\)/g,'').replace(/,/g,'').trim()]).filter(x=>x[1]);
+  const ex=[...AI_ORDER_EX,...mine].map(([a,b,c])=>`Frase: ${a}\nSignos: ${b}\nLSE: ${c||b}`).join('\n\n');
+  const prompt=`${ex}\n\nFrase: ${es}\nSignos: ${draft.signos.map(x=>key(x.glosa)).join(' ')}\nLSE:`;
   try{
-    const out=await Promise.race([s.prompt(prompt,{responseConstraint:sch}),new Promise((_,ko)=>setTimeout(()=>ko(new Error('tiempo')),45000))]);
-    const j=JSON.parse(out);const seen=new Set(),ord=[];
-    for(const k of j.orden||[]){const i=Number(k)-1;if(i>=0&&i<n&&!seen.has(i)){seen.add(i);ord.push(i)}}
-    if(ord.length<n-1)throw new Error('orden incompleto');
-    for(let i=0;i<n;i++)if(!seen.has(i))ord.push(i);
+    const out=await Promise.race([s.prompt(prompt),new Promise((_,ko)=>setTimeout(()=>ko(new Error('tiempo')),45000))]);
+    const ord=aiOrder(out,draft.signos.map(x=>key(x.glosa)));
+    if(!ord)return {...draft,explicacion:'La IA de Chrome cambió algún signo; se usa el orden de las reglas. '+draft.explicacion};
     {let g=0;while(g<n&&GM_GREET.test(draft.signos[g].glosa))g++;ord.sort((x,y)=>(x<g?x:g)-(y<g?y:g))} // the greeting stays first
     const changed=ord.some((v,i)=>v!==i);
     return {signos:ord.map(i=>draft.signos[i]),explicacion:changed?'Signos elegidos por las reglas; orden revisado por la IA de Chrome. Es un borrador: revísalo.':'Signos y orden por las reglas; la IA de Chrome está de acuerdo con el orden. Revísalo.'};
   }finally{try{s.destroy()}catch{}}
+}
+// The model's line of signs as positions in the rules' answer, or null when it dropped, added or changed a sign.
+function aiOrder(out,keys){
+  const line=String(out||'').replace(/[*`]/g,'').split('\n').map(l=>l.replace(/^\s*(LSE|SIGNOS)\s*:/i,'').trim()).find(Boolean)||'';
+  const toks=line.toUpperCase().normalize('NFC').split(/[\s,.]+/).filter(Boolean),left=keys.map(k=>k.normalize('NFC')),ord=[];
+  for(const t of toks){const i=left.indexOf(t);if(i<0)return null;left[i]=null;ord.push(i)}
+  return ord.length===keys.length?ord:null;
 }
 
 // ---------- On-phone AI: Gemma 4 E2B in the browser (LiteRT-LM, WebGPU) ----------
@@ -1684,6 +1708,8 @@ if(STANDALONE){
     $('st3').textContent=`Importados ${n} ejemplos.`}catch{$('st3').textContent='Ese archivo no es una lista de ejemplos.'}$('exFile').value=''};
 }
 render();
+// comparar.html opens the app in a hidden frame and asks it directly
+if(new URLSearchParams(location.search).has('comparar'))window.LSE_PRUEBA={RT,LM_OPTS,AI_SYS,AI_EX,aiTranslate,get IDX(){return IDX},sinEjemplos(){examples=[]}};
 }
 </script>
 </body>
