@@ -498,7 +498,7 @@ function markNouns(text){
   }
   return out.join(' ');
 }
-function clause(toks,isQ,orig){
+function clause(toks,isQ,orig,greeted){
   toks=toks.flatMap(t=>{const l=t.toLowerCase();if(!SPEC[l])return [t];const r=SPEC[l].split(' ');return r.length===1&&FEMP.has(r[0])&&/as?$/.test(l)&&!/as?$/.test(r[0])?[t]:r});
   const time=[],subj=[],place=[],other=[],verbs=[],modals=[],neg=[],wh=[],conj=[];
   let hard=false,fixed=false,nameQ=false,whNoun=0,copula=false,subjNoun=false,adv=[],mode=null,seenVerb=false,implied=null,exper=null,clit=null,group=null,afterArt=false,poss=null,negVerb=false;
@@ -556,7 +556,7 @@ function clause(toks,isQ,orig){
       if(r.copula)copula=true;else{afterArt=false;mode=null;copula=false}(r.time?time:r.aux?modals:verbs).push(...r.signs);i+=r.skip;seenVerb=true;continue}}
     let f=FORMS.get(w)||(NF.has(w)&&!nounLemma(w)?NF.get(w):null);
     if(!f){const m=w.match(/^(.+?(?:ar|er|ir|ír|ando|iendo))(me|te|se|nos|os|lo|la|le|los|las|les)$/);if(m&&FORMS.get(m[1].replace(/á(?=ndo)/,'a').replace(/ié(?=ndo)/,'ie')))f=FORMS.get(m[1].replace(/á(?=ndo)/,'a').replace(/ié(?=ndo)/,'ie'))}
-    const capName=/^[A-ZÁÉÍÓÚÑ]/.test(raw)&&i>0;
+    const capName=/^[A-ZÁÉÍÓÚÑ]/.test(raw)&&(i>0||greeted);
     if(f&&f.p===-2&&afterArt&&!nounLemma(w))f=null; // «el pedido»: a participle after an article is a noun
     const isHead=capName?(HEAD.has(w)&&best(w)?w:null):nounLemma(w);
     const nounContext=afterArt||(poss&&!clit)||copula||mode==='place'||(i>0&&/^(en|a|de|desde|hasta|para|por|sin)$/.test(pv))||(i>0&&NUM.has((toks[i-1]||'').toLowerCase()))||(i>0&&(FORMS.get((toks[i-1]||'').toLowerCase())||{}).v==='tener');
@@ -584,7 +584,7 @@ function clause(toks,isQ,orig){
     // content word
     let lem=isHead,s;
     if(lem)s=sign(lem,'',lem==='solo'&&afterArt?/Sin compañía/:undefined);else{ // «vive sola»: alone, not «only»
-      const cap=/^[A-ZÁÉÍÓÚÑ]/.test(raw)&&i>0;s=NAT[raw.toLowerCase()]?gl(NAT[raw.toLowerCase()].toUpperCase(),'país: deletrear o signo local'):gl(raw.toUpperCase(),cap?'nombre: deletrear':'')}
+      const cap=capName;s=NAT[raw.toLowerCase()]?gl(NAT[raw.toLowerCase()].toUpperCase(),'país: deletrear o signo local'):gl(raw.toUpperCase(),cap?'nombre: deletrear':'')}
     const grp=[];if(poss){grp.push(poss===poss.toUpperCase()?gl(poss,'señalar'):sign(poss));poss=null}
     if(whNoun===1){s.nota='cejas fruncidas (pregunta)';whNoun=2}
     grp.push(s);afterArt=false;
@@ -897,6 +897,19 @@ function withNames(es,IDX){
     if(lost.length)r.explicacion=lost.join(', ')+(lost.length>1?' no tienen':' no tiene')+' signo en el DILSE: se deletrea. Si conoces el signo local, úsalo. '+r.explicacion;
     if(N.guess.length)r.explicacion=N.guess.map(g=>'«'+g+'»').join(', ')+(N.guess.length>1?' se deletrean porque parecen nombres':' se deletrea porque parece un nombre')+' de persona. Si no lo es, escríbelo en minúscula. '+r.explicacion;
     return r}finally{NAMING=false}}
+// A greeting is signed first, on its own, also when it was typed without a comma: «Hola me llamo Cal» = HOLA, YO NOMBRE C-A-L.
+// It takes along who is greeted («Hola a todos», «Hola Ana me llamo…»), but not a subject («Hola Ana viene mañana»).
+const GREET=/^([\s¿¡]*)((?:hola|buenos d[ií]as|buenas tardes|buenas noches|adi[oó]s|chao|hasta luego)(?:\s+a\s+tod[oa]s)?)(?![\p{L}\p{M}])(?!\s+(?:a|de|del|al)\s)[\s,;:]*/iu;
+function splitGreeting(s){
+  const out=[];let m;
+  while((m=s.match(GREET))){
+    let g=m[2],rest=s.slice(m[0].length);
+    const v=rest.match(/^(\p{Lu}[\p{L}\p{M}]*|mamá|papá|cariño|amig[oa]s?|chic[oa]s)[\s,]+(?:no\s+)?([\p{L}\p{M}]+)/u);
+    if(v&&!FORMS.has(v[1].toLowerCase())&&(/^(yo|tú|me|te|nos|os|qué|que|cómo|como|dónde|donde)$/i.test(v[2])||[0,1,3,4].includes((FORMS.get(v[2].toLowerCase())||{}).p))){
+      g+=' '+v[1];rest=rest.slice(v[1].length).replace(/^[\s,;:]+/,'')}
+    if(!/[\p{L}\p{N}]/u.test(rest))break; // only a greeting
+    out.push({s:g,greeted:false});s=(/¿/.test(m[1])?'¿':'')+rest}
+  out.push({s,greeted:out.length>0});return out}
 function translate(es,IDX,examples){
   if(!BENIGN&&isBenign(es)){BENIGN=true;try{return translate(es,IDX,examples)}finally{BENIGN=false}}
   init(IDX);es=clean(es,IDX);
@@ -908,7 +921,7 @@ function translate(es,IDX,examples){
   if(!NAMING)return withNames(es,IDX);
   const sentences=es.match(/[^.!?¿¡]+[.!?]*|[¿¡][^?!]+[?!]?/g)||[es];
   let signos=[];
-  for(let sRaw of sentences){
+  for(let {s:sRaw,greeted} of sentences.flatMap(splitGreeting)){
     // «quiero vino», «bebo vino»: after another verb it's the drink, not «venir»
     sRaw=sRaw.replace(/(\p{L}+) vino(?=$|[\s,.!?])/giu,(m,v)=>FORMS.get(v.toLowerCase())&&!nounLemma(v.toLowerCase())?v+' el vino':m);
     sRaw=markNouns(sRaw);
@@ -936,7 +949,7 @@ function translate(es,IDX,examples){
         const queViene=prev==='que'&&/^(viene|vienen)$/.test(w);
         if(finite&&!queViene&&hasVerb&&!['que','a','de'].includes(prev)&&!(f.v==='ir'&&(T[i+1]||'').toLowerCase()==='a')){const cur=segs[segs.length-1],nw=[];while(cur.length&&NEGW.has(cur[cur.length-1].toLowerCase()))nw.unshift(cur.pop());segs.push(nw)}
         if(finite&&!queViene)hasVerb=true;segs[segs.length-1].push(T[i])}
-      const out=segs.filter(x=>x.length).map(x=>clause(x,isQ,x.join(' ')));
+      const out=segs.filter(x=>x.length).map((x,k)=>clause(x,isQ,x.join(' '),greeted&&k===0&&p===parts[0]));
       // time signs from any part go first; the same subject is not repeated
       const isTime=x=>TIME.has(x.glosa.toLowerCase())||/^(PRÓXIMO|PASADO-MAÑANA)$/.test(x.glosa);
       const times=[];for(const c of out.slice(1))for(let k=c.length-1;k>=0;k--)if(isTime(c[k])){times.unshift(c[k]);c.splice(k,1)}
@@ -1230,6 +1243,7 @@ async function aiTranslate(es){
     for(const k of j.orden||[]){const i=Number(k)-1;if(i>=0&&i<n&&!seen.has(i)){seen.add(i);ord.push(i)}}
     if(ord.length<n-1)throw new Error('orden incompleto');
     for(let i=0;i<n;i++)if(!seen.has(i))ord.push(i);
+    {let g=0;while(g<n&&GM_GREET.test(draft.signos[g].glosa))g++;ord.sort((x,y)=>(x<g?x:g)-(y<g?y:g))} // the greeting stays first
     const changed=ord.some((v,i)=>v!==i);
     return {signos:ord.map(i=>draft.signos[i]),explicacion:changed?'Signos elegidos por las reglas; orden revisado por la IA de Chrome. Es un borrador: revísalo.':'Signos y orden por las reglas; la IA de Chrome está de acuerdo con el orden. Revísalo.'};
   }finally{try{s.destroy()}catch{}}
@@ -1268,7 +1282,13 @@ const GM_PRON=/^(YO|TÚ|NOSOTROS|NOSOTRAS|VOSOTROS|VOSOTRAS|USTED|USTEDES)$/;
 // «A porque B» signs A, POR-QUÉ, B (Cal): the rules' answer has POR-QUÉ in the middle, not at the end as in a question.
 const gmMid=g=>g.indexOf('POR-QUÉ')>0&&g.indexOf('POR-QUÉ')<g.length-1;
 const gmReason=draft=>gmMid(draft.signos.map(x=>String(x.glosa).toUpperCase()));
+// A greeting at the start of the rules' answer stays first in the AI's too, before the time and «yo».
+const GM_GREET=/^(HOLA|BUENOS-DÍAS|BUENAS-TARDES|BUENAS-NOCHES|ADIÓS|CHAO|HASTA-LUEGO)$/;
 function gmFixOrder(toks,draft){
+  const greet=[];for(const x of draft.signos){const g=String(x.glosa).toUpperCase();if(!GM_GREET.test(g)||!toks.includes(g))break;greet.push(g)}
+  return [...greet,...gmOrder(toks.filter(g=>!greet.includes(g)),draft)];
+}
+function gmOrder(toks,draft){
   let t=[...toks];
   const isVerb=g=>/(AR|ER|IR|ÍR)$/.test(g)&&(g.length>3||g==='IR');
   const negSign=v=>IDX.find(x=>x.s&&norm(x.e)===norm(v)+' (#no '+norm(v)+')');
