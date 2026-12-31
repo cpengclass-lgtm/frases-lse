@@ -244,7 +244,7 @@ function init(IDX){IDXREF=IDX;
   for(const [k,v] of FORMS){const n=nrm(k);if(n!==k&&!FORMS.has(n)&&!NF.has(n))NF.set(n,v)}
   // fixed expressions from DILSE: «buenos días», «¿qué tal?», «de nada»…
   const good=/saludo|cortesía|despedi|fórmula|agradec/i;
-  for(const x of IDX){if(!x.s)continue;const m=x.e.match(/\(#([^)]+)\)/);if(!m)continue;
+  for(const x of IDX){if(!x.s||x.id===12572)continue;const m=x.e.match(/\(#([^)]+)\)/);if(!m)continue; // 12572 «médico de cabecera o de familia»: see DE_CABECERA
     if(/protesta/i.test(x.d))continue;
     for(const alt of m[1].split(/,\s*o\s+|\s+o\s+/)){const ph=nrm(alt.replace(/[¿?¡!.]/g,'').trim());const n=ph.split(/\s+/).length;
       if(n<2||n>5||/\b(alguien|algo|algun|alguno|uno|una cosa)\b/.test(ph)||/^no /.test(ph))continue;
@@ -498,7 +498,34 @@ function markNouns(text){
   }
   return out.join(' ');
 }
+// «médico/enfermera… de cabecera», «médico de familia» (DILSE: the same sign): the professional, then DE-CABECERA
+// (sign confirmed by Cal, 2026-12-31). Other meanings («la cabecera de la cama», «libro de cabecera») are left alone.
+const DE_CABECERA=900018;
+const CAREP=/^(médic[oa]|medic[oa]|doctora?|enfermer[oa]|auxiliar|pediatra|matron[oa]?|comadrona|especialista|geriatra|psicólog[oa]|psiquiatra|fisioterapeuta|ginecólog[oa]|dentista|cardiólog[oa]|oncólog[oa]|neurólog[oa]|facultativ[oa]|profesional|sanitari[oa])(e?s)?$/;
+function takeCabecera(toks){
+  const out=[],after=[];
+  for(let i=0;i<toks.length;i++){
+    const w=strip(toks[i]);out.push(toks[i]);
+    if(!CAREP.test(w)||toks[i].toLowerCase()!==w||strip(toks[i+1])!=='de')continue;
+    const k=strip(toks[i+2]);
+    if(k!=='cabecera'&&!(k==='familia'&&/^(m[ée]dic|doctor|enfermer)/.test(w)))continue;
+    out[out.length-1]+=toks[i+2].replace(/^[\p{L}]+/u,'');i+=2;
+    const last=(SPEC[w]||w).split(' ').pop();after.push((nounLemma(last)||last).toUpperCase());
+  }
+  return {toks:out,after};
+}
+function putCabecera(out,after){
+  let from=0;
+  for(const g of after){
+    let k=out.findIndex((x,i)=>i>=from&&nrm(x.glosa)===nrm(g));
+    if(k<0)k=out.findIndex((x,i)=>i>=from&&/^(MÉDICO|DOCTOR|ENFERMERO)$/.test(x.glosa));
+    if(k<0)continue;
+    if(out[k+1]?.glosa==='MUJER')k++;
+    out.splice(k+1,0,{glosa:'DE-CABECERA',id:DE_CABECERA,nota:''});from=k+2;
+  }
+}
 function clause(toks,isQ,orig,greeted){
+  const cab=takeCabecera(toks);toks=cab.toks;
   toks=toks.flatMap(t=>{const l=t.toLowerCase();if(!SPEC[l])return [t];const r=SPEC[l].split(' ');return r.length===1&&FEMP.has(r[0])&&/as?$/.test(l)&&!/as?$/.test(r[0])?[t]:r});
   const time=[],subj=[],place=[],other=[],verbs=[],modals=[],neg=[],wh=[],conj=[];
   let hard=false,fixed=false,nameQ=false,whNoun=0,copula=false,subjNoun=false,adv=[],mode=null,seenVerb=false,implied=null,exper=null,clit=null,group=null,afterArt=false,poss=null,negVerb=false;
@@ -614,6 +641,7 @@ function clause(toks,isQ,orig,greeted){
    if(m&&SPEC[m[2]]&&!SPEC[m[2]].includes(' ')){const f=SPEC[m[2]].toUpperCase(),pr=/^enfer/.test(m[1])?'ENFERMERO':'MÉDICO';
      const fi=out.findIndex(x=>x.glosa===f),pi=out.findIndex(x=>x.glosa===pr);
      if(fi>=0&&pi>=0&&fi!==pi+1){const [x]=out.splice(fi,1);out.splice(out.findIndex(y=>y.glosa===pr)+1,0,x)}}}
+  putCabecera(out,cab.after);
   if(isQ&&!wh.length&&!whNoun&&!fixed&&out.length){const l=out[out.length-1];l.nota=(l.nota?l.nota+'; ':'')+'cejas arriba (pregunta sí/no)'}
   if(conj.length&&conj[0].glosa==='SI'&&out.length>1){const l=out[out.length-1];l.nota=(l.nota?l.nota+'; ':'')+'cejas arriba, pausa'}
   return out;
@@ -996,7 +1024,7 @@ let learned='',IDX=[],BYID=new Map(),chunks=new Map(),seq=[],picking=null,exampl
 // ---------- data ----------
 // ids from here up are not DILSE's: photos of signers who gave their permission, or images made with AI. They get their own credit
 const OWN_PHOTO=900000;
-const AI_IMAGE=new Set(Array.from({length:16},(_,i)=>900002+i)); // made with AI, no real person: say so
+const AI_IMAGE=new Set(Array.from({length:17},(_,i)=>900002+i)); // made with AI, no real person: say so
 const ownCredit=()=>{const own=[...new Map(seq.filter(t=>t.id>=OWN_PHOTO).map(t=>[t.id,t.g]))],g=ai=>own.filter(([id])=>AI_IMAGE.has(id)===ai).map(x=>x[1]).join(', ');
   return (g(false)?' · '+g(false)+': foto de un signante, con su permiso':'')+(g(true)?' · '+g(true)+': imagen creada con IA':'')};
 async function loadIndex(){
@@ -1230,7 +1258,7 @@ async function aiSession(){
 async function aiTranslate(es){
   // The rules choose the signs; the small model may only change their order (it cannot drop or invent signs).
   const draft=RT.translate(es,IDX,examples);
-  if(draft.facil||/^Frase igual/.test(draft.explicacion)||draft.signos.length<3)return draft;
+  if(draft.facil||draft.signos.some(x=>x.glosa==='DE-CABECERA')||/^Frase igual/.test(draft.explicacion)||draft.signos.length<3)return draft;
   const n=draft.signos.length;
   const base=await aiSession();const s=typeof base.clone==='function'?await base.clone():await LanguageModel.create({...LM_OPTS,initialPrompts:[{role:'system',content:AI_SYS}]});
   const ex=[...AI_EX,...examples.slice(-10).map(x=>[x.es,String(x.lse||'').replace(/\[\d+\]/g,'').replace(/\s*\([^)]*\)/g,'')])].map(([a,b])=>`Español: ${a}\nLSE: ${b}`).join('\n');
@@ -1394,7 +1422,7 @@ function gmInSentence(g,es){
 }
 async function gmTranslate(es){
   const draft=RT.translate(es,IDX,examples);
-  if(draft.facil||/^Frase igual/.test(draft.explicacion))return draft;
+  if(draft.facil||draft.signos.some(x=>x.glosa==='DE-CABECERA')||/^Frase igual/.test(draft.explicacion))return draft;
   if(!gmEngine)await gmLoad(p=>{$('st').textContent='Cargando la IA del móvil… '+(p.totalBytes?Math.round(100*p.loadedBytes/p.totalBytes)+'%':'')});
   $('st').textContent='Traduciendo con la IA del móvil…';
   const ex=[...AI_EX,...GM_EX,...examples.slice(-10).map(x=>[x.es,String(x.lse||'').replace(/\[\d+\]/g,'').replace(/\s*\([^)]*\)/g,'')])];

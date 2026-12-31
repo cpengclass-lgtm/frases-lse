@@ -45,6 +45,8 @@ La foto de HERNIA (`data/p/264.json`) es de un signante, publicada con su permis
 
 Las imágenes de Perú, Rumanía, Ucrania, Polonia, Suiza, Bélgica, Venezuela, Ecuador, México, Cuba, Brasil, Marruecos, Argelia, Senegal, Pakistán y Filipinas (`data/p/265.json` a `data/p/280.json`) están creadas con inteligencia artificial por Cal Pierce: no son fotos de un signante ni del DILSE.
 
+La imagen de DE CABECERA (`data/p/281.json`) también está creada con inteligencia artificial por Cal Pierce.
+
 Herramienta creada por Cal Pierce.
 
 ## Licencia
