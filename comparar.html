@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparar las dos IA</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#13201b,#e8f0ec);--soft:light-dark(#5a6a63,#9db0a7);--line:light-dark(#d9e2de,#2a3a33);--card:light-dark(#f3f7f5,#17231e);--ok:light-dark(#0f6b55,#7fd6bd);--bad:light-dark(#b4452a,#ff9d80)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+header{background:#0f6b55;color:#fff;padding:18px 16px}
+h1{margin:0;font-size:22px}
+main{max-width:860px;margin:0 auto;padding:16px}
+button{font:inherit;font-weight:700;min-height:48px;padding:8px 20px;border-radius:10px;border:2px solid #0f6b55;background:#0f6b55;color:#fff;cursor:pointer;margin:4px 6px 4px 0}
+button:disabled{opacity:.45;cursor:default}
+progress{width:100%;height:14px}
+.card{background:var(--card);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.card b{display:block;margin-bottom:6px}
+dl{display:grid;grid-template-columns:9.5em 1fr;gap:4px 12px;margin:0;font-size:15px}
+dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+.si{color:var(--ok)}.no{color:var(--bad)}
+small{color:var(--soft)}
+#res{font-weight:700}
+iframe{position:absolute;width:1px;height:1px;opacity:0;border:0;pointer-events:none}
+@media(max-width:520px){dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:6px}}
+</style>
+</head>
+<body>
+<header><h1>Comparar las dos IA</h1></header>
+<main>
+<p>20 frases. Lo que mostraría la app con la IA pequeña (beta) y con la IA de Chrome en el ordenador.</p>
+<p><button id="go" disabled>Empezar</button><button id="copy" disabled>Copiar resultados</button></p>
+<progress id="bar" max="1" value="0" hidden></progress>
+<p id="st" role="status">Preparando…</p>
+<p id="res"></p>
+<div id="out"></div>
+<p><small>Ninguna de estas frases se usó para entrenar la IA pequeña ni como ejemplo para la de Chrome. Las respuestas de la beta ya están calculadas con el mismo modelo que descarga la app.</small></p>
+</main>
+<iframe id="app" src="index.html?comparar" title="La app" tabindex="-1" aria-hidden="true"></iframe>
+<script>
+const FRASES=[
+{"es": "La intérprete llega a las nueve", "ok": "INTÉRPRETE HORA NUEVE LLEGAR", "reglas": "INTÉRPRETE HORA NUEVE LLEGAR", "beta": "INTÉRPRETE HORA NUEVE LLEGAR", "raw": "INTERPRETTE HORA NUEVE LLEGAR", "cae": true},
+{"es": "Cada día limpio la cocina", "ok": "TODOS-LOS-DÍAS YO COCINA LIMPIAR", "reglas": "TODOS-LOS-DÍAS YO COCINA LIMPIAR", "beta": "TODOS-LOS-DÍAS YO COCINA LIMPIAR", "raw": "TODOS-LOS-DÍAS YO COCINA LIMPIAR", "cae": false},
+{"es": "El año pasado aprendí lengua de signos", "ok": "AÑO PASADO YO LENGUA-DE-SIGNOS APRENDER", "reglas": "AÑO PASADO YO LENGUA-DE-SIGNOS APRENDER", "beta": "AÑO PASADO YO LENGUA-DE-SIGNOS APRENDER", "raw": "AÑO PASADO YO LENGUA-DE-SIGNOS APRENDER", "cae": false},
+{"es": "Mantengo la calma", "ok": "YO CALMA MANTENER", "reglas": "MANTENGO CALMA", "beta": "MANTENGO CALMA", "raw": "YO CALIDAD MantAR", "cae": true},
+{"es": "¿Cuál es tu libro?", "ok": "TU LIBRO CUÁL", "reglas": "TU LIBRO CUÁL", "beta": "TU LIBRO CUÁL", "raw": "TU LIBRO CUÁL", "cae": false},
+{"es": "Hace falta más tiempo", "ok": "TIEMPO MÁS FALTAR", "reglas": "MÁS TIEMPO FALTAR", "beta": "MÁS TIEMPO FALTAR", "raw": "TIEMPO MÁS DIFÍCIL", "cae": true},
+{"es": "Te doy un regalo", "ok": "YO TÚ REGALO DAR", "reglas": "YO REGALO DAR", "beta": "YO REGALO DAR", "raw": "YO TÚ REGALO DAR", "cae": false},
+{"es": "Mi madre volvió a llamar", "ok": "MI MADRE LLAMAR VOLVER", "reglas": "MI MADRE LLAMAR VOLVER", "beta": "MI MADRE LLAMAR VOLVER", "raw": "MI MADRE LLAMAR VOLVER", "cae": false},
+{"es": "Este vino es demasiado dulce", "ok": "VINO ESTE DULCE MUCHO", "reglas": "VINO ESTE DULCE MUCHO", "beta": "VINO ESTE DULCE MUCHO", "raw": "VINO ESTE DULCE MUCHO", "cae": false},
+{"es": "¿Por qué no comes?", "ok": "TÚ COMER NO POR-QUÉ", "reglas": "TÚ COMER NO POR-QUÉ", "beta": "TÚ COMER NO POR-QUÉ", "raw": "TÚ COMER NO POR-QUÉ", "cae": false},
+{"es": "La ley entra en vigor el lunes", "ok": "LUNES LEY EMPEZAR CONTINUAR", "reglas": "LUNES LEY EMPEZAR CONTINUAR", "beta": "LUNES LEY EMPEZAR CONTINUAR", "raw": "LUNES LEY GRACIAS", "cae": true},
+{"es": "Mi abuela vive sola", "ok": "MI ABUELO MUJER SOLO VIVIR", "reglas": "MI ABUELO MUJER SOLO VIVIR", "beta": "MI ABUELO MUJER SOLO VIVIR", "raw": "MI ABUELO MUJER VIVIR SOLER", "cae": true},
+{"es": "Me perdí en Madrid", "ok": "YO MADRID PERDER", "reglas": "YO MADRID PERDER", "beta": "YO MADRID PERDER", "raw": "YO MADRID PERDER", "cae": false},
+{"es": "No me gusta el color gris", "ok": "YO COLOR GRIS NO-GUSTAR", "reglas": "YO COLOR GRIS NO-GUSTAR", "beta": "YO COLOR GRIS NO-GUSTAR", "raw": "YO COLOR GRIS NO-GUSTAR", "cae": false},
+{"es": "No trabajo los domingos", "ok": "DOMINGO YO TRABAJAR NO", "reglas": "YO DOMINGO TRABAJAR NO", "beta": "DOMINGO YO TRABAJAR NO", "raw": "DOMINGO YO TRABAJAR NO", "cae": false},
+{"es": "Este verano vamos a Italia", "ok": "VERANO ESTE NOSOTROS ITALIA IR", "reglas": "VERANO NOSOTROS ITALIA IR", "beta": "VERANO NOSOTROS ITALIA IR", "raw": "VERANO NOSOTROS ITALIA IR", "cae": false},
+{"es": "Se me ha olvidado el pasaporte en el hotel", "ok": "HOTEL YO PASAPORTE OLVIDAR", "reglas": "HOTEL YO PASAPORTE OLVIDAR", "beta": "HOTEL PASAPORTE YO OLVIDAR", "raw": "HOTEL PASAPORTE YO OLVIDAR", "cae": false},
+{"es": "¿Cómo te llamas?", "ok": "TÚ NOMBRE QUÉ", "reglas": "TÚ NOMBRE QUÉ", "beta": "TÚ NOMBRE QUÉ", "raw": "TÚ LLAMAR CÓMO", "cae": true},
+{"es": "La maleta es de mi primo", "ok": "MALETA MI PRIMO SUYO", "reglas": "MALETA MI PRIMO SUYO", "beta": "MALETA MI PRIMO SUYO", "raw": "MALETA MI PRIMO SUYO", "cae": false},
+{"es": "Esta pintura es preciosa", "ok": "PINTURA ESTE PRECIOSO", "reglas": "PINTURA PRECIOSO", "beta": "PINTURA PRECIOSO", "raw": "PISTA ESTE PRECIOSO", "cae": true}];
+const $=id=>document.getElementById(id),norm=s=>String(s).toUpperCase().replace(/,/g,' ').trim().split(/\s+/).join(' ');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let X; // the app itself, in a hidden frame: its own functions answer, so this page shows what the app shows
+const gl=d=>d.signos.map(x=>x.glosa).join(' ');
+function pinta(){
+  $('out').innerHTML=FRASES.map(f=>{const l=(t,v,n)=>v==null?'':`<dt>${t}</dt><dd class="${norm(v)===norm(f.ok)?'si':'no'}">${norm(v)===norm(f.ok)?'✓':'✗'} ${esc(v)}${n?` <small>(${n})</small>`:''}</dd>`;
+    return `<div class="card"><b>${esc(f.es)}</b><dl><dt>Esperado</dt><dd>${esc(f.ok)}</dd>${l('IA pequeña (beta)',f.beta,f.cae?'usó las reglas':'')}${l('Chrome, antes',f.antes,f.eAntes)}${l('Chrome, ahora',f.ahora,f.eAhora)}</dl></div>`}).join('');
+  const c=k=>FRASES.filter(f=>f[k]!=null&&norm(f[k])===norm(f.ok)).length,h=FRASES.filter(f=>f.ahora!=null).length;
+  $('res').textContent='Bien: IA pequeña '+c('beta')+' de 20'+(h?` · Chrome antes ${c('antes')} de ${h} · Chrome ahora ${c('ahora')} de ${h}`:'')+` · solo reglas ${c('reglas')} de 20`;
+}
+// The version before the voted examples: it returned positions. Kept here only to compare.
+async function antes(es){
+  const d=X.RT.translate(es,X.IDX,[]),n=d.signos.length;if(n<3)return d;
+  const s=await LanguageModel.create({...X.LM_OPTS,initialPrompts:[{role:'system',content:X.AI_SYS}]});
+  try{
+    const ex=X.AI_EX.map(([a,b])=>`Español: ${a}\nLSE: ${b}`).join('\n'),list=d.signos.map((x,i)=>`${i+1}. ${x.glosa}`).join('\n');
+    const out=await s.prompt(`Ejemplos de orden correcto en LSE:\n${ex}\n\nFrase: ${es}\nSignos (en un orden provisional):\n${list}\n\nDevuelve el orden correcto en LSE como lista de números, usando cada número del 1 al ${n} una sola vez. Ejemplo de respuesta: {"orden":[${[...Array(n).keys()].map(i=>i+1).join(',')}]}`,
+      {responseConstraint:{type:'object',properties:{orden:{type:'array',items:{type:'integer',minimum:1,maximum:n},minItems:n,maxItems:n}},required:['orden']}});
+    const seen=new Set(),ord=[];for(const k of JSON.parse(out).orden||[]){const i=Number(k)-1;if(i>=0&&i<n&&!seen.has(i)){seen.add(i);ord.push(i)}}
+    if(ord.length<n-1)return d;for(let i=0;i<n;i++)if(!seen.has(i))ord.push(i);
+    return {signos:ord.map(i=>d.signos[i])};
+  }finally{try{s.destroy()}catch{}}
+}
+$('app').addEventListener('load',async()=>{
+  try{
+    const W=$('app').contentWindow;
+    for(let i=0;i<100;i++){if(W.LSE_PRUEBA?.IDX?.length)break;await new Promise(r=>setTimeout(r,200))}
+    X=W.LSE_PRUEBA;if(!X)throw new Error('no cargó');
+    X.sinEjemplos(); // only in this hidden copy: saved corrections are not used, so everyone gets the same test
+    const a='LanguageModel' in self?await LanguageModel.availability(X.LM_OPTS):'unavailable';
+    if(a==='unavailable'){$('st').textContent='Este navegador no tiene la IA de Chrome. Abre esta página en Chrome, en un ordenador.';return}
+    $('st').textContent=a==='available'?'Listo. Pulsa «Empezar».':'Listo. Pulsa «Empezar». La primera vez Chrome descarga su IA y puede tardar.';$('go').disabled=false;
+  }catch(e){$('st').textContent='No se pudo abrir la app: '+String(e&&e.message||e)}
+});
+$('go').onclick=async()=>{
+  $('go').disabled=true;$('bar').hidden=false;
+  try{
+    // create() here, straight from the tap, starts the download if Chrome still needs it
+    const s=await LanguageModel.create({...X.LM_OPTS,monitor(m){m.addEventListener('downloadprogress',e=>{$('bar').value=e.loaded;$('st').textContent='Descargando la IA de Chrome… '+Math.round(e.loaded*100)+'%'})}});s.destroy();
+    for(let i=0;i<FRASES.length;i++){const f=FRASES[i];$('st').textContent=`Frase ${i+1} de 20…`;$('bar').value=i/20;
+      f.eAntes=f.eAhora='';
+      try{f.antes=gl(await antes(f.es))}catch(e){f.antes=f.reglas;f.eAntes='error, usó las reglas'}
+      try{const d=await X.aiTranslate(f.es);f.ahora=gl(d);if(/^La IA de Chrome cambió/.test(d.explicacion))f.eAhora='usó las reglas'}catch(e){f.ahora=f.reglas;f.eAhora='error, usó las reglas'}
+      pinta()}
+    $('bar').hidden=true;$('st').textContent='Terminado. Pulsa «Copiar resultados» y pégalos en el chat.';$('copy').disabled=false;
+  }catch(e){$('bar').hidden=true;$('st').textContent='La IA de Chrome no pudo empezar: '+String(e&&e.message||e)}
+  $('go').disabled=false;
+};
+$('copy').onclick=async()=>{
+  const t=$('res').textContent+'\n'+navigator.userAgent.replace(/.*(Chrome\/\d+).*/,'$1')+'\n'+FRASES.map(f=>`${f.es}\n  esperado: ${f.ok}\n  beta: ${f.beta}${f.cae?' (reglas)':''}\n  Chrome antes: ${f.antes}${f.eAntes?' ('+f.eAntes+')':''}\n  Chrome ahora: ${f.ahora}${f.eAhora?' ('+f.eAhora+')':''}`).join('\n');
+  try{await navigator.clipboard.writeText(t);$('st').textContent='Copiado.'}catch{$('st').textContent='No se pudo copiar. Haz una foto de esta página.'}
+};
+pinta();
+</script>
+</body>
+</html>
